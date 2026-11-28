@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nyiya Nairātmyā Centre: a centre for Buddhist study and retreat in Gangtok, Sikkim.">
+<title>Nyiya Nairātmyā Centre, Gangtok</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<style>
+/* System studied from tamakiyoshida.com: one serif family, almost everything at 16/14px, a single giant word per page,
+   a 56px margin, and four columns: column 1 is the index (labels, small text), columns 2-4 carry the content.
+   Here that is a 12-track grid: c1-3 = index column, c4-6 / c7-9 / c10-12 = the three content columns. */
+:root { --paper: #F5F0E6; --panel: #E9E2D4; --ink: #1B2342; --indigo: #2A3B6E; --muted: #615F69; --gold: #E29E55; --gold-ink: #8A5415; --line: rgba(27,35,66,.18);
+  --serif: "EB Garamond", "Cormorant Garamond", Garamond, Georgia, serif;
+  --mid: clamp(26px, 2.3vw, 33px); --sec: clamp(88px, 9.5vw, 136px); --row: clamp(48px, 5.5vw, 80px); --blk: 24px;
+  --gut: clamp(24px, 3.9vw, 56px); --e: cubic-bezier(.22,1,.36,1); --slow: 1.1s cubic-bezier(.22,1,.36,1); color-scheme: light; }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 140px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.3 var(--serif); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a { color: inherit; text-decoration: none; } button { font: inherit; color: inherit; }
+:focus-visible { outline: 1px solid var(--gold-ink); outline-offset: 4px; }
+p { margin: 0 0 .9em; } p:last-child { margin-bottom: 0; }
+h1, h2, h3, h4 { margin: 0; font-weight: 400; font-size: inherit; }
+.wrap { padding-left: max(var(--gut), env(safe-area-inset-left, 0px)); padding-right: max(var(--gut), env(safe-area-inset-right, 0px)); }
+.g { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: start; }
+@media (min-width: 761px) { .c1-3 { grid-column: 1 / 4; } .c4-6 { grid-column: 4 / 7; } .c4-7 { grid-column: 4 / 8; } .c4-8 { grid-column: 4 / 9; } .c4-9 { grid-column: 4 / 10; } .c4-10 { grid-column: 4 / 11; } .c4-12 { grid-column: 4 / 13; } .c7-9 { grid-column: 7 / 10; } .c7-10 { grid-column: 7 / 11; } .c7-12 { grid-column: 7 / 13; } .c10-12 { grid-column: 10 / 13; } }
+@media (max-width: 760px) { .g { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 16px; } .g > * { grid-column: 1 / -1; } }
+
+/* Type: 16 for everything, 14 grey for meta, one middle size, one giant */
+.sub { font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 10px; }
+.lab { font-weight: 500; text-transform: uppercase; letter-spacing: .02em; }
+.meta, .cap { font-size: 14px; line-height: 1.3; letter-spacing: .01em; color: var(--muted); }
+.meta span + span { margin-left: 10px; }
+.mid { font-size: var(--mid); line-height: 1.16; letter-spacing: -.012em; text-wrap: balance; }
+.small { max-width: 36ch; } .prose p, .teach p { font-size: 17px; line-height: 1.5; max-width: 60ch; }
+em { font-style: italic; color: var(--gold-ink); }
+.verse { margin: 28px 0 0; padding: 4px 0 4px 22px; border-left: 1px solid var(--gold-ink); } .verse p { font-size: 21px; line-height: 1.4; max-width: 34ch; } .verse footer { margin-top: 12px; }
+.u { border-bottom: 1px solid var(--gold); padding-bottom: 2px; transition: border-color var(--slow), color var(--slow); } .u:hover { border-color: var(--ink); }
+#v-journal .giant { margin-left: 0; }
+.giant { font-weight: 800; text-transform: uppercase; letter-spacing: -.055em; line-height: .8; font-size: clamp(64px, 12vw, 176px); margin-left: -.035em; }
+.fit { display: inline-block; white-space: nowrap; align-self: flex-start; }
+.mac { font-weight: inherit; position: relative; } .mac::before { content: ""; position: absolute; left: 24%; width: 50%; top: .2em; height: .07em; background: currentColor; }
+@media (max-width: 760px) { .fit span { display: block; } .giant { line-height: 1; } .opening .giant { margin-bottom: -.12em; } }
+
+/* Header */
+.top { position: fixed; inset: 0 0 auto; z-index: 50; padding-top: env(safe-area-inset-top, 0px); background: var(--paper); transition: box-shadow .6s var(--e); }
+.top.solid, .top.open { box-shadow: 0 1px 0 var(--line); }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.top nav.n { display: flex; gap: clamp(18px, 2.4vw, 34px); }
+.top nav.n a { border-bottom: 1px solid transparent; padding: 6px 0 3px; } .top nav.n a[aria-current="page"] { border-color: var(--gold); }
+.top nav.n a { font-weight: 500; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); transition: color var(--slow); } .top nav.n a:hover, .top nav.n a[aria-current="page"] { color: var(--ink); }
+.mk { display: block; height: 54px; width: auto; color: var(--indigo); transition: height .5s var(--e); } .top.solid .mk { height: 44px; }
+.burger { display: none; align-items: center; gap: 10px; height: 48px; margin-right: -6px; padding: 0 6px; border: 0; background: none; cursor: pointer; position: relative; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; color: var(--ink); } .burger .bars { position: relative; width: 26px; height: 48px; display: block; } .burger .w { min-width: 3.6em; text-align: right; }
+.burger i { position: absolute; left: 0; right: 0; height: 1px; background: currentColor; transition: transform var(--slow), top var(--slow); } .burger i:nth-child(1) { top: 19px; } .burger i:nth-child(2) { top: 24px; } .burger i:nth-child(3) { top: 29px; }
+.burger[aria-expanded="true"] i:nth-child(1) { top: 24px; transform: rotate(45deg); } .burger[aria-expanded="true"] i:nth-child(2) { transform: scaleX(0); } .burger[aria-expanded="true"] i:nth-child(3) { top: 24px; transform: rotate(-45deg); }
+[hidden]:not(.bkb) { display: none !important; }
+
+/* Booking */
+@media (min-width: 761px) { .c1-4 { grid-column: 1 / 5; } .c6-11 { grid-column: 6 / 12; } }
+#bk { display: block; max-width: 620px; }
+.bk { padding-top: calc(var(--toph) + 48px); padding-bottom: var(--sec); }
+.bkg { row-gap: 32px; }
+@media (min-width: 761px) { .bksum { position: sticky; top: calc(var(--toph) + 28px); } }
+.bksum .back { display: inline-block; color: var(--muted); margin-bottom: 22px; } .bksum .back:hover { color: var(--ink); }
+.bkt { font-size: clamp(24px, 2.1vw, 30px); font-weight: 500; line-height: 1.1; letter-spacing: -.015em; margin: 6px 0 4px; text-wrap: balance; }
+.bkinfo { margin-top: 16px; } .bkfacts { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--line); }
+.bksteps { list-style: none; margin: 26px 0 0; padding: 0; counter-reset: s; border-top: 1px solid var(--ink); }
+.bksteps li { counter-increment: s; border-bottom: 1px solid var(--line); }
+.bksteps button { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 34px 1fr auto; padding: 11px 0; cursor: default; color: var(--muted); font: inherit; }
+.bksteps button::before { content: counter(s, decimal-leading-zero); font-size: 14px; }
+.bksteps li.done button { color: var(--ink); cursor: pointer; } .bksteps li.done button::after { content: "Edit"; font-size: 14px; color: var(--gold-ink); }
+.bksteps li.now button { color: var(--ink); font-weight: 500; } .bksteps li.now button::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); align-self: center; }
+.bkhelp { margin-top: 24px; line-height: 1.6; }
+.bkprog { display: none; }
+.step:not([hidden]) { animation: in .6s var(--e); }
+.sth { margin: 0 0 8px; outline: 0; }
+.q { border: 0; margin: 34px 0 0; padding: 0; min-width: 0; } .q legend { padding: 0; margin-bottom: 12px; }
+.choices { display: grid; gap: 10px; } .choices.two { grid-template-columns: 1fr 1fr; } .choices.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.choice { display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; align-items: start; padding: 17px 18px; border: 1px solid var(--line); cursor: pointer; transition: border-color .5s var(--e), background-color .5s var(--e), box-shadow .5s var(--e); }
+.choice:hover { border-color: rgba(27,35,66,.45); }
+.choice:has(input:checked) { border-color: var(--indigo); box-shadow: inset 0 0 0 1px var(--indigo); background: rgba(42,59,110,.045); }
+.choice:has(input:focus-visible) { outline: 1px solid var(--gold-ink); outline-offset: 3px; }
+.choice b, .toggle b { display: block; font-weight: 500; } .choice small, .toggle small { display: block; font-size: 14px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.choice input[type=radio], .toggle input { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 2px 0 0; border: 1px solid var(--ink); border-radius: 50%; background: var(--paper); transition: box-shadow .4s var(--e), background-color .4s var(--e); }
+.choice input[type=radio]:checked { background: var(--indigo); border-color: var(--indigo); box-shadow: inset 0 0 0 4px var(--paper); }
+.toggle { display: grid; grid-template-columns: 20px 1fr; column-gap: 14px; margin-top: 22px; cursor: pointer; } .toggle input { border-radius: 3px; }
+.toggle input:checked { background: var(--indigo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23F5F0E6' stroke-width='1.6'/%3E%3C/svg%3E") center / 14px no-repeat; border-color: var(--indigo); }
+.toggle.check { margin-top: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; } .chips label { cursor: pointer; } .chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips span { display: inline-block; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; transition: background-color .4s var(--e), color .4s var(--e), border-color .4s var(--e); }
+.chips label:hover span { border-color: rgba(27,35,66,.45); } .chips input:checked + span { background: var(--indigo); color: var(--paper); border-color: var(--indigo); } .chips input:focus-visible + span { outline: 1px solid var(--gold-ink); outline-offset: 3px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 24px; margin-top: 26px; } .fields .w { grid-column: 1 / -1; }
+.field { display: grid; gap: 2px; } .field.reveal { margin-top: 16px; } .reveal[hidden] { display: none; }
+select { width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: 400 16px/1.3 var(--serif); color: var(--ink); border-radius: 0; appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(-45deg, transparent 50%, var(--ink) 50%); background-position: right 6px top 55%, right 1px top 55%; background-size: 5px 5px; background-repeat: no-repeat; }
+select:focus { outline: 0; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+.stepper { display: flex; align-items: center; gap: 14px; } .stepper button { width: 44px; height: 44px; border: 1px solid var(--line); background: none; border-radius: 50%; font-size: 20px; cursor: pointer; transition: border-color .4s var(--e); } .stepper button:hover { border-color: var(--ink); } .stepper button:disabled { opacity: .35; cursor: default; }
+.stepper output { min-width: 1.4em; text-align: center; font-size: var(--mid); }
+.err { display: block; color: #9A2B1E; font-size: 14px; margin-top: 4px; } [aria-invalid="true"] { border-bottom-color: #9A2B1E !important; } .toggle .err { grid-column: 2; }
+.bknav { display: flex; justify-content: space-between; align-items: center; margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); }
+.bkb { border: 0; background: none; padding: 12px 0; font: inherit; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; color: var(--muted); cursor: pointer; } .bkb:hover { color: var(--ink); } .bkb[hidden] { display: inline-block; visibility: hidden; }
+button.pill { border: 0; cursor: pointer; font-family: inherit; } .pill:disabled { opacity: .5; }
+.bkdraft { margin-top: 16px; }
+.rv { border-top: 1px solid var(--ink); margin-top: 26px; } .rv section { display: grid; grid-template-columns: 1fr auto; padding: 14px 0; border-bottom: 1px solid var(--line); gap: 4px 16px; }
+.rv h3 { margin: 0; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); } .rv p { grid-column: 1; margin: 0; } .rv button { grid-column: 2; grid-row: 1 / span 2; align-self: start; border: 0; background: none; padding: 0 0 2px; font: inherit; font-size: 14px; color: var(--gold-ink); border-bottom: 1px solid var(--gold); cursor: pointer; }
+.dana { margin-top: 30px; padding: 20px 22px; background: rgba(42,59,110,.05); } .dana p { margin: 8px 0 0; max-width: 56ch; }
+.done:not([hidden]) { animation: in .9s var(--e); } .done .title { margin-top: 14px; outline: 0; }
+.tl { list-style: none; margin: 36px 0 0; padding: 0; border-left: 1px solid var(--line); }
+.tl li { position: relative; padding: 0 0 22px 24px; } .tl li::before { content: ""; position: absolute; left: -4px; top: 6px; width: 7px; height: 7px; border-radius: 50%; background: var(--line); } .tl li:first-child::before { background: var(--gold); }
+.tl b { display: block; font-weight: 500; } .tl span { display: block; color: var(--muted); margin-top: 2px; max-width: 52ch; }
+.doneact { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 30px; }
+@media (max-width: 760px) {
+  .bk { padding-top: calc(var(--toph) + 24px); }
+  .bkcard { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; } .bkcard .im { aspect-ratio: 1; } .bkinfo { margin-top: 0; }
+  .bksum .bkfacts, .bksum .bksteps, .bksum .bkhelp { display: none; } .bksum .back { margin-bottom: 16px; }
+  .bkprog { display: block; margin-bottom: 26px; } .bkprog span { font-size: 14px; color: var(--muted); } .bkprog i { display: block; height: 2px; background: var(--line); margin-top: 8px; } .bkprog b { display: block; height: 2px; background: var(--indigo); transition: width .6s var(--e); }
+  .choices.two, .choices.three, .fields { grid-template-columns: 1fr; }
+  .bknav { position: sticky; bottom: 0; z-index: 5; margin: 40px calc(-1 * var(--gut)) 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--paper); box-shadow: 0 -1px 0 var(--line); }
+  .bknav .pill { padding: 14px 26px; }
+}
+
+/* Phone menu: a full page of its own, an index in the editorial manner */
+.sheet { position: fixed; left: 0; right: 0; top: calc(var(--toph) + env(safe-area-inset-top, 0px)); bottom: 0; z-index: 49; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding: 8px max(var(--gut), env(safe-area-inset-left, 0px)) calc(28px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); display: flex; flex-direction: column; }
+.sheet:not([hidden]) { animation: sheetin .5s var(--e); } @keyframes sheetin { from { opacity: 0; transform: translateY(-8px); } }
+.sheet ol { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+.sheet li a { display: grid; grid-template-columns: 34px 1fr auto; align-items: baseline; column-gap: 8px; padding: 13px 0 12px; border-bottom: 1px solid var(--line); counter-increment: m; text-decoration: none; }
+.sheet li a::before { content: counter(m, decimal-leading-zero); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.sheet li a b { font-weight: 500; font-size: 27px; line-height: 1.1; letter-spacing: -.015em; }
+.sheet li a i { font-style: normal; font-size: 14px; color: var(--muted); text-align: right; }
+.sheet li a[aria-current="page"] b { color: var(--gold-ink); } .sheet li a[aria-current="page"] i::after { content: " ●"; color: var(--gold); font-size: 9px; vertical-align: 3px; }
+.sheet .next { display: block; margin-top: 26px; padding: 16px 0 0; border-top: 1px solid var(--ink); text-decoration: none; }
+.sheet .next .lab { display: block; font-size: 13px; color: var(--gold-ink); } .sheet .next b { display: block; font-weight: 500; font-size: 20px; margin-top: 6px; } .sheet .next .meta { display: block; margin-top: 4px; }
+.sheet .reach { margin-top: auto; padding-top: 28px; display: grid; gap: 4px; font-size: 15px; } .sheet .reach a { text-decoration: none; } .sheet .reach .meta { margin-top: 8px; }
+html.lock, html.lock body { overflow: hidden; }
+
+@media (max-width: 760px) { .top nav.n { display: none; } .burger { display: flex; } .top .wrap { height: var(--toph); } .mk { height: 52px; } }
+:root { --toph: 72px; } @media (max-width: 760px) { :root { --toph: 72px; } }
+@media (min-width: 761px) { .sheet { display: none !important; } }
+
+/* Opening: empty paper, a small line, one giant word at the foot */
+.opening { min-height: calc(100svh - 36px); display: flex; flex-direction: column; justify-content: flex-end; padding-top: 120px; padding-bottom: 6px; }
+.opening.short { min-height: min(64svh, 600px); } .opening .back { color: var(--muted); margin-bottom: auto; padding-top: 8px; align-self: flex-start; } .opening .back:hover { color: var(--ink); }
+.opening .line { font-size: 14px; font-weight: 500; line-height: 1.25; letter-spacing: .02em; margin: 0 0 18px; }
+@media (max-width: 760px) { .opening .line br { display: none; } .opening .line { max-width: 34ch; } }
+@media (min-width: 761px) { .cards > .x4 { display: none; } }
+.opening + * { margin-top: clamp(44px, 5vw, 72px); }
+.sec { margin-top: var(--sec); } .last { padding-bottom: var(--sec); } .rowgap { row-gap: var(--row); }
+.idx { display: grid; gap: 5px; align-content: start; } .idx a { border-bottom: 1px solid transparent; transition: color var(--slow), border-color var(--slow); } .idx a:hover, .idx a[aria-current="true"] { border-color: var(--gold); color: var(--ink); } .idx .lab { margin-bottom: 10px; } .idx a, .idx button { color: var(--muted); transition: color var(--slow); justify-self: start; } .idx a:hover, .idx button:hover, .idx button[aria-pressed="true"] { color: var(--ink); }
+@media (min-width: 761px) { .g > .idx.toc { position: sticky; top: 120px; } }
+.idx button { border: 0; background: none; padding: 0; cursor: pointer; text-align: left; } .idx button[aria-pressed="true"] { border-bottom: 1px solid var(--gold); } .idx .gap { margin-top: 12px; }
+.notes { display: grid; gap: 16px; align-content: start; } .notes b { display: block; font-weight: 500; font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); } .notes div { max-width: 30ch; } .notes div b { color: var(--ink); }
+@media (max-width: 760px) { .rowgap { row-gap: 40px; } .rowgap > .side, .rowgap > .idx { margin-bottom: -16px !important; }
+  .g > .half:not(.half + .half):not(:has(+ .half)) { grid-column: 2 !important; } #posts, #homePosts { grid-template-columns: 1fr; }
+  .opening.short { min-height: 0; padding-top: 150px; } .opening .back { margin-bottom: 26px; }
+  .idx a, .idx button { padding: 7px 0; } .idx { gap: 0; } .idx.toc { display: flex; flex-wrap: wrap; column-gap: 18px; } .idx.toc .lab { width: 100%; margin-bottom: 0; } }
+@media (max-width: 760px) { .g > .idx, .g > .notes, .g > .side { margin-bottom: 28px; } .notes { grid-template-columns: 1fr 1fr; column-gap: 16px; } .idx.filters { display: flex; flex-wrap: wrap; gap: 6px 18px; } .idx.filters .lab { width: 100%; margin-bottom: 4px; } .idx .gap { margin-top: 0; } }
+
+/* Images and cards: picture, a 16px title, a 14px grey line */
+.im { overflow: hidden; background: var(--panel); } .r45 { aspect-ratio: 4 / 5; } .r32 { aspect-ratio: 3 / 2; } .r11 { aspect-ratio: 1; }
+.fig .cap, .card .t { margin-top: 12px; } .card .t { display: block; transition: color var(--slow); } .card .meta { display: block; margin-top: 5px; } .card .meta > span { display: block; } .card .meta span + span { margin-left: 0; } .card .meta .st { color: var(--gold-ink); margin-top: 2px; } .card[data-k="Past"] .im { opacity: .72; } .cards .divider { grid-column: 1 / -1; margin: 12px 0 -24px; padding-top: 16px; border-top: 1px solid var(--line); }
+.card .im img { transition: opacity 1.4s ease; } .card:hover .im img { opacity: .86; } .card:hover .t { color: var(--gold-ink); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--row) 24px; align-items: start; }
+@media (max-width: 760px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 16px; } .g > .half { grid-column: span 1; } .stackgap > * + * { margin-top: 28px; } }
+.card[hidden] { display: none; }
+
+/* Slideshow */
+.slides { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--panel); } .slides img { position: absolute; inset: 0; opacity: 0; transition: opacity 4.2s ease-in-out; } .slides img.on { opacity: 1; }
+.ticks { display: flex; align-items: center; gap: 8px; margin-top: 12px; } .ticks span { margin-right: 6px; font-variant-numeric: tabular-nums; }
+.ticks button { width: 28px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; position: relative; }
+.ticks button::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 1px; background: var(--line); } .ticks button::after { content: ""; position: absolute; left: 0; top: 22px; height: 1px; width: 0; background: var(--ink); }
+.ticks .pp { width: auto; margin-left: 14px; color: var(--muted); font-size: 14px; } .ticks .pp::before, .ticks .pp::after { display: none; } .ticks .pp:hover { color: var(--ink); }
+.ticks button[aria-current="true"]::after { width: 100%; transition: width 12s linear; }
+@media (max-width: 760px) { .slides { aspect-ratio: 4 / 5; } }
+@media (prefers-reduced-motion: no-preference) { .view { animation: in .9s var(--e); } @keyframes in { from { opacity: 0; } }
+  .slides img.on, .slides img.out { animation: drift 28s ease-out forwards; } @keyframes drift { from { transform: scale(1.001); } to { transform: scale(1.07) translate3d(0, -0.6%, 0); } }
+  .mv img { animation: zoom 26s ease-in-out infinite alternate; } @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.07) translate3d(0, -1.2%, 0); } } }
+.view[hidden] { display: none !important; }
+
+/* Lists, program pages */
+.dl { margin: 0; border-top: 1px solid var(--ink); } .dl > div { display: grid; grid-template-columns: 1fr 2fr; column-gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--line); } .dl dt { color: var(--muted); } .dl dd { margin: 0; }
+.pill { display: inline-block; margin-top: 6px; padding: 12px 20px; background: var(--indigo); color: var(--paper); font-weight: 500; text-transform: uppercase; letter-spacing: .04em; font-size: 14px; transition: background-color var(--slow); } .pill:hover { background: var(--ink); }
+.facts { margin: 0; display: grid; gap: 14px; }
+.how { list-style: none; margin: 28px 0 0; padding: 0; counter-reset: h; border-top: 1px solid var(--ink); max-width: 640px; }
+.how li { display: grid; grid-template-columns: 44px 1fr; column-gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); counter-increment: h; } .how li::before { content: counter(h, decimal-leading-zero); color: var(--muted); font-size: 14px; padding-top: 2px; grid-row: span 2; }
+.how b { font-weight: 500; } .how span { color: var(--muted); font-size: 15px; margin-top: 2px; } .facts dt { font-size: 14px; color: var(--muted); } .facts dd { margin: 2px 0 0; max-width: 30ch; }
+.title { font-size: clamp(40px, 5.6vw, 84px); font-weight: 500; line-height: .98; letter-spacing: -.035em; text-wrap: balance; }
+.snav { position: sticky; top: calc(var(--toph) + env(safe-area-inset-top, 0px)); z-index: 30; background: var(--paper); border-block: 1px solid var(--line); margin-top: var(--row); }
+.snav .in { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); height: 48px; overflow-x: auto; scrollbar-width: none; } .snav .in::-webkit-scrollbar { display: none; }
+.snav button { flex: none; border: 0; background: none; padding: 0; cursor: pointer; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); transition: color var(--slow); } .snav button:hover, .snav button[aria-current="true"] { color: var(--ink); }
+.snav .reg { color: var(--ink); } .snav .reg span { border-bottom: 1px solid var(--gold); padding-bottom: 2px; } .snav .reg { margin-left: auto; } .snav button { height: 48px; }
+@media (max-width: 760px) { .snav .reg { position: sticky; right: 0; padding-left: 24px; background: linear-gradient(90deg, rgba(245,240,230,0), var(--paper) 18px); } }
+
+.esec { margin-top: var(--sec); } .esec + .esec, .wrap:has(> .esec) + .wrap > .esec { margin-top: clamp(64px, 7vw, 104px); } .esec[hidden] { display: none; } @media (min-width: 761px) { .esec > .side { position: sticky; top: 150px; } }
+.day + .day { margin-top: var(--row); } .day ol { list-style: none; margin: 14px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.day li { display: grid; grid-template-columns: 1fr 2fr; column-gap: 24px; padding: 11px 0; border-bottom: 1px solid var(--line); } .day time { color: var(--muted); font-variant-numeric: tabular-nums; } .day li p { margin: 3px 0 0; font-size: 14px; color: var(--muted); max-width: 46ch; } .day li i { display: block; font-style: normal; font-size: 14px; color: var(--muted); margin-top: 3px; }
+@media (min-width: 761px) { .c4-10 .dl > div, .c4-10 .day li { grid-template-columns: calc((100% - 144px) * 3 / 7 + 48px) 1fr; } .c4-9 .dl > div { grid-template-columns: calc((100% - 120px) * 3 / 6 + 48px) 1fr; } }
+@media (max-width: 760px) { .day li, .dl > div { grid-template-columns: 1fr; row-gap: 2px; } }
+.dl.names dt { color: var(--ink); } .dl.years > div { grid-template-columns: 3.5em 1fr !important; }
+.teach + .teach { margin-top: var(--row); }
+.tg { grid-template-columns: repeat(9, minmax(0, 1fr)); } .tg > .tpic { grid-column: 1 / 4; } .tg > .tbio { grid-column: 4 / 9; } .tg > .tbio.solo { grid-column: 1 / 7; }
+@media (max-width: 760px) { .tg { grid-template-columns: 1fr 1fr; row-gap: 16px; } .tg > .tpic { grid-column: 1 / 2 !important; } .tg > .tbio, .tg > .tbio.solo { grid-column: 1 / -1 !important; } } .teach p { max-width: 52ch; margin-top: 10px; } .teach .meta { display: block; margin-top: 4px; }
+.ph { color: var(--gold-ink); } .ph:empty { display: none; }
+form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 24px; max-width: 560px; } form .w { grid-column: 1 / -1; } @media (max-width: 760px) { form { grid-template-columns: 1fr; } }
+input, textarea { width: 100%; padding: 10px 0; border: 0; border-bottom: 1px solid var(--line); background: none; font: 400 16px/1.3 var(--serif); color: var(--ink); border-radius: 0; transition: border-color var(--slow); } textarea { min-height: 84px; resize: vertical; } input::placeholder, textarea::placeholder { color: var(--muted); }
+input:focus, textarea:focus { outline: 0; border-bottom-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+form label.meta { display: grid; gap: 2px; } form .regfor { margin: 0 0 6px; font-size: 17px; } form .regfor em { color: var(--ink); }
+fieldset.room { border: 0; padding: 8px 0 4px; margin: 0; display: flex; flex-wrap: wrap; gap: 6px 28px; } fieldset.room legend { padding: 0; margin-bottom: 8px; } fieldset.room label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+fieldset.room input { width: 18px; height: 18px; margin: 0; accent-color: var(--indigo); }
+.btn { justify-self: start; margin-top: 12px; border: 0; background: none; padding: 0 0 2px; border-bottom: 1px solid var(--gold); cursor: pointer; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; } .note { grid-column: 1 / -1; margin: 0; font-size: 14px; color: var(--gold-ink); }
+a.plain { color: inherit; text-decoration: none; border: 0; transition: color var(--slow); } a.plain:hover { color: var(--gold-ink); }
+
+/* Footer: the accent ground, small columns, the giant word again */
+.foot { background: var(--indigo); color: #F4EDE2; padding-block: var(--row) 28px; margin-top: 0; }
+.foot .g { row-gap: 36px; } .foot .lock { display: block; width: min(240px, 80%); height: auto; color: #F4EDE2; margin-left: -3px; } .foot .mk { height: 76px; color: #F4EDE2; } .foot address { font-style: normal; margin-top: 16px; opacity: .78; max-width: 30ch; }
+.foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; } .foot ul a { display: inline-block; padding: 5px 0; } .foot ul a { text-transform: uppercase; font-weight: 500; letter-spacing: .02em; opacity: .78; transition: opacity var(--slow), color var(--slow); } .foot ul a:hover { opacity: 1; color: var(--gold); }
+.foot .fine { font-size: 14px; opacity: .78; }
+.foot .giant { margin-top: var(--sec); color: #F4EDE2; }
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="home" href="#home" aria-label="Nyiya Nairātmyā Centre, home"><svg class="mk" viewBox="0 0 661.8 948.26" role="img" aria-label="Nyiya Nairātmyā Centre"><path fill="currentColor" fill-rule="evenodd" d="M654.5,942.8C652.1,941.5 644.5,936.9 629.2,927.3C616.9,919.6 608.3,914.2 581.0,896.8C574.9,892.9 568.2,888.6 566.0,887.3C563.8,885.9 558.8,882.7 554.8,880.1C550.8,877.5 545.5,874.0 542.9,872.4C525.3,861.2 496.6,842.7 492.3,839.8C487.1,836.4 485.7,836.2 484.0,838.2C481.7,841.1 454.5,863.2 440.2,874.0C430.5,881.3 404.9,898.9 404.0,898.9C403.9,898.9 400.8,900.7 397.1,902.8C373.1,917.1 360.7,920.6 334.2,920.6C289.0,920.6 244.4,910.5 187.7,887.5C163.3,877.6 142.9,867.5 107.3,847.7C78.1,831.5 35.0,803.0 27.7,795.2C25.2,792.6 26.8,791.5 30.4,793.3C57.2,806.5 88.6,818.2 125.4,828.7C159.7,838.5 204.7,844.9 239.4,844.9C282.8,844.9 313.4,837.7 347.7,819.4C389.4,797.2 417.2,763.5 425.6,725.0C426.9,718.9 426.9,716.5 427.1,639.1C427.3,595.3 427.2,558.8 427.1,558.0C426.6,556.3 425.3,555.7 413.9,553.1C408.8,552.0 399.2,549.7 392.6,548.1C386.0,546.5 379.5,545.1 378.1,545.1L375.7,544.9L375.3,612.7C375.0,673.3 374.9,681.2 373.8,686.7C366.7,725.2 345.0,752.5 303.9,774.6C266.3,794.9 223.2,801.6 174.8,794.5C125.3,787.2 67.7,761.7 21.1,726.5C7.7,716.3 4.7,713.4 6.5,712.2C6.9,712.0 14.5,715.2 23.5,719.3C46.8,730.0 60.6,735.4 76.0,739.9C147.8,760.8 216.6,750.7 255.2,713.7C270.5,699.0 278.3,683.3 281.2,661.1C282.8,649.1 283.2,535.3 281.7,533.2C279.9,530.8 263.9,527.8 252.9,527.8C241.2,527.8 237.8,529.2 232.5,536.2C228.8,541.1 229.1,557.9 233.5,589.7C235.9,606.7 236.2,630.3 234.2,641.1C230.5,660.8 221.0,675.9 206.0,685.8C182.6,701.4 145.1,705.8 113.4,696.7C56.5,680.4 29.2,613.2 56.6,557.1C69.8,530.2 95.2,511.6 130.0,503.5C155.8,497.5 191.9,496.8 225.9,501.8C231.1,502.6 237.2,503.4 239.4,503.7C241.5,504.0 245.0,504.6 246.9,505.0C248.9,505.4 253.1,506.2 256.2,506.7C259.2,507.3 266.0,508.7 271.1,509.8C276.2,510.9 280.9,511.7 281.5,511.4C282.8,510.9 283.0,481.0 281.7,479.3C281.2,478.7 278.5,477.5 275.7,476.8C260.7,472.6 248.1,467.8 232.0,459.9C217.1,452.6 192.0,438.5 179.5,430.4C177.7,429.2 173.6,426.6 170.6,424.6C167.5,422.6 162.7,419.6 160.0,417.8C139.5,404.5 103.3,377.5 80.3,358.3C65.0,345.5 38.2,321.2 28.0,310.9C22.8,305.7 22.2,304.8 23.1,304.0C23.9,303.2 53.0,303.0 230.8,302.6L437.6,302.1L444.8,308.0C448.8,311.2 458.1,318.7 465.6,324.7C473.0,330.6 487.2,342.0 497.2,349.9C507.1,357.9 515.6,364.9 516.1,365.4C516.7,366.2 516.9,416.9 516.9,597.4C516.9,724.4 517.1,828.8 517.3,829.3C517.6,829.9 519.7,831.8 522.2,833.6C524.6,835.4 547.6,853.7 573.3,874.3C599.0,894.8 621.9,913.1 624.2,915.0C642.5,929.5 656.9,941.6 657.1,942.5C657.3,943.9 656.8,943.9 654.5,942.8ZM427.0,539.6C427.9,537.2 427.4,397.3 426.5,396.5C425.8,396.0 418.5,395.8 400.6,395.9L375.7,396.1L375.5,462.1C375.4,524.4 375.4,528.1 376.5,528.7C377.1,529.0 385.4,531.1 394.8,533.4C404.2,535.6 414.6,538.2 417.8,539.0C425.0,540.8 426.5,540.9 427.0,539.6ZM316.4,265.1C288.2,261.1 257.3,242.6 218.6,206.5C210.4,198.8 208.8,197.2 197.6,185.0C180.1,166.0 160.7,140.8 160.7,137.0C160.7,133.8 164.1,136.2 177.8,149.2C189.7,160.5 192.7,163.1 200.6,169.6C233.1,196.4 257.9,207.4 285.3,207.4C308.6,207.4 331.5,196.1 345.6,177.5C348.2,174.1 348.2,174.1 334.2,164.1C328.8,160.3 321.9,155.5 319.0,153.4C303.5,142.4 269.7,119.6 250.1,107.0C231.4,94.9 227.8,92.5 227.6,91.8C226.3,88.4 256.1,56.0 277.9,37.2C296.3,21.3 319.3,5.2 323.6,5.3C325.7,5.3 350.9,25.7 381.3,52.0C389.4,59.1 403.4,71.1 412.2,78.7C436.3,99.5 445.5,108.0 445.5,109.5C445.5,110.5 444.0,111.3 438.4,113.6C423.1,119.8 408.1,129.3 389.8,144.8C379.0,153.9 359.5,174.2 359.5,176.4C359.5,178.1 380.3,191.3 390.9,196.3C404.3,202.7 413.9,205.1 425.7,205.1C440.9,205.1 449.3,200.5 457.2,188.2C459.5,184.7 463.6,176.4 463.6,175.4C463.6,173.5 467.2,167.2 468.3,167.4C470.0,167.7 496.9,201.5 504.9,213.4C511.4,223.0 511.4,223.3 506.8,232.1C500.5,244.4 485.0,259.5 474.5,263.6C454.9,271.2 426.1,259.4 393.1,230.2C387.7,225.4 386.5,225.0 385.3,227.7C381.1,236.8 366.6,252.8 357.7,258.0C345.7,265.1 332.6,267.3 316.4,265.1ZM317.9,125.6C320.0,123.7 321.8,122.0 322.0,121.8C322.6,121.1 344.9,100.3 358.2,87.9C377.1,70.4 375.6,71.9 374.6,70.7C372.7,68.3 359.8,58.0 358.8,58.0C355.5,57.9 298.1,111.3 296.7,115.8C296.3,117.1 296.6,117.7 298.7,119.4C303.8,123.8 311.7,129.1 312.9,129.1C313.6,129.1 315.9,127.5 317.9,125.6Z"/></svg></a>
+  <nav class="n" aria-label="Main"><a href="#programs" data-v="programs">Programs</a><a href="#centre" data-v="centre">The Centre</a><a href="#lineage" data-v="lineage">Lineage</a><a href="#journal" data-v="journal">Journal</a><a href="#visit" data-v="visit">Visit</a><a href="#visit-contact">Contact</a></nav>
+  <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="sheet"><span class="w" id="bw">Menu</span><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button>
+</div>
+<nav class="sheet" id="sheet" aria-label="Menu" hidden>
+  <ol>
+    <li><a href="#home" data-v="home"><b>Home</b><i></i></a></li>
+    <li><a href="#programs" data-v="programs"><b>Programs</b><i id="mcount"></i></a></li>
+    <li><a href="#centre" data-v="centre"><b>The Centre</b><i>Name, teachers, building</i></a></li>
+    <li><a href="#lineage" data-v="lineage"><b>Lineage</b><i>Sakya</i></a></li>
+    <li><a href="#rinpoche" data-v="rinpoche"><b>Rinpoche</b><i>Dzongsar Khyentse</i></a></li>
+    <li><a href="#journal" data-v="journal"><b>Journal</b><i>Notes</i></a></li>
+    <li><a href="#visit" data-v="visit"><b>Visit</b><i>Stay, travel</i></a></li>
+  </ol>
+  <a class="next" href="#e-wisdom"><span class="lab">Next program</span><b id="mnext">From Wisdom to Experience</b><span class="meta" id="mnextm">21–22 November 2026</span></a>
+  <div class="reach"><a href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a><a href="tel:+917364853388">+91 73648 53388</a><span class="meta">Near New STNM Hospital, Sochakgang, Gangtok, Sikkim</span></div>
+</nav>
+</header>
+<main>
+<div class="view" id="v-home">
+  <div class="wrap opening"><p class="line">Nyiya Nairātmyā Centre. A place for Buddhist study and retreat <br>in Gangtok, Sikkim. Hear, contemplate, <em>practise</em>.</p><h1 class="giant fit" aria-label="Nyiya Nairātmyā"><span>NYIYA</span> <span>NAIR<b class="mac">A</b>TMY<b class="mac">A</b></span></h1></div>
+
+  <section class="wrap"><div class="g">
+    <div class="notes c1-3"><div><b>Hear</b>Teachings and courses with visiting khenpos, lotsawas and scholars.</div><div><b>Contemplate</b>Questions, discussion and time to examine what has been heard.</div><div><b>Practise</b>Retreats and practice days, so that understanding becomes experience.</div><div><b>Preserve</b>The culture, traditions and arts of Beyul Demojong.</div></div>
+    <div class="c4-12"><div class="slides" id="slides"><img class="on" src="assets/haze.jpg" alt="The Centre’s courtyard and pavilion, looking out to the hills above Gangtok" style="object-position:50% 58%"><img src="assets/flowers.jpg" alt="The golden Buddha in the cedar shrine room, seen past yellow flowers" style="object-position:55% 35%"><img src="assets/pavilion.jpg" alt="The pavilion and the hills beyond" style="object-position:50% 45%"><img src="assets/roof.jpg" alt="Tiled roofs, gilded finials and the golden prayer wheel" style="object-position:50% 40%"></div>
+      <div class="ticks meta" id="ticks" role="group" aria-label="Slides"></div></div>
+  </div></section>
+
+  <section class="wrap sec"><div class="g">
+    <div class="idx c1-3"><h2 class="lab">Upcoming programs</h2><a href="#programs">All programs</a><a href="#e-wisdom" id="nextlink">Next program</a></div>
+    <div class="c4-12 cards" id="homeCards"></div>
+  </div></section>
+
+  <section class="wrap sec"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">The Centre</h2><div class="small" style="margin-top:15px"><p>Low and wide: dressed stone, dark tiled roofs with gilded finials, and a covered walkway the length of the main wing.</p><p>Inside, the shrine room is lined in cedar around a golden Buddha.</p><p><a class="u" href="#centre" style="color:var(--ink)">Explore the Centre</a></p></div></div>
+    <div class="c4-9"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/verandah.jpg" alt="The verandah: timber ceiling, stone wall and sunlight across the floor" loading="lazy"></div><figcaption class="cap">The verandah</figcaption></figure></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/walk.jpg" alt="The covered walkway along the stone wall, in afternoon light" loading="lazy" style="object-position:50% 60%"></div><figcaption class="cap">The walkway, late afternoon</figcaption></figure></div>
+    <div class="c4-6 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/finial.jpg" alt="Gilded finials on the tiled roof, against the ridge" loading="lazy" style="object-position:50% 30%"></div><figcaption class="cap">Gilded finials</figcaption></figure></div>
+    <div class="c7-12"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/court.jpg" alt="The main wing from the courtyard" loading="lazy" style="object-position:50% 55%"></div><figcaption class="cap">The main wing, from the courtyard</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">The name</h2><p class="meta" style="margin-top:5px">Nairātmyā · noun · Sanskrit</p></div>
+    <div class="c4-9"><p class="mid">Selflessness, and the wisdom that knows it. The name was given to the Centre by Dzongsar Jamyang Khyentse Rinpoche.</p>
+      <p class="small" style="margin-top:24px">The Centre was consecrated and inaugurated in October 2026 by His Holiness the Sakya Gongma Trichen Rinpoche. Teachers of every authentic lineage are invited to teach here.</p><p style="margin-top:16px"><a class="u" href="#lineage">The Sakya lineage</a></p></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/wheelp.jpg" alt="The Dharma wheel and two deer above the gate" loading="lazy" style="object-position:50% 70%"></div><figcaption class="cap">Above the gate</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec"><div class="g rowgap">
+    <div class="idx c1-3"><h2 class="lab">Lineage</h2><a href="#lineage">The Sakya tradition</a><a href="#rinpoche">Dzongsar Khyentse Rinpoche</a><a href="#centre-teachers">Visiting teachers</a></div>
+    <a class="card c4-9" href="#lineage"><div class="im r32"><img src="assets/w-sakya-mon.jpg" alt="Sakya Monastery in Tibet, seat of the Sakya tradition" loading="lazy" style="object-position:50% 60%"></div><span class="t">The Sakya lineage</span><span class="meta"><span>Origins, the five founders, Lamdré, and the story of Nairātmyā and Virūpa</span></span></a>
+    <a class="card c10-12 half" href="#rinpoche"><div class="im r45"><img src="assets/w-dkr.jpg" alt="Dzongsar Jamyang Khyentse Rinpoche" loading="lazy" style="object-position:50% 25%"></div><span class="t">Dzongsar Khyentse Rinpoche</span><span class="meta"><span>The teacher who gave the Centre its name</span></span></a>
+  </div></section>
+
+  <section class="wrap sec"><div class="g">
+    <div class="side c1-3"><h2 class="lab">Taking part</h2><p class="meta" style="margin-top:5px">Four ways to begin</p></div>
+    <div class="c4-10"><dl class="dl">
+      <div><dt>Come to a program</dt><dd>Weekend teachings, workshops and longer retreats run through the year. Most are open to anyone. <a class="u" href="#programs">See the programs</a></dd></div>
+      <div><dt>Sit with us</dt><dd>The shrine room is open for quiet practice every morning and evening when no retreat is in session.</dd></div>
+      <div><dt>Offer dāna</dt><dd>Teachings are given freely. The Centre runs on the generosity of those who can give, so that no one is turned away.</dd></div>
+      <div><dt>Volunteer</dt><dd>Help in the kitchen, the garden or the office during a program. <a class="u" href="#visit-contact">Write to us</a></dd></div>
+    </dl></div>
+  </div></section>
+
+  <section class="wrap sec last"><div class="g">
+    <div class="idx c1-3"><h2 class="lab">Journal</h2><a href="#journal">All notes</a></div>
+    <div class="c4-12 cards" id="homePosts"></div>
+  </div></section>
+</div>
+<div class="view" id="v-programs" hidden>
+  <div class="wrap opening short"><p class="line">Study and retreat. Teachings are offered in the spirit of dāna: <br>contributions cover food and lodging, and no one is turned away.</p><h1 class="giant">Programs</h1></div>
+  <section class="wrap last"><div class="g">
+    <div class="idx filters c1-3" id="filters"></div>
+    <div class="c4-12 cards" id="progCards"></div>
+  </div></section>
+</div>
+<div class="view" id="v-event" hidden>
+  <div class="wrap opening short"><a class="lab back" href="#programs">← All programs</a><p class="line" id="e-when"></p><h1 class="title" id="e-t"></h1></div>
+  <section class="wrap"><div class="g rowgap">
+    <div class="side c1-3"><dl class="facts" id="e-top"></dl></div>
+    <div class="c4-12"><div class="im r32"><img id="e-img" alt=""></div><p class="mid" id="e-lead" style="margin-top:28px;max-width:30ch"></p></div>
+  </div></section>
+  <nav class="snav" id="snav" aria-label="On this page"><div class="wrap"><div class="in"><button type="button" data-go="e-about">About</button><button type="button" data-go="e-sched">Schedule</button><button type="button" data-go="e-teach">Teachers</button><button type="button" data-go="e-prac">Practical</button><button type="button" data-go="e-reg" class="reg"><span>Book</span></button></div></div></nav>
+  <div class="wrap"><div class="g esec" id="e-about"><h2 class="side lab c1-3">About</h2><div class="c4-9 prose" id="e-body"></div></div></div>
+  <div class="wrap"><div class="g esec" id="e-sched"><h2 class="side lab c1-3">Schedule</h2><div class="c4-10" id="e-day"></div></div></div>
+  <div class="wrap"><div class="g esec" id="e-teach"><h2 class="side lab c1-3">Teachers</h2><div class="c4-12" id="e-teachers"></div></div></div>
+  <div class="wrap"><div class="g esec" id="e-prac"><h2 class="side lab c1-3">Practical</h2><div class="c4-10"><dl class="dl" id="e-facts"></dl><p class="cap ph" id="e-ph" style="margin-top:16px"></p></div></div></div>
+  <div class="wrap"><div class="g esec" id="e-reg"><h2 class="side lab c1-3">Book</h2>
+    <div class="c4-10"><p class="mid" style="max-width:24ch">Booking takes about three minutes.</p>
+      <ol class="how"><li><b>Your stay</b><span>A shared or private room, and how many places.</span></li><li><b>About you</b><span>Your details and your practice, so the teachers can meet you where you are.</span></li><li><b>Arrival and care</b><span>How you will travel, and anything about food or health we should know.</span></li></ol>
+      <p style="margin-top:28px"><a class="pill" id="e-book" href="#programs">Begin booking</a></p>
+      <p class="meta" style="margin-top:18px;max-width:52ch">The office confirms every place by email within two days. Questions first? Write to <a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a> or call <a class="plain" href="tel:+917364853388" style="white-space:nowrap">+91 73648 53388</a>.</p></div></div></div>
+  <section class="wrap sec last"><div class="g"><div class="side c1-3"><h2 class="lab">Also coming up</h2><a class="meta" href="#programs" style="display:block;margin-top:5px">All programs</a></div><div class="c4-12 cards" id="e-more"></div></div></section>
+</div>
+<div class="view" id="v-book" hidden>
+  <div class="wrap bk"><div class="g bkg">
+    <aside class="c1-4 bksum" aria-label="Your booking">
+      <a class="lab back" id="bk-back" href="#programs">← Program details</a>
+      <div class="bkcard"><div class="im r32"><img id="bk-img" alt=""></div>
+        <div class="bkinfo"><span class="sub" style="margin:0">Your booking</span><h1 class="bkt" id="bk-t"></h1><p class="meta" id="bk-when"></p></div></div>
+      <dl class="facts bkfacts" id="bk-facts"></dl>
+      <ol class="bksteps" id="bk-steps"></ol>
+      <p class="meta bkhelp">Questions? <a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a><br><a class="plain" href="tel:+917364853388">+91 73648 53388</a></p>
+    </aside>
+    <div class="c6-11 bkmain">
+      <div class="bkprog" aria-hidden="true"><span id="bk-pt"></span><i><b id="bk-pb"></b></i></div>
+      <form id="bk" novalidate>
+        <section class="step" data-n="0" aria-labelledby="st0">
+          <h2 class="mid sth" id="st0" tabindex="-1">Your stay</h2>
+          <p class="meta" id="bk-whole" style="margin:0"></p>
+          <fieldset class="q"><legend class="sub">Your room</legend>
+            <div class="choices two">
+              <label class="choice"><input type="radio" name="room" value="shared" checked><span><b>Shared room</b><small>Twin room, bedding provided</small></span></label>
+              <label class="choice"><input type="radio" name="room" value="private"><span><b>Private room</b><small>A few are available, offered on request</small></span></label>
+            </div>
+          </fieldset>
+          <fieldset class="q"><legend class="sub">How many places</legend>
+            <div class="stepper"><button type="button" data-d="-1" aria-label="One fewer place">−</button><output name="placesOut" id="bk-places-o">1</output><input type="hidden" name="places" value="1"><button type="button" data-d="1" aria-label="One more place">+</button><span class="meta" id="bk-places-t">Just me</span></div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-n="1" aria-labelledby="st1" hidden>
+          <h2 class="mid sth" id="st1" tabindex="-1">A little about you</h2>
+          <div class="fields">
+            <label class="meta field">First name<input name="first" autocomplete="given-name" required></label>
+            <label class="meta field">Last name<input name="last" autocomplete="family-name" required></label>
+            <label class="meta field">Email<input name="email" type="email" autocomplete="email" required></label>
+            <label class="meta field">Phone, with country code<input name="phone" type="tel" autocomplete="tel" required placeholder="+91"></label>
+            <label class="meta field w">Country you are travelling from<input name="country" autocomplete="country-name"></label>
+            <label class="meta field w reveal" data-when="places>1">Names of those coming with you<textarea name="companions" rows="2"></textarea></label>
+          </div>
+          <fieldset class="q"><legend class="sub">Your practice</legend>
+            <div class="choices three">
+              <label class="choice"><input type="radio" name="practice" value="new" checked><span><b>New to it</b><small>This will be a beginning</small></span></label>
+              <label class="choice"><input type="radio" name="practice" value="some"><span><b>Some experience</b><small>Courses or occasional practice</small></span></label>
+              <label class="choice"><input type="radio" name="practice" value="regular"><span><b>A regular practice</b><small>Daily, or with a teacher</small></span></label>
+            </div>
+          </fieldset>
+        </section>
+
+        <section class="step" data-n="2" aria-labelledby="st2" hidden>
+          <h2 class="mid sth" id="st2" tabindex="-1">Arrival and care</h2>
+          <fieldset class="q"><legend class="sub">How you will travel</legend>
+            <div class="chips">
+              <label><input type="radio" name="via" value="Pakyong airport" checked><span>Pakyong airport</span></label>
+              <label><input type="radio" name="via" value="Bagdogra airport"><span>Bagdogra airport</span></label>
+              <label><input type="radio" name="via" value="New Jalpaiguri station"><span>New Jalpaiguri station</span></label>
+              <label><input type="radio" name="via" value="By road"><span>By road</span></label>
+            </div>
+            <div class="fields" style="margin-top:22px">
+              <label class="meta field">Arriving on<select name="arrive" id="bk-arrive"></select></label>
+              <label class="meta field">At about<select name="time"><option>Morning</option><option selected>Afternoon</option><option>Evening</option></select></label>
+            </div>
+            <label class="toggle"><input type="checkbox" name="taxi"><span><b>Help me arrange a taxi</b><small>The office can book a driver from the airport or station</small></span></label>
+          </fieldset>
+          <fieldset class="q"><legend class="sub">Food</legend>
+            <p class="meta" style="margin:-4px 0 12px">All meals at the Centre are vegetarian.</p>
+            <div class="chips">
+              <label><input type="checkbox" name="diet" value="Vegan"><span>Vegan</span></label>
+              <label><input type="checkbox" name="diet" value="No onion or garlic"><span>No onion or garlic</span></label>
+              <label><input type="checkbox" name="diet" value="Gluten-free"><span>Gluten-free</span></label>
+              <label><input type="checkbox" name="diet" value="Nut allergy"><span>Nut allergy</span></label>
+            </div>
+          </fieldset>
+          <label class="meta field" style="margin-top:30px">Health, access or anything else we should know<textarea name="care" rows="3" placeholder="Optional"></textarea></label>
+        </section>
+
+        <section class="step" data-n="3" aria-labelledby="st3" hidden>
+          <h2 class="mid sth" id="st3" tabindex="-1">Look it over</h2>
+          <div id="bk-review"></div>
+          <div class="dana"><span class="sub">Dāna</span><p id="bk-dana"></p></div>
+          <label class="toggle check"><input type="checkbox" name="agree" required><span><b>I have read the Centre’s courtesies</b><small>Modest dress, silence in the shrine room, no alcohol or tobacco on the grounds.</small></span></label>
+          <p class="meta" style="margin:8px 0 0 34px"><a class="u" href="#visit-courtesies" target="_blank" rel="noopener">Read the courtesies</a></p>
+        </section>
+
+        <div class="bknav" id="bk-nav"><button type="button" class="bkb" id="bk-prev">Back</button><button type="submit" class="pill" id="bk-next">Continue</button></div>
+        <p class="meta bkdraft">Draft preview: nothing is sent from this page yet.</p>
+      </form>
+
+      <section class="done" id="bk-done" hidden aria-live="polite">
+        <span class="sub" id="bk-ref"></span>
+        <h2 class="title" id="bk-thanks" tabindex="-1"></h2>
+        <p class="mid" id="bk-dline" style="max-width:26ch;margin-top:18px"></p>
+        <ol class="tl"><li><b>Today</b><span id="bk-tl1"></span></li><li><b>Within two days</b><span>The office writes to confirm your place and room, with directions to the Centre.</span></li><li><b>When you arrive</b><span>Check-in details come with your confirmation. Your contribution is offered at the Centre.</span></li></ol>
+        <div class="doneact"><a class="pill" id="bk-ret" href="#programs">Back to the program</a><a class="u" href="#programs">Other programs</a></div>
+        <p class="meta bkdraft">Draft preview: nothing was sent.</p>
+      </section>
+    </div>
+  </div></div>
+</div>
+<div class="view" id="v-journal" hidden>
+  <div class="wrap opening short"><p class="line">Teachings, stories and news from the Centre. These three pieces are placeholders <br>borrowed from Buddha Pāda, to show how a note will read.</p><h1 class="giant">Journal</h1></div>
+  <section class="wrap last"><div class="g"><div class="idx c1-3"><h2 class="lab">Notes</h2><span class="meta">2026</span></div><div class="c4-12 cards" id="posts"></div></div></section>
+</div>
+<div class="view" id="v-post" hidden>
+  <div class="wrap opening short"><a class="lab back" href="#journal">← All notes</a><p class="line" id="p-k"></p><h1 class="title" id="p-t"></h1></div>
+  <section class="wrap last"><div class="g rowgap">
+    <div class="side c1-3"><p class="cap small">Placeholder: text and image from Buddha Pāda, Kalimpong. To be replaced with the Centre’s own writing.</p></div>
+    <div class="c4-12"><div class="im r32"><img id="p-img" alt=""></div></div>
+    <div class="c4-9 prose" id="p-body"></div>
+    <div class="side c1-3" style="margin-top:var(--sec)"><h2 class="lab">More notes</h2></div><div class="c4-12 cards" id="p-more" style="margin-top:var(--sec)"></div>
+  </div></section>
+</div>
+<div class="view" id="v-centre" hidden>
+  <div class="wrap opening short"><p class="line">Its name, its lineage, its teachers and its home <br>on the hill above Gangtok.</p><h1 class="giant">The Centre</h1></div>
+  <section class="wrap"><div class="g rowgap">
+    <div class="idx toc c1-3"><span class="lab">On this page</span><a href="#centre-name">The name</a><a href="#centre-lineage">Lineage</a><a href="#centre-teachers">Teachers</a><a href="#centre-day">A day here</a><a href="#centre-building">The building</a><a href="#centre-support">Support</a></div>
+    <div class="c4-12"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/front2.jpg" alt="The Centre from the courtyard" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">The Centre, from the courtyard</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="centre-name"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">The name</h2><p class="meta" style="margin-top:5px">Nairātmyā · noun · Sanskrit</p>
+      <div class="notes" style="margin-top:24px"><div><b>Philosophical meaning</b>Selflessness, and its inseparable relationship with emptiness.</div><div><b>Vajrayana embodiment</b>The female deity and consort of Hevajra: the wisdom that realises selflessness and emptiness.</div></div></div>
+    <div class="c4-9"><p class="mid">A name that points past itself.</p><div class="prose" style="margin-top:28px"><p>Nairātmyā is a Sanskrit term for Anātman, selflessness, and its inseparable relationship with Śūnyatā, emptiness. In Vajrayana Buddhism, Nairātmyā is also embodied as the female deity and consort of Hevajra.</p>
+      <p>The name was bestowed upon the Centre by His Eminence Dzongsar Jamyang Khyentse Rinpoche, giving it a distinctive spiritual identity.</p>
+      <p>The Centre aspires to be a living space where the Buddhist teachings and sacred heritage of Beyul Demojong are not merely preserved, but actively studied, contemplated, practised, and carried forward for future generations.</p></div></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/wheelp.jpg" alt="The Dharma wheel and two deer above the gate" loading="lazy" style="object-position:50% 70%"></div><figcaption class="cap">Above the gate</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="centre-lineage"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Lineage</h2><p class="meta" style="margin-top:5px">Consecrated October 2026</p></div>
+    <div class="c4-6 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/shrinep.jpg" alt="The shrine room, consecrated in October 2026" loading="lazy" style="object-position:50% 35%"></div><figcaption class="cap">The shrine room</figcaption></figure></div>
+    <div class="c7-12"><p class="mid">Blessed by two masters.</p><div style="margin-top:28px;max-width:46ch"><p><b style="font-weight:500">His Holiness the Sakya Gongma Trichen Rinpoche</b> consecrated and inaugurated the Centre over three days, in the presence of the Hon’ble Chief Minister of Sikkim, and bestowed the Medicine Buddha initiation upon the public.</p>
+      <p style="margin-top:20px"><b style="font-weight:500">His Eminence Dzongsar Jamyang Khyentse Rinpoche</b> gave the Centre its name, and with it a direction: that wisdom should come first.</p><p style="margin-top:24px"><a class="u" href="#lineage">The Sakya lineage</a> &nbsp; <a class="u" href="#rinpoche">Dzongsar Khyentse Rinpoche</a></p></div></div>
+  </div></section>
+
+  <section class="wrap sec" id="centre-teachers"><div class="g">
+    <div class="side c1-3"><h2 class="lab">Visiting teachers</h2><p class="meta" style="margin-top:5px">Invited for each program</p></div>
+    <div class="c4-12"><div class="g teach tg"><div class="im r45 tpic"><img src="assets/w-punya.jpg" alt="Lotsawa Punya Prasad Parajuli" loading="lazy" style="object-position:50% 25%"></div><div class="tbio"><h3 class="mid">Lotsawa Punya Prasad Parajuli</h3><span class="meta">Scholar and translator</span><p>Drawn to spirituality since his youth, he has dedicated most of his life to studying, practising, teaching and translating Buddhist philosophy. He has translated over 60 sādhana texts and served as a translator for Chokyi Nyima Rinpoche, Mingyur Rinpoche, Dzongsar Khyentse Rinpoche and Tsoknyi Rinpoche. He is a visiting professor of Carleton College’s Bodhgaya program.</p></div></div>
+      <div class="g teach tg"><div class="im r45 tpic"><img src="assets/w-arun.jpg" alt="Arun Poudel" loading="lazy" style="object-position:50% 30%"></div><div class="tbio"><h3 class="mid">Arun Poudel</h3><span class="meta">Meditation teacher</span><p>A licensed teacher of Anytime Anywhere Meditation, designed by Mingyur Rinpoche, he leads Joy of Living meditation groups in Nepal, teaches Buddhist philosophy at Lumbini Buddhist University and directs the Buddha Prakash Foundation.</p></div></div></div>
+  </div></section>
+
+  <section class="wrap sec" id="centre-day"><div class="g">
+    <div class="side c1-3"><h2 class="lab">A day here</h2><p class="meta" style="margin-top:5px">The rhythm of a retreat day</p><p class="cap small" style="margin-top:24px;color:var(--gold-ink)">Draft timetable, to be confirmed by the Centre.</p></div>
+    <div class="c4-10"><div class="day"><ol style="margin-top:0">
+      <li><time>6:00</time><div>Wake-up bell</div></li><li><time>6:30 – 7:30</time><div>Morning practice<p>Sitting in the shrine room, with opening prayers.</p></div></li><li><time>7:30</time><div>Breakfast</div></li>
+      <li><time>9:00 – 12:00</time><div>Teaching<p>Two sessions with a tea break.</p></div></li><li><time>12:30</time><div>Lunch and rest</div></li>
+      <li><time>2:30 – 5:00</time><div>Contemplation and practice<p>Guided practice, discussion, questions and answers.</p></div></li><li><time>6:00</time><div>Dinner</div></li>
+      <li><time>7:30 – 8:30</time><div>Evening practice and dedication</div></li><li><time>9:30</time><div>Silence until morning</div></li></ol></div></div>
+  </div></section>
+
+  <section class="wrap sec" id="centre-building"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">The building</h2><div class="small" style="margin-top:15px"><p>Low stone walls carry dark tiled roofs with gilded finials. A covered walkway runs the length of the main wing and opens onto a terrace facing the hills.</p><p>Above the gate, two deer flank the Dharma wheel.</p></div></div>
+    <div class="c4-9"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/roof.jpg" alt="Tiled roofs with gilded finials and a golden prayer wheel against the hills" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Roofs and the prayer wheel</figcaption></figure></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/doorp.jpg" alt="Timber doors opening onto the shrine room" loading="lazy"></div><figcaption class="cap">The shrine room, from the doorway</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec last" id="centre-support"><div class="g">
+    <div class="side c1-3"><h2 class="lab">Support</h2><p class="meta" style="margin-top:5px">The Centre runs on generosity</p></div>
+    <div class="c4-9"><p class="mid">Teachings here are offered in the spirit of dāna, so that no one is turned away.</p><div class="prose" style="margin-top:28px"><p>Contributions from participants cover food and lodging. Everything else, from the upkeep of the shrine room to the travel of visiting teachers, depends on those who are able to give more.</p><p>You can sponsor a place on a retreat for someone who could not otherwise come, make an offering towards a program, or give your time as a volunteer.</p><p><a class="u" href="#visit-contact">Write to the office</a></p></div></div>
+  </div></section>
+</div>
+<div class="view" id="v-lineage" hidden>
+  <div class="wrap opening short"><p class="line">The Sakya tradition, one of the four great schools of Tibetan Buddhism, <br>and the lineage in which the Centre was consecrated.</p><h1 class="giant">Sakya</h1></div>
+  <section class="wrap"><div class="g rowgap">
+    <div class="idx toc c1-3"><span class="lab">On this page</span><a href="#lineage-origins">Origins</a><a href="#lineage-founders">The five founders</a><a href="#lineage-lamdre">Lamdré</a><a href="#lineage-nairatmya">Nairātmyā and Virūpa</a><a href="#lineage-holders">The throne holders</a><a href="#lineage-centre">The Centre</a></div>
+    <div class="c4-12"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/w-sakya-mon.jpg" alt="The great walled assembly hall of Sakya Monastery, Tibet, below bare hills" loading="lazy" style="object-position:50% 62%"></div><figcaption class="cap">Sakya Monastery, Tsang, Tibet, the seat of the tradition since 1073</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="lineage-origins"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Origins</h2><p class="meta" style="margin-top:5px">Sakya · “pale earth” · 1073</p></div>
+    <div class="c4-9"><p class="mid">A monastery on a patch of pale earth, and a family that has held its teachings for nearly a thousand years.</p><div class="prose" style="margin-top:28px">
+      <p>The Sakya school takes its name from the place where it began. In 1073 Khön Könchok Gyalpo founded a monastery in the Tsang region of Tibet, beside a hillside of pale grey earth: <em>sa kya</em>. He had studied under the translator Drokmi Lotsāwa, who had brought back from India the teachings that would become the heart of the tradition.</p>
+      <p>From the beginning the lineage has been held within the Khön family, passing from generation to generation alongside the transmission from teacher to student. It is one of the four major schools of Tibetan Buddhism, with the Nyingma, Kagyu and Geluk, and is known for joining rigorous scholarship with profound tantric practice.</p></div></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-sakya-mon6.jpg" alt="The long red-striped wall of the southern monastery at Sakya" loading="lazy" style="object-position:28% 50%"></div><figcaption class="cap">The southern monastery at Sakya, its walls striped in the colours of the tradition</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="lineage-founders"><div class="g">
+    <div class="side c1-3"><h2 class="lab">The five founders</h2><p class="meta" style="margin-top:5px">Jetsün Gongma Nga</p></div>
+    <div class="c4-10"><dl class="dl names">
+      <div><dt>Sachen Kunga Nyingpo<br><span class="meta">1092–1158</span></dt><dd>Gathered the tradition’s teachings into one body. In a vision at the age of twelve he received from Mañjuśrī the four lines of Parting from the Four Attachments.</dd></div>
+      <div><dt>Loppön Sönam Tsemo<br><span class="meta">1142–1182</span></dt><dd>Scholar and commentator, who set out the general system of the tantras.</dd></div>
+      <div><dt>Jetsün Drakpa Gyaltsen<br><span class="meta">1147–1216</span></dt><dd>A lay yogi who spent his life in practice and writing, and taught his nephew Sakya Paṇḍita.</dd></div>
+      <div><dt>Sakya Paṇḍita Kunga Gyaltsen<br><span class="meta">1182–1251</span></dt><dd>Among the greatest scholars Tibet has produced, master of logic, poetics and all five sciences, and author of the Treasury of Valid Reasoning.</dd></div>
+      <div><dt>Drogön Chögyal Phakpa<br><span class="meta">1235–1280</span></dt><dd>Teacher to Kublai Khan, under whom the Sakya school came to guide the whole of Tibet.</dd></div>
+    </dl></div>
+    <div class="c4-6 half" style="margin-top:var(--row)"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-sapan2.jpg" alt="Thangka of Sakya Paṇḍita and Chögyal Phakpa, surrounded by lineage masters" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Sakya Paṇḍita and Chögyal Phakpa. Thangka, Tibet</figcaption></figure></div>
+    <div class="c7-9 half" style="margin-top:var(--row)"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-sonamtsemo.jpg" alt="Thangka of Sönam Tsemo seated among the masters of his lineage" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Sönam Tsemo and his lineage. Thangka, LACMA</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="lineage-lamdre"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Lamdré</h2><p class="meta" style="margin-top:5px">The path and its result</p></div>
+    <div class="c4-6 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-hevajra-mandala.jpg" alt="Painted mandala of Hevajra in red, gold and green" loading="lazy" style="object-position:50% 50%"></div><figcaption class="cap">Mandala of Hevajra, the tantra at the root of Lamdré</figcaption></figure></div>
+    <div class="c7-12"><p class="mid">The result is already present in the path.</p><div class="prose" style="margin-top:28px">
+      <p>The central teaching of the Sakya school is Lamdré, “the path and its result”. It is a complete path to awakening, drawn from the Hevajra Tantra and the instructions of the Indian mahāsiddha Virūpa, and it joins the sūtra teachings of the Mahāyāna with the practice of tantra.</p>
+      <p>Its view is the inseparability of saṃsāra and nirvāṇa: that confusion and awakening are not two different places, but the same mind, unrecognised and recognised.</p>
+      <p>Beside it stands a teaching short enough to remember for a lifetime, Parting from the Four Attachments:</p></div>
+      <blockquote class="verse"><p>If you are attached to this life, you are not a practitioner.<br>If you are attached to saṃsāra, you have no renunciation.<br>If you are attached to your own benefit, you have no bodhicitta.<br>If grasping arises, you do not have the view.</p><footer class="meta">Parting from the Four Attachments, received by Sachen Kunga Nyingpo</footer></blockquote></div>
+  </div></section>
+
+  <section class="wrap sec" id="lineage-nairatmya"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Nairātmyā and Virūpa</h2><p class="meta" style="margin-top:5px">Where the Centre’s name comes from</p></div>
+    <div class="c4-9"><div class="prose">
+      <p>Virūpa was an abbot of the great monastic university of Nālandā. After many years of practice without sign of result, the story goes, he was ready to give up. That night Vajra Nairātmyā, the consort of Hevajra and the embodiment of the wisdom that realises selflessness, appeared to him and gave him empowerment and instruction. Over six nights he passed through the stages of realisation.</p>
+      <p>What he received from her became the Lamdré. Every Sakya practitioner since has stood in a line that begins with Nairātmyā.</p>
+      <p>This is the name His Eminence Dzongsar Jamyang Khyentse Rinpoche gave the Centre: a reminder that study and practice here have one aim, the wisdom that sees through the self.</p>
+      <p><a class="u" href="#rinpoche">About Dzongsar Khyentse Rinpoche</a></p></div></div>
+    <div class="c4-6 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-virupa.jpg" alt="Gilt bronze of the mahāsiddha Virūpa, one hand raised to halt the sun" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Virūpa, who halted the sun. Gilt bronze, Cleveland Museum of Art</figcaption></figure></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-nairatmya.jpg" alt="Gilt bronze figure of the goddess Nairātmyā" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Nairātmyā. Gilt bronze, Tibet. LACMA</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="lineage-holders"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">The throne holders</h2><p class="meta" style="margin-top:5px">Sakya Trizin</p></div>
+    <div class="c4-9"><div class="prose" style="margin-bottom:32px"><p>The head of the school is the Sakya Trizin, “holder of the Sakya throne”, drawn from the two palaces of the Khön family, the Drolma Phodrang and the Phuntsok Phodrang. Since 2017 the throne has been held for a fixed term, in turn.</p></div>
+      <dl class="dl names">
+      <div><dt>41st Sakya Trizin</dt><dd>His Holiness the Sakya Gongma Trichen Rinpoche, Ngawang Kunga, born in 1945. He held the throne from 1959 to 2017, and consecrated the Centre in October 2026.</dd></div>
+      <div><dt>42nd Sakya Trizin</dt><dd>His Holiness Ratna Vajra Rinpoche, enthroned in 2017.</dd></div>
+      <div><dt>43rd Sakya Trizin</dt><dd>His Holiness Gyana Vajra Rinpoche, enthroned in 2022.</dd></div>
+      <div><dt>Branches</dt><dd>The Ngor and Tsar traditions, each with its own seat and transmissions, flow from the same source.</dd></div>
+    </dl></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-trizin.jpg" alt="His Holiness the Sakya Gongma Trichen Rinpoche, smiling, in yellow and maroon robes" loading="lazy" style="object-position:45% 30%"></div><figcaption class="cap">His Holiness the Sakya Gongma Trichen Rinpoche</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec last" id="lineage-centre"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">The Centre</h2><p class="meta" style="margin-top:5px">October 2026</p><p class="cap small" style="margin-top:24px;color:var(--gold-ink)">Draft: this page is written from general knowledge of the Sakya tradition, to show what a lineage page could hold. The Centre should check and correct every statement before it is published.</p></div>
+    <div class="c4-9"><p class="mid">Consecrated by His Holiness the Sakya Gongma Trichen Rinpoche.</p><div class="prose" style="margin-top:28px"><p>Over three days in October 2026, His Holiness consecrated and inaugurated the Centre in the presence of the Hon’ble Chief Minister of Sikkim, and bestowed the Medicine Buddha initiation upon the public.</p><p>While the Centre was consecrated in the Sakya tradition, its doors are open in the non-sectarian spirit of its name-giver: teachers of every authentic lineage are invited to teach here.</p><p><a class="u" href="#e-inauguration">The consecration, 20–22 October 2026</a></p></div></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/doorp.jpg" alt="Timber doors opening onto the shrine room" loading="lazy"></div><figcaption class="cap">The shrine room, from the doorway</figcaption></figure></div>
+  </div></section>
+</div>
+<div class="view" id="v-rinpoche" hidden>
+  <div class="wrap opening short"><a class="lab back" href="#lineage">← The Sakya lineage</a><p class="line">His Eminence Dzongsar Jamyang Khyentse Rinpoche <br>gave the Centre its name.</p><h1 class="giant" aria-label="Dzongsar Khyentse Rinpoche">KHYENTSE</h1></div>
+  <section class="wrap"><div class="g rowgap">
+    <div class="idx toc c1-3"><span class="lab">On this page</span><a href="#rinpoche-life">Life</a><a href="#rinpoche-teachers">Teachers and lineage</a><a href="#rinpoche-work">Work</a><a href="#rinpoche-books">Books and films</a><a href="#rinpoche-centre">Rinpoche and the Centre</a></div>
+    <div class="c4-9"><p class="mid">“The name Nairātmyā was bestowed upon the Centre by His Eminence Dzongsar Jamyang Khyentse Rinpoche, giving it a distinctive spiritual identity.”</p><p class="meta" style="margin-top:14px">From the Centre’s founding statement</p></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-dkr.jpg" alt="Dzongsar Jamyang Khyentse Rinpoche, smiling, speaking into a microphone" loading="lazy" style="object-position:50% 30%"></div><figcaption class="cap">Dzongsar Jamyang Khyentse Rinpoche</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="rinpoche-life"><div class="g">
+    <div class="side c1-3"><h2 class="lab">Life</h2><p class="meta" style="margin-top:5px">Born 1961, Bhutan</p></div>
+    <div class="c4-9 prose"><p>Dzongsar Jamyang Khyentse Rinpoche, also known as Khyentse Norbu, was born in Bhutan in 1961. He is the son of Thinley Norbu Rinpoche and the grandson of Kyabje Dudjom Rinpoche.</p>
+      <p>At the age of seven he was recognised by His Holiness Sakya Trizin as the incarnation of Jamyang Khyentse Chökyi Lodrö, the great master of Dzongsar Monastery in eastern Tibet, and so as the holder of the Khyentse lineage that began with Jamyang Khyentse Wangpo in the nineteenth century.</p>
+      <p>He studied at Sakya College in India and received teachings from many of the greatest masters of the last century, above all Dilgo Khyentse Rinpoche.</p></div>
+  </div></section>
+
+  <section class="wrap sec"><div class="g rowgap">
+    <div class="c4-12"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/w-dkr-bhutan.jpg" alt="A great crowd gathered on a field in Bhutan before a temple pavilion" loading="lazy" style="object-position:50% 55%"></div><figcaption class="cap">A public blessing given by Rinpoche in Lhuntse, Bhutan</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="rinpoche-teachers"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Teachers and lineage</h2><p class="meta" style="margin-top:5px">Rimé · without bias</p></div>
+    <div class="c4-6 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/w-chokyilodro.jpg" alt="Black and white photograph of Jamyang Khyentse Chökyi Lodrö seated on a throne" loading="lazy" style="object-position:50% 35%"></div><figcaption class="cap">Jamyang Khyentse Chökyi Lodrö (1893–1959), Rinpoche’s predecessor</figcaption></figure></div>
+    <div class="c7-12"><p class="mid">A holder of every lineage, in the spirit of the Khyentse masters.</p><div class="prose" style="margin-top:28px">
+      <p>The Khyentse lineage is the source of the Rimé movement: the conviction that each of the schools of Tibetan Buddhism holds a complete and authentic path, and that all of them should be preserved without mixing and without rivalry.</p>
+      <p>Rinpoche has received and passes on the transmissions of the Sakya, Nyingma, Kagyu and Geluk schools. Dzongsar itself is a Sakya monastery, which is the thread that connects him to the tradition in which the Centre was consecrated.</p>
+      <p><a class="u" href="#lineage">The Sakya lineage</a></p></div></div>
+  </div></section>
+
+  <section class="wrap sec" id="rinpoche-work"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Work</h2><p class="meta" style="margin-top:5px">Institutions he founded or guides</p></div>
+    <div class="c4-10"><dl class="dl names">
+      <div><dt>Dzongsar Monastery and Institute</dt><dd>He oversees the monastery in eastern Tibet and its monastic colleges in India and Bhutan, where several thousand monks study.</dd></div>
+      <div><dt>Siddhartha’s Intent</dt><dd>An international association of centres that organises his teachings and retreats.</dd></div>
+      <div><dt>Khyentse Foundation</dt><dd>Founded in 2001 to support Buddhist study and practice across all traditions, through scholarships, monastic education and academic chairs.</dd></div>
+      <div><dt>84000</dt><dd>Translating the Words of the Buddha: a long-term effort to translate the whole Tibetan canon into modern languages and make it freely available.</dd></div>
+      <div><dt>Lotus Outreach</dt><dd>Education and care for vulnerable women and children in Asia.</dd></div>
+    </dl></div>
+    <div class="c4-9"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/w-dzongsar-mon.jpg" alt="Dzongsar Monastery on a ridge in Kham, eastern Tibet" loading="lazy" style="object-position:50% 88%"></div><figcaption class="cap">Dzongsar Monastery, Kham, eastern Tibet</figcaption></figure></div>
+  </div></section>
+
+  <section class="wrap sec" id="rinpoche-books"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Books and films</h2><p class="meta" style="margin-top:5px">As Khyentse Norbu, he is also a filmmaker</p></div>
+    <div class="c4-6"><h3 class="sub">Books</h3><dl class="dl years"><div><dt>2007</dt><dd>What Makes You Not a Buddhist</dd></div><div><dt>2012</dt><dd>Not for Happiness</dd></div><div><dt>2016</dt><dd>The Guru Drinks Bourbon?</dd></div><div><dt>2020</dt><dd>Living is Dying</dd></div></dl></div>
+    <div class="c7-9"><h3 class="sub">Films</h3><dl class="dl years"><div><dt>1999</dt><dd>The Cup</dd></div><div><dt>2003</dt><dd>Travellers and Magicians</dd></div><div><dt>2013</dt><dd>Vara: A Blessing</dd></div><div><dt>2016</dt><dd>Hema Hema: Sing Me a Song While I Wait</dd></div><div><dt>2019</dt><dd>Looking for a Lady with Fangs and a Moustache</dd></div></dl></div>
+  </div></section>
+
+  <section class="wrap sec last" id="rinpoche-centre"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Rinpoche and the Centre</h2><p class="cap small" style="margin-top:24px;color:var(--gold-ink)">Draft: written from public knowledge of Rinpoche’s life. Dates, titles and the account of his connection with the Centre must be confirmed by the Centre, and ideally by Rinpoche’s office, before publication.</p></div>
+    <div class="c4-9"><p class="mid">A name, and with it a direction.</p><div class="prose" style="margin-top:28px"><p>Nairātmyā means selflessness. In giving the Centre this name, Rinpoche pointed it towards wisdom first: a place where the teachings are heard, examined and practised until they are understood, rather than only honoured.</p><p>The Centre hopes to welcome Rinpoche to teach here.</p><p><a class="u" href="#centre-name">More on the name</a></p></div></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/walk.jpg" alt="The covered walkway in afternoon light" loading="lazy" style="object-position:50% 60%"></div><figcaption class="cap">The walkway</figcaption></figure></div>
+  </div></section>
+</div>
+<div class="view" id="v-visit" hidden>
+  <div class="wrap opening short"><p class="line">Come for a day, or stay for a retreat.<br>Near New STNM Hospital, Sochakgang, Gangtok.</p><h1 class="giant">Visit</h1></div>
+  <section class="wrap"><div class="g rowgap">
+    <div class="idx toc c1-3"><span class="lab">On this page</span><a href="#visit-stay">Staying</a><a href="#visit-travel">Getting here</a><a href="#visit-bring">What to bring</a><a href="#visit-around">Around Gangtok</a><a href="#visit-courtesies">Courtesies</a><a href="#visit-faq">Questions</a><a href="#visit-contact">Contact</a></div>
+    <div class="c4-9"><figure class="fig" style="margin:0"><div class="im r32"><img src="assets/w-kangch.jpg" alt="The snow range of Kangchenjunga above forested ridges, seen from Gangtok" loading="lazy" style="object-position:50% 40%"></div><figcaption class="cap">Kangchenjunga from Gangtok, on a clear morning</figcaption></figure></div>
+    <div class="c10-12 half"><figure class="fig" style="margin:0"><div class="im r45"><img src="assets/veranp.jpg" alt="The verandah, open to the valley" loading="lazy" style="object-position:50% 60%"></div><figcaption class="cap">The verandah</figcaption></figure></div>
+  </div></section>
+  <div class="wrap"><div class="g esec" id="visit-stay"><h2 class="side lab c1-3">Staying</h2><div class="c4-9 prose"><p>The Centre keeps simple rooms for registered participants and retreatants. Bedding is provided; please bring a towel, toiletries and warm layers.</p><p>Vegetarian meals are prepared in the Centre’s kitchen. Tell us about allergies when you register.</p></div></div></div>
+  <div class="wrap"><div class="g esec" id="visit-travel"><h2 class="side lab c1-3">Getting here</h2><div class="c4-10"><dl class="dl"><div><dt>By air</dt><dd>Pakyong (PYG), about 30 km. Bagdogra (IXB), about 125 km, four to five hours by road.</dd></div><div><dt>By rail</dt><dd>New Jalpaiguri (NJP), then a shared or private taxi to Gangtok.</dd></div><div><dt>In town</dt><dd>Ask any taxi for the New STNM Hospital at Sochakgang.</dd></div><div><dt>Permits</dt><dd>Foreign nationals need a permit to enter Sikkim, issued at the Rangpo and Melli checkposts.</dd></div></dl></div></div></div>
+  <div class="wrap"><div class="g esec" id="visit-bring"><h2 class="side lab c1-3">What to bring</h2><div class="c4-10"><dl class="dl"><div><dt>Clothing</dt><dd>Loose, modest clothes for sitting. Gangtok is at 1,650 m: bring warm layers from October to March, and a rain jacket from June to September.</dd></div><div><dt>For practice</dt><dd>A notebook and pen. Cushions and chairs are provided; bring your own shawl if you have one.</dd></div><div><dt>Essentials</dt><dd>Towel, toiletries, a torch, any regular medication, and a refillable water bottle.</dd></div><div><dt>Leave behind</dt><dd>Work, if you can. Phones are kept silent and out of the shrine room.</dd></div></dl></div></div></div>
+  <section class="wrap sec" id="visit-around"><div class="g rowgap">
+    <div class="side c1-3"><h2 class="lab">Around Gangtok</h2><p class="meta" style="margin-top:5px">For a free afternoon</p></div>
+    <div class="c4-12 cards">
+      <figure class="card" style="margin:0"><div class="im r45"><img src="assets/w-rumtek.jpg" alt="The golden roofs of Rumtek Monastery" loading="lazy" style="object-position:50% 50%"></div><span class="t">Rumtek Monastery</span><span class="meta"><span>Seat of the Karma Kagyu in exile · 24 km</span></span></figure>
+      <figure class="card" style="margin:0"><div class="im r45"><img src="assets/w-enchey.jpg" alt="Enchey Monastery among trees" loading="lazy" style="object-position:50% 50%"></div><span class="t">Enchey Monastery</span><span class="meta"><span>A Nyingma monastery above the town · 3 km</span></span></figure>
+      <figure class="card" style="margin:0"><div class="im r45"><img src="assets/w-dodrul.jpg" alt="The white Do-drul Chorten with its gilded spire, Gangtok" loading="lazy" style="object-position:50% 40%"></div><span class="t">Do-drul Chorten</span><span class="meta"><span>A great stupa ringed by prayer wheels · 4 km</span></span></figure>
+    </div>
+  </div></section>
+  <div class="wrap"><div class="g esec" id="visit-courtesies"><h2 class="side lab c1-3">Courtesies</h2><div class="c4-9 prose"><p>Dress modestly and remove shoes before the shrine room. Keep phones silent, and ask before photographing teachers, monastics or rituals. No alcohol, tobacco or intoxicants on the grounds.</p></div></div></div>
+  <div class="wrap"><div class="g esec" id="visit-faq"><div class="side c1-3"><h2 class="lab">Questions</h2><p class="cap small" style="margin-top:24px;color:var(--gold-ink)">Draft answers, to be confirmed by the Centre.</p></div><div class="c4-10"><dl class="dl">
+    <div><dt>Do I need to be a Buddhist?</dt><dd>No. Most programs are open to anyone with an interest in study or meditation. Where a program asks for prior experience or an empowerment, its page says so.</dd></div>
+    <div><dt>What does it cost?</dt><dd>Teachings are offered by donation. A contribution covers food and lodging, and help is available if that is difficult.</dd></div>
+    <div><dt>Which language?</dt><dd>It depends on the teacher: Nepali, English, Tibetan or Hindi, with translation where possible. Each program page gives its language.</dd></div>
+    <div><dt>Can I come for a day?</dt><dd>Yes. Visitors are welcome to see the shrine room and sit quietly. During silent retreats, visiting hours are limited.</dd></div>
+    <div><dt>Can I stay without attending a program?</dt><dd>Rooms are kept for participants and retreatants. Write to us about a personal retreat.</dd></div>
+    <div><dt>Is the Centre accessible?</dt><dd>The main wing and shrine room are on one level, reached by a ramp from the courtyard. Tell us what you need when you register.</dd></div>
+  </dl></div></div></div>
+  <div class="wrap last"><div class="g esec" id="visit-contact"><h2 class="side lab c1-3">Contact</h2>
+    <div class="c4-10"><dl class="dl" style="margin-bottom:40px"><div><dt>Address</dt><dd>Nyiya Nairātmyā Centre, near New STNM Hospital, Sochakgang, Gangtok, East Sikkim, India</dd></div><div><dt>Email</dt><dd><a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a class="plain" href="tel:+917364853388" style="white-space:nowrap">+91 73648 53388</a></dd></div></dl>
+      <form data-f><label class="meta">Name *<input name="name" autocomplete="name" required></label><label class="meta">Email *<input name="email" type="email" autocomplete="email" required></label><label class="meta w">Message<textarea name="message"></textarea></label><div class="w"><button class="btn" type="submit">Send message</button></div></form></div></div></div>
+</div>
+<div class="view" id="v-credits" hidden>
+  <div class="wrap opening short"><p class="line">Where the photographs and paintings on this site come from.</p><h1 class="title">Picture credits</h1></div>
+  <section class="wrap last"><div class="g"><div class="side c1-3"><p class="cap small" style="color:var(--gold-ink)">Draft: before launch, add the exact licence and author line for each Commons file, and written permission for every teacher’s photograph.</p></div><div class="c4-10 stackgap2"><div class="credit"><h3 class="lab" style="margin-bottom:6px">Wikimedia Commons (free licence</h3><p class="meta" style="margin-bottom:12px;max-width:60ch">check each file's page for the exact licence and attribution line)</p><dl class="dl"><div><dt>w-sakya-mon.jpg</dt><dd>Sakya Monastery, Sakya, Tibet</dd></div><div><dt>w-sakya-mon6.jpg</dt><dd>Sakya Monastery, Tibet (6)</dd></div><div><dt>w-sapan2.jpg</dt><dd>Sakya Pandita Kunga Gyaltsen and Drogon Chogyal Phagpa</dd></div><div><dt>w-sonamtsemo.jpg</dt><dd>Sonam Tsemo (1142–1182) and His Lineage, LACMA M.70.57</dd></div><div><dt>w-hevajra-mandala.jpg</dt><dd>Hevajra Mandala, Google Art Project</dd></div><div><dt>w-nairatmya.jpg</dt><dd>The Buddhist Goddess Nairatmya, LACMA M.70.1.4</dd></div><div><dt>w-nairatmya-mandala.jpg</dt><dd>A Thangka depicting a Vajra Nairatmya Mandala, Tibet, 18th century</dd></div><div><dt>w-virupa.jpg</dt><dd>Virupa, Cleveland Museum of Art</dd></div><div><dt>w-trizin.jpg</dt><dd>Sakya Trizin Ngawang Kunga</dd></div><div><dt>w-dkr.jpg</dt><dd>Dzongsar Jamyang Khyentse Rinpoche, 2006</dd></div><div><dt>w-chokyilodro.jpg</dt><dd>Dzongsar Khyentse Chokyi Lodro</dd></div><div><dt>w-dkr-bhutan.jpg</dt><dd>Lhuntse, blessing by Dzongsar Jamyang Khyentse Rinpoche (15223612094)</dd></div><div><dt>w-dzongsar-mon.jpg</dt><dd>Dzongsar Monastery 01</dd></div><div><dt>w-mingyur.jpg</dt><dd>Mingyur Rinpoche</dd></div><div><dt>w-gampo-stupa.jpg</dt><dd>Stupa of Enlightenment, Gampo Abbey</dd></div><div><dt>w-lamps.jpg</dt><dd>Prayer Lamps at Jamchen Lhakhang Monastery, Boudhanath</dd></div><div><dt>w-kangch.jpg</dt><dd>Kanchenjunga range viewed from Zoological Park, Gangtok</dd></div><div><dt>w-rumtek.jpg</dt><dd>Rumtek Monastery 04</dd></div><div><dt>w-enchey.jpg</dt><dd>Enchey Monastery</dd></div><div><dt>w-dodrul.jpg</dt><dd>Do-drul Chorten Stupa, Gangtok, Sikkim</dd></div></dl></div><div class="credit"><h3 class="lab" style="margin-bottom:6px">Teachers’ photographs</h3><p class="meta" style="margin-bottom:12px;max-width:60ch">from the teachers’ own or host organisations’ pages. Ask each teacher for permission and a preferred portrait before launch</p><dl class="dl"><div><dt>w-punya-teaching.jpg / w-punya.jpg</dt><dd>Punya Prasad Parajuli, Carleton College Buddhist Studies in Bodh Gaya</dd></div><div><dt>w-arun.jpg</dt><dd>Arun Poudel, Tergar Meditation Community blog</dd></div><div><dt>w-prosenjit.jpg, w-weave.jpg, w-yamuna.jpg, w-kunsang.jpg, w-gyalsey.jpg, w-roy.jpg, w-shabnam.jpg, w-sadia.jpg, ev-metta.jpg, ev-ngondro.jpg, t-*.jpg</dt><dd>Buddha Pāda program pages</dd></div><div><dt>w-michelle.jpg</dt><dd>Michelle Faye Pereira, The Little Sanctuary</dd></div><div><dt>w-nicola-art.jpg</dt><dd>Nicola Durvasula, Untitled (interlude), 2015, Philosophy Arts</dd></div></dl></div><div class="credit"><h3 class="lab" style="margin-bottom:6px">The Centre’s own photographs</h3><p class="meta" style="margin-bottom:12px;max-width:60ch"></p><dl class="dl"><div><dt>All other photographs</dt><dd>Nyiya Nairātmyā Centre, Gangtok</dd></div></dl></div></div></div></section>
+</div>
+</main>
+<footer class="foot"><div class="wrap">
+  <div class="g">
+    <div class="c1-3"><svg class="mk" viewBox="0 0 661.8 948.26" role="img" aria-label="Nyiya Nairātmyā Centre"><path fill="currentColor" fill-rule="evenodd" d="M654.5,942.8C652.1,941.5 644.5,936.9 629.2,927.3C616.9,919.6 608.3,914.2 581.0,896.8C574.9,892.9 568.2,888.6 566.0,887.3C563.8,885.9 558.8,882.7 554.8,880.1C550.8,877.5 545.5,874.0 542.9,872.4C525.3,861.2 496.6,842.7 492.3,839.8C487.1,836.4 485.7,836.2 484.0,838.2C481.7,841.1 454.5,863.2 440.2,874.0C430.5,881.3 404.9,898.9 404.0,898.9C403.9,898.9 400.8,900.7 397.1,902.8C373.1,917.1 360.7,920.6 334.2,920.6C289.0,920.6 244.4,910.5 187.7,887.5C163.3,877.6 142.9,867.5 107.3,847.7C78.1,831.5 35.0,803.0 27.7,795.2C25.2,792.6 26.8,791.5 30.4,793.3C57.2,806.5 88.6,818.2 125.4,828.7C159.7,838.5 204.7,844.9 239.4,844.9C282.8,844.9 313.4,837.7 347.7,819.4C389.4,797.2 417.2,763.5 425.6,725.0C426.9,718.9 426.9,716.5 427.1,639.1C427.3,595.3 427.2,558.8 427.1,558.0C426.6,556.3 425.3,555.7 413.9,553.1C408.8,552.0 399.2,549.7 392.6,548.1C386.0,546.5 379.5,545.1 378.1,545.1L375.7,544.9L375.3,612.7C375.0,673.3 374.9,681.2 373.8,686.7C366.7,725.2 345.0,752.5 303.9,774.6C266.3,794.9 223.2,801.6 174.8,794.5C125.3,787.2 67.7,761.7 21.1,726.5C7.7,716.3 4.7,713.4 6.5,712.2C6.9,712.0 14.5,715.2 23.5,719.3C46.8,730.0 60.6,735.4 76.0,739.9C147.8,760.8 216.6,750.7 255.2,713.7C270.5,699.0 278.3,683.3 281.2,661.1C282.8,649.1 283.2,535.3 281.7,533.2C279.9,530.8 263.9,527.8 252.9,527.8C241.2,527.8 237.8,529.2 232.5,536.2C228.8,541.1 229.1,557.9 233.5,589.7C235.9,606.7 236.2,630.3 234.2,641.1C230.5,660.8 221.0,675.9 206.0,685.8C182.6,701.4 145.1,705.8 113.4,696.7C56.5,680.4 29.2,613.2 56.6,557.1C69.8,530.2 95.2,511.6 130.0,503.5C155.8,497.5 191.9,496.8 225.9,501.8C231.1,502.6 237.2,503.4 239.4,503.7C241.5,504.0 245.0,504.6 246.9,505.0C248.9,505.4 253.1,506.2 256.2,506.7C259.2,507.3 266.0,508.7 271.1,509.8C276.2,510.9 280.9,511.7 281.5,511.4C282.8,510.9 283.0,481.0 281.7,479.3C281.2,478.7 278.5,477.5 275.7,476.8C260.7,472.6 248.1,467.8 232.0,459.9C217.1,452.6 192.0,438.5 179.5,430.4C177.7,429.2 173.6,426.6 170.6,424.6C167.5,422.6 162.7,419.6 160.0,417.8C139.5,404.5 103.3,377.5 80.3,358.3C65.0,345.5 38.2,321.2 28.0,310.9C22.8,305.7 22.2,304.8 23.1,304.0C23.9,303.2 53.0,303.0 230.8,302.6L437.6,302.1L444.8,308.0C448.8,311.2 458.1,318.7 465.6,324.7C473.0,330.6 487.2,342.0 497.2,349.9C507.1,357.9 515.6,364.9 516.1,365.4C516.7,366.2 516.9,416.9 516.9,597.4C516.9,724.4 517.1,828.8 517.3,829.3C517.6,829.9 519.7,831.8 522.2,833.6C524.6,835.4 547.6,853.7 573.3,874.3C599.0,894.8 621.9,913.1 624.2,915.0C642.5,929.5 656.9,941.6 657.1,942.5C657.3,943.9 656.8,943.9 654.5,942.8ZM427.0,539.6C427.9,537.2 427.4,397.3 426.5,396.5C425.8,396.0 418.5,395.8 400.6,395.9L375.7,396.1L375.5,462.1C375.4,524.4 375.4,528.1 376.5,528.7C377.1,529.0 385.4,531.1 394.8,533.4C404.2,535.6 414.6,538.2 417.8,539.0C425.0,540.8 426.5,540.9 427.0,539.6ZM316.4,265.1C288.2,261.1 257.3,242.6 218.6,206.5C210.4,198.8 208.8,197.2 197.6,185.0C180.1,166.0 160.7,140.8 160.7,137.0C160.7,133.8 164.1,136.2 177.8,149.2C189.7,160.5 192.7,163.1 200.6,169.6C233.1,196.4 257.9,207.4 285.3,207.4C308.6,207.4 331.5,196.1 345.6,177.5C348.2,174.1 348.2,174.1 334.2,164.1C328.8,160.3 321.9,155.5 319.0,153.4C303.5,142.4 269.7,119.6 250.1,107.0C231.4,94.9 227.8,92.5 227.6,91.8C226.3,88.4 256.1,56.0 277.9,37.2C296.3,21.3 319.3,5.2 323.6,5.3C325.7,5.3 350.9,25.7 381.3,52.0C389.4,59.1 403.4,71.1 412.2,78.7C436.3,99.5 445.5,108.0 445.5,109.5C445.5,110.5 444.0,111.3 438.4,113.6C423.1,119.8 408.1,129.3 389.8,144.8C379.0,153.9 359.5,174.2 359.5,176.4C359.5,178.1 380.3,191.3 390.9,196.3C404.3,202.7 413.9,205.1 425.7,205.1C440.9,205.1 449.3,200.5 457.2,188.2C459.5,184.7 463.6,176.4 463.6,175.4C463.6,173.5 467.2,167.2 468.3,167.4C470.0,167.7 496.9,201.5 504.9,213.4C511.4,223.0 511.4,223.3 506.8,232.1C500.5,244.4 485.0,259.5 474.5,263.6C454.9,271.2 426.1,259.4 393.1,230.2C387.7,225.4 386.5,225.0 385.3,227.7C381.1,236.8 366.6,252.8 357.7,258.0C345.7,265.1 332.6,267.3 316.4,265.1ZM317.9,125.6C320.0,123.7 321.8,122.0 322.0,121.8C322.6,121.1 344.9,100.3 358.2,87.9C377.1,70.4 375.6,71.9 374.6,70.7C372.7,68.3 359.8,58.0 358.8,58.0C355.5,57.9 298.1,111.3 296.7,115.8C296.3,117.1 296.6,117.7 298.7,119.4C303.8,123.8 311.7,129.1 312.9,129.1C313.6,129.1 315.9,127.5 317.9,125.6Z"/></svg><address>Near New STNM Hospital, Sochakgang, Gangtok, East Sikkim, India<br><br><a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a><br><a href="tel:+917364853388">+91 73648 53388</a></address></div>
+    <ul class="c4-6 half"><li><a href="#programs">Programs</a></li><li><a href="#centre">The Centre</a></li><li><a href="#journal">Journal</a></li><li><a href="#visit">Visit</a></li></ul>
+    <ul class="c7-9 half"><li><a href="#lineage">Sakya lineage</a></li><li><a href="#rinpoche">Khyentse Rinpoche</a></li><li><a href="#centre-teachers">Teachers</a></li><li><a href="#visit-faq">Questions</a></li><li><a href="#visit-contact">Contact</a></li></ul>
+    <p class="fine c10-12">© 2026 Nyiya Nairātmyā Centre · <a href="#credits" style="text-decoration:underline">Picture credits</a><br>Draft: most programs, the journal notes and some photographs are placeholders.</p>
+  </div>
+  <div class="giant fit" aria-hidden="true"><span>NYIYA</span> <span>NAIR<b class="mac">A</b>TMY<b class="mac">A</b></span></div>
+</div></footer>
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const VIEWS = ["home", "programs", "event", "book", "journal", "post", "centre", "lineage", "rinpoche", "visit", "credits"];
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* "wisdom" and "inauguration" are the Centre's own. The other four are placeholder programs taken from Buddha Pāda's calendar. */
+  const E = [
+    { id: "wisdom", when: "21–22 November 2026", kind: "Weekend retreat", status: "Registration open", img: "ev-wisdom.jpg", pos: "50% 30%", t: "From Wisdom to Experience", x: "A Buddhist philosophy and meditation retreat in Nepali, with Lotsawa Punya Prasad Parajuli and Arun Poudel.",
+      about: "<p>Join renowned Buddhist scholar Lotsawa Punya Prasad Parajuli and meditation teacher Arun Poudel for an enriching two-day retreat exploring the wisdom of Buddhist philosophy and the transformative experience of meditation.</p><p>With Punya Parajuli, explore the foundations of Buddhist thought, from the Buddha’s Four Noble Truths and the Three Yanas to the Bodhisattva path and the fundamental principles of Vajrayana Buddhism.</p><p>With Arun Poudel, discover practical approaches to meditation inspired by the experiential teachings of Yongey Mingyur Rinpoche: meditating with the breath and body sensations, Awareness Yoga and walking meditation, and developing a compassionate attitude. Meditation can become part of everyday life, not by escaping thoughts, emotions or daily responsibilities, but by discovering awareness within ordinary experiences.</p><p>The program includes philosophical teachings, guided meditation practices, interactive discussions, questions and answers, and time for personal reflection. Whether you are new to Buddhism and meditation or wish to deepen an existing practice, you are welcome.</p>",
+      days: [["Day 1 · Saturday", "Understanding the Buddhist path and discovering meditation", [["8:30 – 10:00", "Introduction to meditation", "Meditation, mindfulness and awareness. Guided practice with the breath and with body sensations.", "Arun Poudel"], ["10:30 – 12:00", "The Four Noble Truths", "Suffering, its causes, cessation and the path to liberation.", "Punya Parajuli"], ["1:00 – 2:30", "Awareness in movement", "Awareness Yoga and a guided body scan.", "Arun Poudel"], ["3:00 – 4:30", "The Three Yanas", "Shravakayana, Mahayana and Vajrayana: their views, motivations and approaches.", "Punya Parajuli"], ["4:30 – 5:00", "Questions and discussion", "", "Both"]]],
+             ["Day 2 · Sunday", "The Mahayana view and integrating meditation into everyday life", [["8:30 – 10:00", "Working with body and breath", "Awareness yoga, guided meditations with the breath and body scan.", "Arun Poudel"], ["10:30 – 12:00", "The Bodhisattva path", "Bodhicitta, compassion and wisdom; the six paramitas.", "Punya Parajuli"], ["1:00 – 2:30", "Meditation in everyday life", "Walking meditation, awareness in ordinary activity, a compassionate attitude.", "Arun Poudel"], ["3:00 – 4:30", "Foundations of Vajrayana", "View, practice and fruition; the role of the teacher, devotion and samaya.", "Punya Parajuli"], ["4:30 – 5:00", "Reflection and closing", "", "Both"]]]],
+      teachers: [["Lotsawa Punya Prasad Parajuli", "Buddhist scholar and translator", "Drawn to spirituality since his youth, he has dedicated most of his life to studying, practising, teaching and translating Buddhist philosophy. He has translated over 60 sādhana texts and authored several books and articles. He has served as a translator for Chokyi Nyima Rinpoche, Mingyur Rinpoche, Dzongsar Khyentse Rinpoche and Tsoknyi Rinpoche, and is a visiting professor of Carleton College’s Bodhgaya program.", ""], ["Arun Poudel", "Meditation teacher", "A licensed teacher of “Anytime Anywhere Meditation” designed by Mingyur Rinpoche, he began meditating as a teenager. Since 2017 he has been affiliated with Rinpoche’s teachings and leads “Joy of Living” meditation groups in Nepal. He teaches Buddhist philosophy at Lumbini Buddhist University and directs the Buddha Prakash Foundation.", ""]],
+      facts: [["Dates", "Saturday 21 and Sunday 22 November 2026"], ["Hours", "8:30 am to 5:00 pm. Sessions of 90 minutes, an hour for lunch, two tea breaks."], ["Language", "Nepali"], ["For", "Practitioners of all levels, beginners and advanced"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."], ["Where", "Nyiya Nairātmyā Centre, near New STNM Hospital, Sochakgang, Gangtok"]] },
+    { id: "change", ph: 1, when: "3–7 February 2027", kind: "Workshop", status: "Registration open", img: "t-nivedita.jpg", pos: "50% 22%", t: "Subject to Change", x: "Exploring impermanence and how we relate to it. A five-day workshop with Dr. Nivedita Chalill.",
+      about: "<p>Change is woven into every aspect of our lives: our bodies, relationships, roles, circumstances and inner worlds. Yet even as life continues to shift, we hold on to fixed ideas of who I am, who you are and how things are.</p><p>Rooted in Buddhist wisdom, this five-day experiential retreat invites us to explore impermanence not as an abstract idea, but as a reality we encounter every day. Impermanence is not only about loss; it is also the condition that allows for healing, learning, repair and new possibilities.</p><p>Through contemplative practices, guided reflection, experiential exercises and conversations, we will examine the changes we readily recognise, overlook or resist, and how our responses shape our habits, choices, relationships and overall well-being.</p>",
+      days: [["3–7 February", "Five full days", [["Morning", "Contemplative practice and guided reflection", "", ""], ["Afternoon", "Experiential exercises and conversation", "", ""]]]],
+      teachers: [["Dr. Nivedita Chalill", "Counsellor and arts-based therapist", "A counsellor in Mumbai and Dubai, arts-based therapist and the founder of ARTH, with over 25 years of experience in mental health. Her work integrates clinical insight, creative expression and contemplative wisdom. She holds a Ph.D. and M.Phil in Social Work from the Tata Institute of Social Sciences, Mumbai, leads courses on Applied Buddhist Psychology, and continues to study Buddhist philosophy at Tibet House, New Delhi.", "t-nivedita.jpg"]],
+      facts: [["Dates", "3–7 February 2027"], ["Hours", "All day"], ["For", "Open to all"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "metta", ph: 1, when: "10–20 May 2027", kind: "Silent retreat", status: "Registration open", img: "ev-metta.jpg", pos: "50% 40%", t: "The Metta Vipassana Way", x: "Tranquil Wisdom Insight Meditation. A ten-day retreat with Bhante Dhammagavesi.",
+      about: "<p>A ten-day Samatha Vipassana retreat to help you come into balance through a combination of meditation and movement.</p><p>Whether you are seeking new perspectives, wishing to step away from screens and look after your wellbeing, looking to understand more clearly the nature of mind and body, or feel your current practice has plateaued, this retreat gives a way forward that develops calm and insight as a unified experience.</p><p>You will learn Tranquil Wisdom (Samatha) and Insight (Vipassana) meditation: practices that bring awareness to states of mind and to the tension we habitually carry. Practice is in silence, with regular opportunities to ask questions during the evening Dhamma talks or your daily interview with the teacher.</p>",
+      days: [["10 May", "Arrival", [["5:30 pm", "Orientation", "", ""]]], ["11–19 May", "Days of practice", [["Morning to evening", "Sitting and walking practice in silence", "", ""], ["Daily", "Interview with the teacher", "", ""], ["Evening", "Dhamma talk and questions", "", ""]]], ["20 May", "Closing", [["After breakfast", "Cleaning, and departure", "", ""]]]],
+      teachers: [["Bhikkhu Dhammagavesi Thero", "Spiritual guide, Samatha Vipassana Trust", "Of Indian origin, he began his spiritual journey in 2013 at Wat Pah Nanachat in Thailand. In 2016 he discovered Bhante Vimalaramsi’s Tranquil Wisdom Insight Meditation and took higher ordination with him in 2017. He guides regular retreats and trains future monastics, students and teachers in the practice. Students find his approach encouraging and relatable.", "t-bhante.jpg"]],
+      facts: [["Dates", "10–20 May 2027. Orientation on 10 May at 5:30 pm; the retreat ends on 20 May after breakfast."], ["Practice", "In silence"], ["For", "New and experienced meditators"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "ngondro", ph: 1, past: 1, when: "14–21 September 2026", kind: "Residential retreat", status: "Completed", img: "ev-ngondro.jpg", pos: "50% 30%", t: "Longchen Nyingthik Ngöndro", x: "A foundational practice of the Vajrayāna path, led by Khenpo Sonam Phuntsok and assisted by Tulku Ngawang.",
+      about: "<p>The Ngöndro, or preliminary practices, are foundational practices of the Vajrayāna Buddhist path. These practices are profound and have the potential to truly change our value systems and turn our minds towards the Dharma, making us suitable vessels for further teachings and practices.</p><p>A typical Ngöndro practice involves meditation on and contemplation of the truths of our existence, taking refuge, generating compassion and confidence, purification practices such as Vajrasattva, accumulation of merit through mandala offering, and finally Guru Yoga, where we uncover our original unconfused nature.</p><p>The retreat covers all these sections through formal teachings, instructions and instructor-led practice sessions, while leaving ample room for personal practice. As the retreat progresses, teachings reduce in number and the focus shifts to intense individual and group practice.</p>",
+      days: [["Each day", "Four sessions, eight hours of practice", [["Early morning", "First session", "", ""], ["Morning", "Second session", "Teaching and guided practice", ""], ["Afternoon", "Third session", "", ""], ["Until 8 pm", "Fourth session", "", ""]]]],
+      teachers: [["Khenpo Sonam Phuntsok", "Retreat master", "Biography to follow.", ""], ["Tulku Ngawang", "Assisting", "Biography to follow.", ""]],
+      facts: [["Dates", "14–21 September 2026"], ["For", "Open to all participants, whatever their familiarity with Buddhism"], ["Attendance", "It is important to attend all sessions"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "home", ph: 1, past: 1, when: "13–19 September 2026", kind: "Retreat", status: "Completed", img: "t-tejal.jpg", pos: "50% 25%", t: "Coming Home", x: "Dharma, art and nature. A retreat with Tejal Shah.",
+      about: "<p>This retreat is an invitation to rest gently while coming home into loving, wakeful presence. We will work with creative mediums such as ikebana, painting, movement, singing and writing, as well as activities drawn from art therapy and relational healing, to support our recognition of awareness and deepen our understanding of the four seals of the Buddha’s teachings.</p><p>Weather permitting, we will spend at least half our time outdoors, contemplating and meditating in nature. Emphasis will be on embodied, experiential, joyful and participant-led learning, with ample time for silence, reflection and intimate group sharing.</p>",
+      days: [["First day", "Arrival", [["6:00 – 7:00 pm", "Dinner", "", ""], ["7:00 – 9:00 pm", "Introduction", "", ""]]], ["Each day", "The rhythm of the retreat", [["6:30 – 7:30", "Somatic practice, chanting, meditation", "", ""], ["9:00 – 10:15", "Session 1", "", ""], ["10:45 – 12:00", "Session 2", "", ""], ["2:00 – 3:30", "Session 3", "", ""], ["4:00 – 5:30", "Session 4", "", ""], ["7:30 – 8:30", "Optional group practice, sharing or film", "", ""]]], ["Last day", "Closing", [["10:45 – 12:00", "Closing session", "", ""], ["12:00", "Lunch", "", ""]]]],
+      teachers: [["Tejal Shah", "Facilitator and visual artist", "A facilitator, contemporary visual artist and cultural organiser who loves to curate and facilitate journeys of self-inquiry. In her offerings she weaves the nondual view of Buddhist philosophy and its practices with psychotherapeutic and expressive arts modalities and eco-poetics. In 2020 she founded the project AS IT IS.", "t-tejal.jpg"]],
+      facts: [["Dates", "13–19 September 2026"], ["For", "Open to all. Sixteen participants at most."], ["Contribution", "Donation-based. Materials Rs. 1000 per person."]] },
+    { id: "inauguration", past: 1, when: "20–22 October 2026", kind: "Ceremony", status: "Completed", img: "front.jpg", pos: "50% 45%", t: "Grand Consecration and Inauguration", x: "By His Holiness the Sakya Gongma Trichen Rinpoche.",
+      about: "<p>His Holiness the Sakya Gongma Trichen Rinpoche consecrated and inaugurated Nyiya Nairātmyā Centre in the presence of the Hon’ble Chief Minister of Sikkim and the Hon’ble Minister, Ecclesiastical Affairs Department, Government of Sikkim.</p>",
+      days: [["20 October", "Tuesday", [["8:00 am", "Arrival of His Holiness and his entourage", "", ""], ["9:00 am", "Grand Consecration Ceremony", "", ""]]], ["21 October", "Wednesday", [["10:00 am", "Inaugural Ceremony", "", ""]]], ["22 October", "Thursday", [["8:00 am", "Bestowal of the Medicine Buddha initiation to the public", "", ""]]]],
+      teachers: [["His Holiness the Sakya Gongma Trichen Rinpoche", "Presiding", "The forty-first throne holder of the Sakya tradition.", ""]],
+      facts: [["Dates", "20–22 October 2026"], ["Where", "Nyiya Nairātmyā Centre, Gangtok"]] }
+  ];
+  /* Journal: placeholder pieces from Buddha Pāda */
+  const P = [
+    { id: "vision", k: "Teaching", img: "po-vision.jpg", pos: "50% 30%", t: "Teachings that live in daily life", x: "Why a centre for lay practitioners matters now, in the words of an elder teacher.",
+      body: "<p>“Since ancient times in Tibet, the teachings of the Buddha have been maintained by both ordained monks and lay tantric practitioners. During the persecution of the 9th century, when monasteries were destroyed and monks were forced to disrobe, the teachings were preserved and kept alive for the next generation mainly by lay practitioners. The importance of the role they played cannot be overstated.</p><p>My initial plan was to establish a monastic college and research institute for the benefit of the monks, but times have changed, and nowadays lay people are becoming more and more deeply interested in learning and practising Buddhism.</p><p>I have come to feel that it would be very meaningful to communicate the Buddha’s teachings to the next and future generations in a style that is appropriate to the conditions of the present age. Those who live at home have families and raise children. I strongly believe that living teachings grounded in the context of daily life will take root and naturally continue on.”</p><p>From the vision of the late Nyichang Khentrül Rinpoche.</p>" },
+    { id: "architect", k: "Design story", img: "po-architect.jpg", pos: "50% 50%", t: "Allowing the plan to arise", x: "An architect on beginning a design without a concept, and letting the land speak first.",
+      body: "<p>A traditional Japanese house will often have sliding glass doors extending the width of the house. Those residing there have an unbroken visual connection and immediate access to the garden outside. This sense of connected space pervades all of the architect’s building plans.</p><p>He begins a new design without any specific idea or concept. It is like remaining in emptiness and allowing the plan to arise in contemplation, while visiting the environment of the planned site. In this way he absorbs the conditions of the natural environment, the shape of the land and the terrain.</p><p>Nature is his guiding force when designing buildings as pleasant living spaces in harmony with their environment. He likes to invite sunlight and wind into the building, and the meeting of people and materials, and of people and people, is of prime importance.</p>" },
+    { id: "patterns", k: "Design story", img: "w-nairatmya-mandala.jpg", pos: "50% 40%", t: "Patterns that carry a prayer", x: "Each pattern on the robes of the images holds a wish for health, harmony and peace.",
+      body: "<p>The robes of the images are decorated with ancient patterns. Each contains a prayer for good luck, happiness and fertility, and a wish that peace will be realised in this region and eventually the world.</p><p><b>Asanoha.</b> Since ancient times this pattern has been used in holy rituals. The triangle denotes protection, and Asanoha, an aggregate of triangles, conveys strength and beauty.</p><p><b>Shippo.</b> The seven treasures of the scriptures: gold, silver, lapis lazuli, crystal, agate, red coral and carnelian. Circles overlapping in quarters resemble petals, and each centre forms a shining star.</p><p><b>Seigaiha.</b> Gentle waves laid out in a regular pattern, carrying the wish, “Let this life forever rest in peace and happiness.”</p>" }
+  ];
+
+
+  /* The remaining programs from Buddha Pāda's calendar, all placeholders */
+  const D2 = (a, b) => [["Each day", a, b.map(([t, n]) => [t, n, "", ""])]];
+  E.push(
+    { id: "resonance", ph: 1, when: "23–27 November 2026", kind: "Workshop", status: "Registration open", t: "The Resonance Within", x: "A journey into Banaras Gayaki and Naad Sadhana. A five-day workshop with Pandit Prosenjit Chakraborty.",
+      about: "<p>This five-day residential workshop is rooted in the philosophy of Naad Brahma, sound as the divine. Indian classical music has long been regarded as a path to inner awakening, and this programme invites participants to experience music not merely as performance, but as a contemplative practice that nurtures awareness, presence and compassion.</p><p>The programme brings together the musical heritage of the Banaras Gharana with mindfulness, meditation and the Guru–Shishya tradition, exploring how sound becomes a vehicle for inner transformation. Across five days, participants move through a single arc: from the first breath of Naad to the final offering of music.</p>",
+      days: D2("Three sessions", [["9:00 – 12:00", "Morning session: voice culture, breath awareness, Kharaj Sadhana"], ["2:00 – 4:00", "Afternoon session: Swara, Shruti and Laya"], ["7:00 – 9:00", "Evening: musical satsang and reflection"]]),
+      teachers: [["Pandit Prosenjit Chakraborty", "Vocalist, Banaras Gharana", "The teaching draws on the authentic Guru–Shishya tradition, making the philosophy of Indian classical music accessible to contemporary learners.", ""]],
+      facts: [["Dates", "23–27 November 2026"], ["Hours", "9:00 am to 9:00 pm, three sessions"], ["For", "Open to all. No musical training needed."], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "vedic", ph: 1, when: "30 November – 4 December 2026", kind: "Workshop", status: "Registration open", t: "Vedic Chanting and Drawing Life", x: "Two parallel workshops on sound and line, seen and unseen, with Nicola Durvasula.",
+      about: "<p>In this five-day retreat, two workshops run side by side. Vedic Chanting is highly structured, with strict rules and no scope for artistic licence. Drawing Life is free-flowing, allowing for creativity and invention.</p><p>Within these seemingly disparate workshops, parallels may be drawn through subject matter, rhythm, focus and awareness, and through philosophical ideas such as the nature of consciousness and the interconnectedness of all things.</p><p>The chanting workshop introduces the practice as taught by pandits in South India: the main rules that govern the recitation of Vedic texts, and the place of these chants in daily life. The Bhū Gāyatrī mantra, in praise of the earth on which we live, is learned as inspiration for the drawing.</p>",
+      days: D2("Two workshops in parallel", [["Morning", "Vedic Chanting: rules of recitation, short chants"], ["Afternoon", "Drawing Life: observation, line and invention"]]),
+      teachers: [["Nicola Durvasula", "Artist and student of Vedic chant", "Nicola leads both workshops, moving between a living tradition of mantra and sound and an open practice of drawing.", ""]],
+      facts: [["Dates", "30 November – 4 December 2026"], ["Hours", "All day"], ["For", "Open to all"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "turbulent", ph: 1, when: "6–17 January 2027", kind: "Silent retreat", status: "Registration open", t: "Teachings and Practices for Turbulent Times", x: "A ten-day intensive meditation retreat in the stream of Chögyam Trungpa Rinpoche.",
+      about: "<p>Chögyam Trungpa Rinpoche left three streams of teachings and practices made to measure for our era: his shamatha-vipashyana instructions; The Sadhana of Mahamudra, a practice to overcome the materialism of our times; and the Shambhala teachings on how to create enlightened society.</p><p>Through intensive practice, teachings and discussion, this ten-day retreat joins personal exploration with insight into the modern world. It includes several hours a day of sitting and walking meditation, sadhana practice, daily chants, two full silent days, individual meetings with meditation instructors, recorded teachings, and discussion groups.</p><p>Between sessions, continuity of mindfulness is supported through mindful eating, minimal use of devices and light work rotas. The grounds of the Centre are the retreat boundary. Full attendance for all ten days is required.</p>",
+      days: D2("Four sessions a day", [["Morning", "Shamatha-vipashyana and walking meditation"], ["Midday", "Sadhana practice and chants"], ["Afternoon", "Teachings and discussion groups"], ["Evening", "Sitting practice"]]),
+      teachers: [["Senior meditation instructors", "In the lineage of Chögyam Trungpa Rinpoche", "Individual meetings with a meditation instructor are part of the retreat.", ""]],
+      facts: [["Dates", "6–17 January 2027. Orientation on the evening of 6 January."], ["Hours", "Four sessions daily, two fully silent days"], ["For", "Some meditation experience recommended"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "winter", ph: 1, when: "9–15 February 2027", kind: "Retreat", status: "Registration open", t: "Meditation and Self Care", x: "A winter retreat of inner listening with Michelle Faye Pereira.",
+      about: "<p>Winter is a time to pause, reflect and reset. If you are looking for a short break from everyday life, in need of deep silence, healing and reflection, or missing a sense of community, this immersive retreat offers support and space to practise meditation and enjoy the warmth of sangha.</p><p>This is a partially silent programme: four days of complete Noble Silence, and three days where talking and connecting with the community are welcome. There are silent mindful meals, quiet time in nature, an outing and sharing circles.</p><p>Through the week we tune into our deeper knowing, taking care of mind, body and spirit, so that you return to your life more connected and aligned.</p>",
+      days: D2("Partly in silence", [["Morning", "Guided meditation and teaching"], ["Afternoon", "Body-based practice, rest and time in nature"], ["Evening", "Sharing circle or silent sitting"]]),
+      teachers: [["Michelle Faye Pereira", "Meditation teacher", "Michelle guides meditation for beginners and experienced practitioners alike, with methods for cultivating insight and listening to the intelligence of the body.", ""]],
+      facts: [["Dates", "9–15 February 2027, 4:30 pm to 4:30 pm"], ["Hours", "Orientation on 9 February at 4:30 pm"], ["For", "Beginners and experienced practitioners"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "weave", ph: 1, when: "23–29 March 2027", kind: "Retreat", status: "Registration open", t: "The Weave of Wholeness 2", x: "Deepening practice and reflection. A six-day immersive programme with Dr Yamuna.",
+      about: "<p>A six-day programme weaving together holistic therapies and embodied wisdom for balanced living. It revisits Clinical Somatics, myofascial roll and release, and deep yin restoration for body, nervous system and mind, and is open to both returning and new retreatants.</p><p>Together we explore the connection between body, energy, emotions, mind and awareness, through workshops and integrative practices: breathing, acupressure and self-massage, yoga therapy, tools for regulating the nervous system, journalling, drawing, reflection and sharing.</p><p>Healing can be approached from many angles or, better, from all of them.</p>",
+      days: D2("Practice and reflection", [["Morning", "Clinical Somatics and breathing practices"], ["Afternoon", "Workshop: body, emotion and mind"], ["Evening", "Yin restoration, journalling and sharing"]]),
+      teachers: [["Dr Yamuna", "Holistic therapist", "Dr Yamuna facilitates this second Weave of Wholeness retreat, with a more practical and reflective emphasis.", ""]],
+      facts: [["Dates", "23–29 March 2027"], ["Hours", "All day"], ["For", "New and returning retreatants"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "joy", ph: 1, when: "11 April – 8 May 2027", kind: "Residential retreat", status: "Details soon", t: "The Joy of Living I, II and III", x: "A month-long residential retreat with senior Tergar facilitators Kunsang Palmo and George Hughes.",
+      about: "<p>A month in residence, moving through all three levels of the Joy of Living, the path of meditation taught by Yongey Mingyur Rinpoche: calming the mind, opening the heart, and awakening wisdom.</p><p>Offered in collaboration with the Tergar Nalanda Foundation. Further details will be shared soon.</p>",
+      days: D2("A month in residence", [["Weeks 1–2", "Joy of Living I: calming the mind"], ["Week 3", "Joy of Living II: opening the heart"], ["Week 4", "Joy of Living III: awakening wisdom"]]),
+      teachers: [["Kunsang Palmo and George Hughes", "Senior Tergar facilitators", "Both have guided Joy of Living retreats for many years within the Tergar community.", ""]],
+      facts: [["Dates", "11 April – 8 May 2027"], ["Hours", "All day, in residence"], ["For", "Open to all"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "kunchok", ph: 1, past: 1, when: "27 October – 1 November 2026", kind: "Puja", status: "Concluded", t: "Kunchok Chidu Guru Drakpo and Tsokbum Puja", x: "A six-day puja under the guidance of His Eminence Gyalsey Rinpoche.",
+      about: "<p>Under the guidance of His Eminence Gyalsey Rinpoche, this six-day puja featured the Kunchok Chidu Guru Drakpo, a Vajrayana practice dedicated to pacifying obstacles, adverse conditions and negativities.</p><p>It included a Tsokbum, an extensive accumulation of tsok offerings, dedicated to removing obstacles, creating auspicious conditions and generating merit for the benefit of all beings. Anyone could attend, and no registration was required.</p>",
+      days: D2("Six days of practice", [["Morning", "Guru Drakpo sadhana"], ["Afternoon", "Tsok offering and accumulation"]]),
+      teachers: [["His Eminence Gyalsey Rinpoche", "Presiding master", "Recognised in 1962 by His Holiness Dudjom Rinpoche as the Dharma Prince of Pemaköd, he studied at Mindrolling Monastery and under Khenpo Tsundue in Sikkim, and served as Head Khenpo of Mindrolling from 1978 to 1988. He gives spiritual guidance at the Migyur Dechen Laytroling retreat in Gyalshing.", ""]],
+      facts: [["Dates", "27 October – 1 November 2026"], ["Hours", "All day"], ["For", "Open to all, no registration"], ["Contribution", "Offerings welcome"]] },
+    { id: "conscious", ph: 1, past: 1, when: "2–7 October 2026", kind: "Retreat", status: "Concluded", t: "Conscious Communication, Level 1", x: "Tools of self-awareness and honest speech. A retreat with Roy Jacob.",
+      about: "<p>This retreat offers tools of self-awareness and the practice of being more authentic in ways that can be heard by others. We learn the empathy languages that give a variety of means of hearing out others and ourselves, and practise slowing down in heated moments, so that conflict can turn into deeper understanding and connection.</p><p>Conscious Communication is rooted in the Indian values of ahimsa, non-violence, and anekāntavāda, not-one-sidedness, and brings together modern lenses of inner parts, trauma, power and systems. It is inspired by Marshall Rosenberg’s Nonviolent Communication, and goes beyond it in important ways.</p>",
+      days: D2("Learning by practice", [["Morning", "Teaching and demonstration"], ["Afternoon", "Practice in pairs and small groups"], ["Evening", "Reflection"]]),
+      teachers: [["Roy Jacob", "Conscious Communication trainer", "Roy teaches the empathy languages and the practice of assertion without aggression.", ""]],
+      facts: [["Dates", "2–7 October 2026"], ["Hours", "All day"], ["For", "Open to all"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] },
+    { id: "shabad", ph: 1, past: 1, when: "9–12 September 2026", kind: "Retreat", status: "Concluded", t: "Shabad Aur Dhyaan", x: "A poetic and meditative inquiry into the self, with Sadia Saeed and Shabnam Virmani.",
+      about: "<p>With shabad, mystic songs, as signposts and dhyaan, meditation, as our guide, we take a journey into the city of the self. While exploring the delusory nature of our minds and gently inquiring into our sorrows and attachments, we may also glimpse our capacity for joy.</p><p>Each day begins and ends with songs of Kabir, the Sufis and the mystics: listening, and learning to sing some of them.</p>",
+      days: [["Each day", "Four sessions, framed by song", [["6:30 – 7:30", "Personal meditation practice", "", ""], ["9:00 – 10:15", "Session 1", "", ""], ["10:30 – 12:00", "Session 2", "", ""], ["2:30 – 4:00", "Session 3", "", ""], ["4:30 – 6:00", "Session 4", "", ""], ["7:30 – 8:30", "Personal meditation practice", "", ""]]]],
+      teachers: [["Sadia Saeed", "Psychologist and meditation trainer", "A psychologist, somatic therapist and mindfulness trainer with over 25 years of experience, and the founder of Inner Space. A long-time practitioner, with years of immersion in Vipassana retreats and the study of Advaita and Buddhism.", ""], ["Shabnam Virmani", "Singer and filmmaker", "Shabnam sings and teaches the songs of Kabir and the mystic poets.", ""]],
+      facts: [["Dates", "9–12 September 2026"], ["Hours", "6:30 am to 8:30 pm"], ["For", "Open to all"], ["Contribution", "By donation. Stay and meals charged at cost; ask the office for rates."]] }
+  );
+  const ORDER = ["wisdom", "resonance", "vedic", "turbulent", "change", "winter", "weave", "joy", "metta", "kunchok", "inauguration", "conscious", "ngondro", "home", "shabad"];
+  const MON = "january february march april may june july august september october november december".split(" ");
+  const span = w => { const t = w.replace(/[–—-]/g, " – "); const end = [...t.matchAll(/(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})/g)].pop(); const y = +end[3], em = MON.indexOf(end[2].toLowerCase());
+    const d1 = +t.match(/\d{1,2}/)[0], m1 = t.match(/[A-Za-z]+/) ? MON.indexOf(t.match(/[A-Za-z]+/)[0].toLowerCase()) : em; return [new Date(m1 > em ? y - 1 : y, m1 < 0 ? em : m1, d1), new Date(y, em, +end[1], 23, 59)]; };
+  const NOW = new Date();
+  E.forEach(e => { [e.start, e.end] = span(e.when); e.past = e.end < NOW; if (e.past && !/Concluded/.test(e.status)) e.status = "Concluded"; });
+  E.sort((a, b) => a.past !== b.past ? (a.past ? 1 : -1) : a.past ? b.end - a.end : a.start - b.start);
+  /* EXTRA end. Program pages lead with a photograph of the Centre, in its own shape */
+  const LEAD = { wisdom: ["w-punya-teaching.jpg", "50% 50%", "r32"], resonance: ["w-prosenjit.jpg", "50% 25%", "r45"], vedic: ["w-nicola-art.jpg", "50% 50%", "r32"], turbulent: ["w-gampo-stupa.jpg", "50% 60%", "r32"], change: ["t-nivedita.jpg", "50% 22%", "r45"], winter: ["w-michelle.jpg", "50% 50%", "r32"], weave: ["w-weave.jpg", "50% 40%", "r32"], joy: ["w-mingyur.jpg", "50% 20%", "r45"], metta: ["ev-metta.jpg", "50% 50%", "r32"], kunchok: ["w-lamps.jpg", "50% 60%", "r32"], inauguration: ["w-trizin.jpg", "50% 30%", "r45"], conscious: ["w-roy.jpg", "50% 35%", "r45"], ngondro: ["ev-ngondro.jpg", "50% 35%", "r45"], home: ["t-tejal.jpg", "50% 30%", "r45"], shabad: ["w-shabnam.jpg", "50% 30%", "r45"] };
+  /* Portraits beside each teacher's biography; none where the program's lead photograph already shows them */
+  const TPIC = { "Lotsawa Punya Prasad Parajuli": "w-punya.jpg", "Arun Poudel": "w-arun.jpg", "Dr Yamuna": "w-yamuna.jpg", "Kunsang Palmo and George Hughes": "w-kunsang.jpg", "His Eminence Gyalsey Rinpoche": "w-gyalsey.jpg", "Sadia Saeed": "w-sadia.jpg", "Bhante Dhammagavesi": "t-bhante.jpg" };
+  E.forEach(e => e.teachers.forEach(t => { const p = TPIC[t[0]]; t[3] = p && p !== LEAD[e.id][0] ? p : (t[3] && t[3] !== LEAD[e.id][0] && !/^t-(nivedita|tejal)/.test(t[3]) ? t[3] : ""); }));
+  const card = (href, src, pos, r, t, m1, m2, k, st) => `<a class="card" href="${href}"${k ? ` data-k="${k}"` : ""}><div class="im ${r}"><img src="assets/${src}" alt="" loading="lazy" style="object-position:${pos}"></div><span class="t">${t}</span><span class="meta"><span>${m1}</span><span>${m2}</span>${st ? `<span class="st">${st}</span>` : ""}</span></a>`;
+  const GROUP = k => /retreat/i.test(k) ? "Retreats" : /workshop/i.test(k) ? "Workshops" : "Ceremonies and pujas";
+  const ecard = e => card("#e-" + e.id, LEAD[e.id][0], LEAD[e.id][1], "r45", e.t, e.when, e.kind, e.past ? "Past" : GROUP(e.kind), e.past ? "" : e.status);
+  const up = E.filter(e => !e.past);
+  if (up[0]) { $("#nextlink").href = "#e-" + up[0].id; $("#nextlink").textContent = "Next: " + up[0].t + ", " + up[0].when; }
+  $("#homeCards").innerHTML = up.slice(0, 6).map(ecard).join("");
+  $("#progCards").innerHTML = up.map(ecard).join("") + `<h3 class="lab divider" id="pastdiv">Past programs</h3>` + E.filter(e => e.past).map(ecard).join("");
+  const kinds = [...new Set(up.map(e => GROUP(e.kind)))].sort((a, b) => ["Retreats", "Workshops", "Ceremonies and pujas"].indexOf(a) - ["Retreats", "Workshops", "Ceremonies and pujas"].indexOf(b));
+  $("#filters").innerHTML = `<span class="lab">Show</span><button type="button" data-k="" aria-pressed="true">All</button>` + kinds.map(k => `<button type="button" data-k="${k}" aria-pressed="false">${k}</button>`).join("") + `<button type="button" class="gap" data-k="Past" aria-pressed="false">Past</button>`;
+  $("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); $$("#progCards .card").forEach(c => { c.hidden = !!b.dataset.k && c.dataset.k !== b.dataset.k; }); $("#pastdiv").hidden = !!b.dataset.k; });
+  const PR = ["r32", "r45", "r32"];
+  const posts = () => P.map((x, i) => card("#p-" + x.id, x.img, x.pos, "r32", x.t, x.k, "2026")).join("");
+  $("#homePosts").innerHTML = posts(); $("#posts").innerHTML = posts();
+
+  function event(id) {
+    const e = E.find(x => x.id === id); if (!e) return false;
+    $("#e-when").textContent = e.kind + " · " + e.when; $("#e-t").textContent = e.t; $("#e-lead").textContent = e.x;
+    const i = $("#e-img"); i.src = "assets/" + LEAD[e.id][0]; i.style.objectPosition = LEAD[e.id][1];
+    const F = Object.fromEntries(e.facts);
+    $("#e-top").innerHTML = [["Dates", F.Dates || e.when], ["Contribution", F.Contribution], ["Status", e.status]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("") + (e.past ? "" : `<div><a class="pill" href="#book-${e.id}">Book a place</a></div>`);
+    $("#e-body").innerHTML = e.about;
+    $("#e-day").innerHTML = e.days.map(([d, sub, rows]) => `<div class="day"><h3 class="mid">${d}</h3><span class="meta">${sub}</span><ol>${rows.map(([t, n, x, w]) => `<li><time>${t}</time><div>${n}${x ? `<p>${x}</p>` : ""}${w ? `<i>${w}</i>` : ""}</div></li>`).join("")}</ol></div>`).join("");
+    $("#e-teachers").innerHTML = e.teachers.map(([n, r, b, im]) => `<div class="g teach tg">${im ? `<div class="im r45 tpic"><img src="assets/${im}" alt="${n}" loading="lazy" style="object-position:50% 20%"></div>` : ""}<div class="${im ? "tbio" : "tbio solo"}"><h3 class="mid">${n}</h3><span class="meta">${r}</span><p>${b}</p></div></div>`).join("");
+    $("#e-facts").innerHTML = e.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+    $("#e-ph").textContent = e.ph ? "Placeholder program, taken from Buddha Pāda’s calendar to show how a full program page reads." : "";
+    $("#e-book").href = "#book-" + e.id; $("#e-book").textContent = /soon/i.test(e.status) ? "Register your interest" : "Begin booking";
+    $("#e-more").innerHTML = E.filter(x => !x.past && x.id !== e.id).slice(0, 3).map(ecard).join("");
+    $("#e-reg").hidden = !!e.past; $('#snav [data-go="e-reg"]').hidden = !!e.past;
+    $$("#snav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === "e-about"));
+    return true;
+  }
+  function post(id) { const x = P.find(y => y.id === id); if (!x) return false; $("#p-k").textContent = x.k + " · Journal"; $("#p-t").textContent = x.t; const i = $("#p-img"); i.src = "assets/" + x.img; i.style.objectPosition = x.pos; $("#p-body").innerHTML = x.body; $("#p-more").innerHTML = P.filter(y => y.id !== id).map(y => card("#p-" + y.id, y.img, y.pos, "r32", y.t, y.k, "2026")).join(""); return true; }
+
+  /* The one giant word is set to the full measure, as on the reference */
+  function fit() { $$(".fit").forEach(el => { const box = el.parentElement; if (!box.offsetWidth) return; const cs = getComputedStyle(box); const w = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight); el.style.fontSize = "100px"; const f = 100 * w / el.offsetWidth; el.style.fontSize = Math.floor(f * 10) / 10 + "px"; }); }
+  addEventListener("resize", fit); if (document.fonts) { document.fonts.ready.then(fit); document.fonts.addEventListener("loadingdone", fit); document.fonts.load('800 100px "EB Garamond"', "NYIYA NAIRĀTMYĀ").then(fit, () => {}); }
+
+  const top = $("#top"), sheet = $("#sheet"), burger = $("#burger");
+  const frame = () => top.classList.toggle("solid", scrollY > 8);
+  function menu(o) { sheet.hidden = !o; burger.setAttribute("aria-expanded", o); $("#bw").textContent = o ? "Close" : "Menu"; top.classList.toggle("open", o); document.documentElement.classList.toggle("lock", o); if (o) { const f = sheet.querySelector('[aria-current="page"]') || sheet.querySelector("a"); f && f.focus({ preventScroll: true }); } }
+  { const nx = E.find(e => !e.past); $("#mcount").textContent = E.filter(e => !e.past).length + " upcoming"; $("#mnext").textContent = nx.t; $("#mnextm").textContent = nx.when + " · " + nx.kind; sheet.querySelector(".next").href = "#e-" + nx.id; }
+
+  /* ---------- booking ---------- */
+  const BK = { e: null, n: 0 }, bk = $("#bk"), STEPS = ["Your stay", "About you", "Arrival and care", "Review"];
+  const fmt = d => d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" });
+  const data = () => { const f = new FormData(bk), o = {}; for (const [k, v] of f) o[k] = o[k] ? [].concat(o[k], v) : v; return o; };
+  const save = () => { try { sessionStorage.setItem("bk-" + BK.e.id, JSON.stringify(data())); } catch (x) {} };
+  const load = () => { try { const o = JSON.parse(sessionStorage.getItem("bk-" + BK.e.id) || "null"); if (!o) return; [...bk.elements].forEach(el => { if (!el.name || !(el.name in o)) return; const v = o[el.name]; if (el.type === "radio") el.checked = v === el.value; else if (el.type === "checkbox") el.checked = [].concat(v).includes(el.value === "on" ? "on" : el.value); else el.value = v; }); } catch (x) {} };
+  function reveal() { const o = data(); $$(".reveal", bk).forEach(r => { const [k, v] = r.dataset.when.split(/[=>]/); r.hidden = r.dataset.when.includes(">") ? !(+o[k] > +v) : o[k] !== v; }); const p = +o.places; $("#bk-places-o").textContent = p; $("#bk-places-t").textContent = p === 1 ? "Just me" : p === 2 ? "Me and one other" : "Me and " + (p - 1) + " others"; $$(".stepper button", bk)[0].disabled = p <= 1; $$(".stepper button", bk)[1].disabled = p >= 4; }
+  function steps() {
+    $("#bk-steps").innerHTML = STEPS.map((t, i) => `<li class="${i < BK.n ? "done" : i === BK.n ? "now" : ""}"><button type="button" data-s="${i}" ${i < BK.n ? "" : "tabindex=\"-1\""}>${t}</button></li>`).join("");
+    $("#bk-pt").textContent = `Step ${BK.n + 1} of 4 · ${STEPS[BK.n]}`; $("#bk-pb").style.width = (BK.n + 1) * 25 + "%";
+    $("#bk-prev").hidden = BK.n === 0; $("#bk-next").textContent = BK.n === 3 ? (/soon/i.test(BK.e.status) ? "Register my interest" : "Send my request") : "Continue";
+  }
+  function stepTo(n, focus = true) {
+    BK.n = n; $$(".step", bk).forEach(st => st.hidden = +st.dataset.n !== n); if (n === 3) review(); steps();
+    if (focus) { const h = $("#st" + n); window.scrollTo({ top: Math.max(0, $(".bk").getBoundingClientRect().top + scrollY - 20), behavior: still ? "auto" : "smooth" }); h.focus({ preventScroll: true }); }
+  }
+  function err(el, msg) { el.setAttribute("aria-invalid", "true"); const host = el.closest("label"); let m = host.querySelector(".err"); if (!m) { m = document.createElement("span"); m.className = "err"; host.appendChild(m); } m.id = "e-" + el.name; m.textContent = msg; el.setAttribute("aria-describedby", m.id); }
+  function valid(n) {
+    $$(".err", bk).forEach(m => m.remove()); $$("[aria-invalid]", bk).forEach(x => x.removeAttribute("aria-invalid"));
+    const bad = []; const st = $(`.step[data-n="${n}"]`, bk);
+    $$("input[required]", st).forEach(el => { if (el.closest("[hidden]")) return; const v = el.type === "checkbox" ? el.checked : el.value.trim(); if (!v) bad.push([el, el.type === "checkbox" ? "Please confirm this to continue." : "Please fill this in."]); else if (el.type === "email" && !/^\S+@\S+\.\S+$/.test(v)) bad.push([el, "This email address looks incomplete."]); });
+    bad.forEach(([el, m]) => err(el, m)); if (bad[0]) bad[0][0].focus(); return !bad.length;
+  }
+  const ROOM = { shared: "Shared room", private: "Private room, on request" };
+  const PRAC = { new: "New to meditation", some: "Some experience", regular: "A regular practice" };
+  function review() {
+    const o = data(), d = [].concat(o.diet || []), p = +o.places;
+    const sec = (t, n, body) => `<section><h3>${t}</h3><p>${body}</p><button type="button" data-s="${n}">Edit</button></section>`;
+    $("#bk-review").innerHTML = `<div class="rv">${sec("Your stay", 0, `The whole program, ${esc(BK.e.when)}<br>${ROOM[o.room]}<br>${p === 1 ? "One place" : p + " places"}`)}${sec("About you", 1, `${esc(o.first)} ${esc(o.last)}<br>${esc(o.email)} · ${esc(o.phone)}${o.country ? "<br>From " + esc(o.country) : ""}<br>${PRAC[o.practice]}${p > 1 && o.companions ? "<br>With " + esc(o.companions) : ""}`)}${sec("Arrival and care", 2, `${esc(o.via)}, ${esc(o.arrive)}, ${String(o.time).toLowerCase()}${o.taxi ? "<br>Please help with a taxi" : ""}<br>Vegetarian meals${d.length ? ": " + d.map(esc).join(", ").toLowerCase() : ""}${o.care ? "<br>" + esc(o.care) : ""}`)}</div>`;
+    $("#bk-dana").textContent = "Teachings are offered freely, by donation. Stay and meals are charged at cost, and the office shares the rates with your confirmation. If cost is a difficulty, tell us: no one is turned away.";
+  }
+  const esc = v => String(v || "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function book(id) {
+    const e = E.find(x => x.id === id); if (!e) return false; BK.e = e;
+    $("#bk-back").href = "#e-" + e.id; $("#bk-t").textContent = e.t; $("#bk-when").textContent = e.when + " · " + e.kind;
+    const i = $("#bk-img"); i.src = "assets/" + LEAD[e.id][0]; i.style.objectPosition = LEAD[e.id][1];
+    const F = Object.fromEntries(e.facts); $("#bk-facts").innerHTML = [["Teachers", e.teachers.map(t => t[0]).join(", ")], ["Contribution", F.Contribution]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
+    $("#bk-whole").textContent = "For the whole program, " + e.when + ".";
+    const sel = $("#bk-arrive"), d0 = new Date(e.start); d0.setDate(d0.getDate() - 1); const d1 = new Date(e.start);
+    sel.innerHTML = [[d0, "the day before"], [d1, "the first day"]].map(([d, t]) => `<option>${fmt(d)}, ${t}</option>`).join("") + `<option>Another day</option>`;
+    bk.reset(); load(); reveal();
+    $("#bk-done").hidden = true; bk.hidden = false; $(".bksum").hidden = false;
+    if (e.past) { bk.hidden = true; $("#bk-done").hidden = false; $("#bk-ref").textContent = "Concluded"; $("#bk-thanks").textContent = "This program has ended."; $("#bk-dline").textContent = "Its booking is closed. The programs ahead are open."; $("#bk-tl1").textContent = ""; $(".tl").hidden = true; $(".doneact").innerHTML = `<a class="pill" href="#programs">See upcoming programs</a>`; return true; }
+    $(".tl").hidden = false; $(".doneact").innerHTML = `<a class="pill" id="bk-ret" href="#programs">Back to the program</a><a class="u" href="#programs">Other programs</a>`; stepTo(0, false); return true;
+  }
+  bk.addEventListener("input", () => { reveal(); save(); }); bk.addEventListener("change", () => { reveal(); save(); });
+  bk.addEventListener("click", ev => {
+    const s1 = ev.target.closest(".stepper button"); if (s1) { const f = bk.elements.places; f.value = Math.min(4, Math.max(1, +f.value + +s1.dataset.d)); reveal(); save(); return; }
+    const ed = ev.target.closest("[data-s]"); if (ed) stepTo(+ed.dataset.s);
+  });
+  $("#bk-steps").addEventListener("click", ev => { const b = ev.target.closest("[data-s]"); if (b && +b.dataset.s < BK.n) stepTo(+b.dataset.s); });
+  $("#bk-prev").addEventListener("click", () => stepTo(Math.max(0, BK.n - 1)));
+  bk.addEventListener("submit", ev => {
+    ev.preventDefault(); if (!valid(BK.n)) return; if (BK.n < 3) { stepTo(BK.n + 1); return; }
+    const o = data(), e = BK.e, ref = "NN-" + e.id.slice(0, 3).toUpperCase() + "-" + String(Math.floor(1000 + Math.random() * 9000));
+    bk.hidden = true; const dn = $("#bk-done"); dn.hidden = false;
+    $("#bk-ref").textContent = "Request " + ref; $("#bk-thanks").textContent = "Thank you, " + o.first + ".";
+    $("#bk-dline").innerHTML = `Your request for <em>${esc(e.t)}</em> is with the office.`;
+    $("#bk-tl1").textContent = "We have your request. A copy of it goes to " + o.email + ".";
+    const ymd = d => d.toISOString().slice(0, 10).replace(/-/g, ""), end = new Date(e.end); end.setDate(end.getDate() + 1);
+    const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Nyiya Nairatmya Centre//EN", "BEGIN:VEVENT", "UID:" + ref + "@nyiya", "DTSTAMP:" + ymd(new Date()) + "T000000Z", "DTSTART;VALUE=DATE:" + ymd(new Date(e.start.getTime() + 43200000)), "DTEND;VALUE=DATE:" + ymd(new Date(end.getTime() + 43200000)), "SUMMARY:" + e.t + " (requested)", "LOCATION:Nyiya Nairatmya Centre\\, Sochakgang\\, Gangtok\\, Sikkim", "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    $("#bk-ret").href = "#e-" + e.id;
+    $(".doneact").hidden = false; try { sessionStorage.removeItem("bk-" + e.id); } catch (x) {}
+    $$(".bksteps li").forEach(li => li.className = "done"); $("#bk-pt").textContent = "Request sent"; $("#bk-pb").style.width = "100%";
+    window.scrollTo({ top: 0, behavior: still ? "auto" : "smooth" }); $("#bk-thanks").focus({ preventScroll: true });
+  });
+
+  function go() {
+    const h = location.hash.slice(1) || "home"; let id = h, anchor = null;
+    if (h.startsWith("e-")) { id = "event"; if (!event(h.slice(2))) { location.replace("#programs"); return; } }
+    else if (h.startsWith("book-")) { id = "book"; if (!book(h.slice(5))) { location.replace("#programs"); return; } }
+    else if (h.startsWith("p-")) { id = "post"; if (!post(h.slice(2))) { location.replace("#journal"); return; } }
+    else if (!VIEWS.includes(h)) { const b = h.split("-")[0]; if (VIEWS.includes(b) && document.getElementById(h)) { id = b; anchor = h; } else id = "home"; }
+    VIEWS.forEach(v => { $("#v-" + v).hidden = v !== id; });
+    menu(false); fit();
+    const cur = id === "event" || id === "book" ? "programs" : id === "post" ? "journal" : id === "rinpoche" ? "lineage" : id;
+    $$(".top [data-v], .sheet [data-v]").forEach(a => a.dataset.v === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    const t = anchor && document.getElementById(anchor);
+    if (t) requestAnimationFrame(() => window.scrollTo(0, t.getBoundingClientRect().top + scrollY - 110)); else window.scrollTo(0, 0);
+    frame();
+    document.title = id === "book" ? "Book · " + BK.e.t + " · Nyiya Nairātmyā Centre" : id === "event" ? E.find(x => x.id === h.slice(2)).t + " · Nyiya Nairātmyā Centre" : id === "post" ? P.find(x => x.id === h.slice(2)).t + " · Nyiya Nairātmyā Centre" : id === "home" ? "Nyiya Nairātmyā Centre, Gangtok" : ({ programs: "Programs", event: "Program", journal: "Journal", post: "Journal", centre: "The Centre", lineage: "The Sakya lineage", rinpoche: "Dzongsar Khyentse Rinpoche", visit: "Visit", credits: "Picture credits" }[id]) + " · Nyiya Nairātmyā Centre";
+  }
+  addEventListener("hashchange", go); addEventListener("scroll", frame, { passive: true }); go();
+  burger.addEventListener("click", () => menu(sheet.hidden));
+  addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) burger.click(); });
+
+  const slides = $$("#slides img"), ticks = $("#ticks"), DUR = 12000;
+  ticks.innerHTML = `<span id="tn"></span>` + slides.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" data-i="${i}"></button>`).join("");
+  let cur = 0, timer = null;
+  function show(i) {
+    slides.forEach((im, k) => { im.classList.toggle("out", k === cur && k !== i); im.classList.toggle("on", k === i); });
+    $$("button[data-i]", ticks).forEach(b => b.setAttribute("aria-current", "false"));
+    requestAnimationFrame(() => requestAnimationFrame(() => $$("button[data-i]", ticks)[i].setAttribute("aria-current", "true")));
+    $("#tn").textContent = "0" + (i + 1) + " / 0" + slides.length; cur = i;
+    clearTimeout(timer); if (!still && !paused) timer = setTimeout(() => show((cur + 1) % slides.length), DUR);
+  }
+  let paused = false; ticks.insertAdjacentHTML("beforeend", `<button type="button" class="pp" id="pp">Pause</button>`);
+  const hold = on => { if (on) clearTimeout(timer); else if (!paused) show(cur); };
+  ticks.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "pp") { paused = !paused; b.textContent = paused ? "Play" : "Pause"; if (paused) { clearTimeout(timer); $$("button[data-i]", ticks).forEach(x => x.setAttribute("aria-current", "false")); } else show(cur); return; } show(+b.dataset.i); if (paused) clearTimeout(timer); });
+  $("#slides").addEventListener("mouseenter", () => hold(true)); $("#slides").addEventListener("mouseleave", () => hold(false));
+  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else show(cur); });
+  show(0);
+  if (!still && "IntersectionObserver" in window) { const mo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("mv", e.isIntersecting)), { rootMargin: "10% 0px" }); $$(".fig .im").forEach(el => mo.observe(el)); }
+
+  document.addEventListener("click", e => { const b = e.target.closest("#e-top [data-go]"); if (!b) return; e.preventDefault(); const t = document.getElementById(b.dataset.go); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: still ? "auto" : "smooth" }); });
+  const snav = $("#snav"), secs = ["e-about", "e-sched", "e-teach", "e-prac", "e-reg"];
+  snav.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = document.getElementById(b.dataset.go); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: still ? "auto" : "smooth" }); });
+  addEventListener("scroll", () => { if ($("#v-event").hidden) return; let on = secs[0]; secs.forEach(k => { const el = document.getElementById(k); if (!el.hidden && el.getBoundingClientRect().top < 320) on = k; }); $$("button", snav).forEach(b => b.setAttribute("aria-current", b.dataset.go === on)); }, { passive: true });
+  addEventListener("scroll", () => { const v = document.querySelector(".view:not([hidden])"); const toc = v && v.querySelector(".idx.toc"); if (!toc) return; let on = null; $$("a", toc).forEach(a => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top < 260) on = a; }); $$("a", toc).forEach(a => a.setAttribute("aria-current", a === on)); }, { passive: true });
+  $$("form[data-f]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); let n = $(".note", f); if (!n) { n = document.createElement("p"); n.className = "note"; f.appendChild(n); } n.textContent = "Draft preview: nothing was sent."; }));
+})();
+</script>
+
+</body>
+</html>

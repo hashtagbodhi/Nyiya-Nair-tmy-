@@ -1,6 +1,6 @@
 # Nyiya Nairātmyā Centre — website draft
 
-A single-page draft of the website for Nyiya Nairātmyā Centre, a centre for Buddhist study and retreat near New STNM Hospital, Sochakgang, Gangtok, Sikkim.
+A single-page draft of the website for Nyiya Nairātmyā Centre, a centre for Buddhist study and retreat at Sichey, near New STNM Hospital, Gangtok, Sikkim.
 
 Open `index.html` in a browser. There is no build step: everything is in that one file, and the photographs are in `assets/`.
 
@@ -14,8 +14,8 @@ Pages are views of the one file, reached by the address after `#`:
 | `#programs` | Programs, with filters |
 | `#e-<id>` | A program, e.g. `#e-vedic` |
 | `#book-<id>` | Booking for a program, in four steps |
-| `#centre` | The Centre: name, lineage, teachers, building |
-| `#lineage` | The Sakya lineage |
+| `#centre` | The Centre: name, teachers, building |
+| `#lineage` | The lineage: the Four Great Yogis (Naljor Chezhi), the sacred sites, culture and arts |
 | `#rinpoche` | Dzongsar Jamyang Khyentse Rinpoche |
 | `#journal`, `#p-<id>` | Journal and notes |
 | `#visit` | Visit: staying, travel, around Gangtok, questions, contact |

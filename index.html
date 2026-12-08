@@ -38,7 +38,23 @@ h1, h2, h3, h4 { margin: 0; font-weight: 400; font-size: inherit; }
 em { font-style: italic; color: var(--gold-ink); }
 .read h3 { margin: 52px 0 14px; font-size: 14px; font-weight: 500; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
 .read figure { margin: 40px 0; } .read figure .cap { margin-top: 12px; max-width: 62ch; } .read .trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 40px 0; } .read .trio figure { margin: 0; } .read .trio .im { aspect-ratio: 4 / 5; }
-.read figure img { cursor: zoom-in; } #lb { position: fixed; inset: 0; z-index: 90; display: none; align-items: center; justify-content: center; padding: 24px; background: rgba(20,24,44,.94); cursor: zoom-out; } #lb.on { display: flex; animation: in .4s var(--e); } #lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; } #lb p { position: absolute; left: 24px; right: 24px; bottom: 16px; margin: 0; color: #F4EDE2; font-size: 14px; text-align: center; }
+.zoomable { cursor: zoom-in; }
+#lb { position: fixed; inset: 0; z-index: 90; display: none; flex-direction: column; background: #141A2E; color: #F4EDE2; touch-action: pan-y; }
+#lb.on { display: flex; animation: in .4s var(--e); }
+#lb .lbbar { display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 max(16px, env(safe-area-inset-left, 0px)); padding-top: env(safe-area-inset-top, 0px); flex: none; }
+#lb .lbn { font-size: 14px; letter-spacing: .08em; font-variant-numeric: tabular-nums; }
+#lb button { border: 0; background: none; color: #F4EDE2; cursor: pointer; font: inherit; }
+#lb .lbx { font-size: 14px; letter-spacing: .08em; text-transform: uppercase; height: 44px; padding: 0 4px; }
+#lb .lbstage { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 0 72px; }
+#lb img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; transition: opacity .25s ease; }
+#lb .lbp, #lb .lbnx { position: absolute; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 30px; line-height: 1; opacity: .8; }
+#lb .lbp { left: 8px; } #lb .lbnx { right: 8px; } #lb .lbp:hover, #lb .lbnx:hover { opacity: 1; }
+#lb .lbp[hidden], #lb .lbnx[hidden] { display: none; }
+#lb p { flex: none; min-height: 56px; margin: 0; padding: 14px 24px calc(14px + env(safe-area-inset-bottom, 0px)); font-size: 14px; text-align: center; }
+#lb .lbthumbs { flex: none; display: flex; gap: 6px; overflow-x: auto; padding: 0 16px 16px; scrollbar-width: none; justify-content: safe center; } #lb .lbthumbs::-webkit-scrollbar { display: none; }
+#lb .lbthumbs button { flex: none; width: 56px; height: 40px; padding: 0; opacity: .45; transition: opacity .2s; } #lb .lbthumbs button[aria-current="true"] { opacity: 1; outline: 1px solid #F4EDE2; outline-offset: 2px; }
+#lb .lbthumbs img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+@media (max-width: 760px) { #lb .lbstage { padding: 0; } #lb .lbp, #lb .lbnx { top: auto; bottom: 8px; transform: none; background: rgba(20,24,44,.6); border-radius: 50%; width: 48px; height: 48px; } #lb .lbthumbs { display: none; } }
 @media (max-width: 760px) { .read .trio { grid-template-columns: 1fr; gap: 32px; } .read .trio .im { aspect-ratio: 3 / 2; } }
 .read .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 40px 0; } .read .pair figure { margin: 0; }
 @media (max-width: 760px) { .read .pair { grid-template-columns: 1fr; gap: 32px; } }
@@ -704,7 +720,7 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
   </div>
   <div class="giant fit" aria-hidden="true"><span>NYIYA</span> <span>NAIR<b class="mac">A</b>TMY<b class="mac">A</b></span></div>
 </div></footer>
-<div id="lb" role="dialog" aria-label="Photograph" aria-modal="true"><img alt=""><p></p></div>
+<div id="lb" role="dialog" aria-label="Photographs" aria-modal="true"><div class="lbbar"><span class="lbn"></span><button type="button" class="lbx" aria-label="Close">Close ✕</button></div><div class="lbstage"><button type="button" class="lbp" aria-label="Previous photograph">←</button><img alt=""><button type="button" class="lbnx" aria-label="Next photograph">→</button></div><p></p><div class="lbthumbs"></div></div>
 <script>
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1008,8 +1024,27 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
 
   document.addEventListener("click", e => { const b = e.target.closest("#e-top [data-go]"); if (!b) return; e.preventDefault(); const t = document.getElementById(b.dataset.go); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: still ? "auto" : "smooth" }); });
   const lb = $("#lb");
-  document.addEventListener("click", e => { const im = e.target.closest(".read figure img"); if (im) { const f = im.closest("figure"); $("img", lb).src = im.src; $("img", lb).alt = im.alt; $("p", lb).textContent = f.querySelector("figcaption") ? f.querySelector("figcaption").textContent : ""; lb.classList.add("on"); return; } if (e.target.closest("#lb")) lb.classList.remove("on"); });
-  addEventListener("keydown", e => { if (e.key === "Escape") lb.classList.remove("on"); });
+  /* Photo viewer: click any photograph on the page to open it; arrows, keys, swipe and thumbnails move through all the page's photographs */
+  const LBSEL = ".im img, figure img";
+  const pics = () => { const v = document.querySelector(".view:not([hidden])"); return v ? $$(LBSEL, v).filter(i => !i.closest("a, #lb, .tpic") && i.offsetParent && i.getAttribute("src")) : []; };
+  let LB = [], LBi = 0;
+  const lbShow = k => { LBi = (k + LB.length) % LB.length; const im = LB[LBi], big = $(".lbstage img", lb); big.src = im.currentSrc || im.src; big.alt = im.alt;
+    const f = im.closest("figure"), c = f && f.querySelector("figcaption"); $("p", lb).textContent = c ? c.textContent : "";
+    $(".lbn", lb).textContent = LB.length > 1 ? `${LBi + 1} / ${LB.length}` : ""; $(".lbp", lb).hidden = $(".lbnx", lb).hidden = LB.length < 2;
+    $$(".lbthumbs button", lb).forEach((b, n) => b.setAttribute("aria-current", n === LBi)); const t = $$(".lbthumbs button", lb)[LBi]; if (t) t.scrollIntoView({ inline: "center", block: "nearest" }); };
+  const lbOpen = im => { LB = pics(); if (!LB.includes(im)) LB = [im]; $(".lbthumbs", lb).innerHTML = LB.length > 1 ? LB.map((x, n) => `<button type="button" data-n="${n}" aria-label="Photograph ${n + 1}"><img src="${x.getAttribute("src")}" alt=""></button>`).join("") : "";
+    lbShow(LB.indexOf(im)); lb.classList.add("on"); document.documentElement.style.overflow = "hidden"; $(".lbx", lb).focus({ preventScroll: true }); };
+  const lbClose = () => { lb.classList.remove("on"); document.documentElement.style.overflow = ""; };
+  const markZoom = () => pics().forEach(i => i.classList.add("zoomable"));
+  addEventListener("hashchange", () => setTimeout(markZoom, 50)); setTimeout(markZoom, 300);
+  document.addEventListener("click", e => {
+    if (lb.classList.contains("on")) { const th = e.target.closest(".lbthumbs button"); if (th) return lbShow(+th.dataset.n);
+      if (e.target.closest(".lbp")) return lbShow(LBi - 1); if (e.target.closest(".lbnx")) return lbShow(LBi + 1);
+      if (e.target.closest(".lbx") || !e.target.closest(".lbstage img")) lbClose(); return; }
+    const im = e.target.closest(LBSEL); if (im && !im.closest("a, .tpic") && im.closest(".view")) lbOpen(im); });
+  let tx = null; lb.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; tx = null; if (Math.abs(dx) > 50 && LB.length > 1) lbShow(LBi + (dx < 0 ? 1 : -1)); }, { passive: true });
+  addEventListener("keydown", e => { if (!lb.classList.contains("on")) return; if (e.key === "Escape") lbClose(); if (e.key === "ArrowRight") lbShow(LBi + 1); if (e.key === "ArrowLeft") lbShow(LBi - 1); });
   const snav = $("#snav"), secs = ["e-about", "e-sched", "e-teach", "e-prac", "e-reg"];
   snav.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; const t = document.getElementById(b.dataset.go); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: still ? "auto" : "smooth" }); });
   addEventListener("scroll", () => { if ($("#v-event").hidden) return; let on = secs[0]; secs.forEach(k => { const el = document.getElementById(k); if (!el.hidden && el.getBoundingClientRect().top < 320) on = k; }); $$("button", snav).forEach(b => b.setAttribute("aria-current", b.dataset.go === on)); }, { passive: true });

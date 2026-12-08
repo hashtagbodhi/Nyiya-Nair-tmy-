@@ -213,6 +213,26 @@ html.lock, html.lock body { overflow: hidden; }
 .snav .in { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 34px); height: 48px; overflow-x: auto; scrollbar-width: none; } .snav .in::-webkit-scrollbar { display: none; }
 .snav button { flex: none; border: 0; background: none; padding: 0; cursor: pointer; font-weight: 500; text-transform: uppercase; letter-spacing: .02em; color: var(--muted); transition: color var(--slow); } .snav button:hover, .snav button[aria-current="true"] { color: var(--ink); }
 .psnav { margin-top: clamp(24px, 3vw, 40px); margin-bottom: var(--row); } .psnav .g { align-items: center; row-gap: 0; } .psnav .pn { font-size: 13px; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; color: var(--gold-ink); } .psnav .in { gap: clamp(20px, 2.2vw, 32px); height: 46px; } .psnav a { flex: none; display: flex; align-items: center; height: 46px; font-size: 16px; color: var(--muted); text-decoration: none; transition: color var(--slow); } @media (max-width: 760px) { .psnav .pn { display: none; } .psnav .in { gap: 22px; } .psnav a { font-size: 15px; } } .psnav a:hover, .psnav a[aria-current="true"] { color: var(--ink); } .psnav a[aria-current="true"] { box-shadow: inset 0 -1px 0 var(--ink); } .idx.toc.moved { display: none; }
+/* Forms, one system for booking and contact */
+.choice input[type=radio], .toggle input { box-sizing: border-box; flex: none; width: 18px; height: 18px; padding: 0; margin: 3px 0 0; border: 1px solid var(--ink); }
+.choice input[type=radio]:checked { box-shadow: inset 0 0 0 4px var(--paper); border-color: var(--indigo); background: var(--indigo); }
+.toggle input:checked { border-color: var(--indigo); }
+.choice:has(input:checked) { border-color: var(--indigo); box-shadow: none; background: rgba(42,59,110,.05); }
+.choice:has(input:focus-visible) { outline: 0; box-shadow: 0 0 0 3px rgba(226,158,85,.32); }
+.toggle:has(input:focus-visible) input { box-shadow: 0 0 0 3px rgba(226,158,85,.32); }
+.chips label { position: relative; }
+.chips input { width: 1px; height: 1px; padding: 0; margin: 0; left: 0; top: 0; border: 0; }
+.chips span { line-height: 1.2; transition-duration: .18s; }
+.chips input:focus-visible + span { outline: 0; box-shadow: 0 0 0 3px rgba(226,158,85,.32); }
+label.meta.field, form[data-f] label.meta { gap: 0; }
+.fields input, .fields select, form[data-f] input { padding: 6px 0 9px; }
+.fields textarea, form[data-f] textarea { padding: 6px 0 9px; min-height: 72px; }
+.fields { row-gap: 26px; }
+.bknav .pill, form[data-f] .pill { margin-top: 0; }
+.bkb { padding: 14px 0; line-height: 1; }
+form[data-f] { row-gap: 26px; }
+form[data-f] .w:last-child { margin-top: 8px; }
+form[data-f] .err { margin-top: 6px; }
 /* Phone layout: nothing sits alone at half width */
 @media (max-width: 760px) {
   .g > .half:not(.half + .half):not(:has(+ .half)) { grid-column: 1 / -1 !important; }
@@ -720,7 +740,7 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
   </dl></div></div></div>
   <div class="wrap last"><div class="g esec" id="visit-contact"><h2 class="side lab c1-3">Contact</h2>
     <div class="c4-10"><dl class="dl" style="margin-bottom:40px"><div><dt>Address</dt><dd>Nyiya Nairātmyā Centre, near New STNM Hospital, Sichey, Gangtok, East Sikkim, India</dd></div><div><dt>Email</dt><dd><a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a class="plain" href="tel:+917364853388" style="white-space:nowrap">+91 73648 53388</a></dd></div></dl>
-      <form data-f><label class="meta">Name *<input name="name" autocomplete="name" required></label><label class="meta">Email *<input name="email" type="email" autocomplete="email" required></label><label class="meta w">Message<textarea name="message"></textarea></label><div class="w"><button class="btn" type="submit">Send message</button></div></form></div></div></div>
+      <form data-f novalidate><label class="meta">Name *<input name="name" autocomplete="name" required></label><label class="meta">Email *<input name="email" type="email" autocomplete="email" required></label><label class="meta w">Message<textarea name="message"></textarea></label><div class="w"><button class="pill" type="submit">Send message</button></div></form></div></div></div>
 </div>
 <div class="view" id="v-credits" hidden>
   <div class="wrap opening short"><p class="line">Where the photographs and paintings on this site come from.</p><h1 class="title">Picture credits</h1></div>
@@ -1070,7 +1090,12 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
     n.innerHTML = `<div class="wrap"><div class="g"><span class="pn c1-3">${PN}</span><div class="in c4-12">${$$("a", toc).map(a => `<a href="${a.getAttribute("href")}">${a.textContent}</a>`).join("")}</div></div></div>`;
     v.firstElementChild.after(n); toc.classList.add("moved"); });
   addEventListener("scroll", () => { const v = document.querySelector(".view:not([hidden])"); const toc = v && v.querySelector(".psnav"); if (!toc) return; let on = null; $$("a", toc).forEach(a => { const t = document.getElementById(a.getAttribute("href").slice(1)); if (t && t.getBoundingClientRect().top < 260) on = a; }); $$("a", toc).forEach(a => a.setAttribute("aria-current", a === on)); if (!on && toc._on) { toc._on = null; toc.querySelector(".in").scrollTo({ left: 0 }); } if (on && on !== toc._on) { toc._on = on; const i = toc.querySelector(".in"); i.scrollTo({ left: Math.max(0, on.offsetLeft - i.offsetLeft - 24), behavior: still ? "auto" : "smooth" }); } }, { passive: true });
-  $$("form[data-f]").forEach(f => f.addEventListener("submit", e => { e.preventDefault(); let n = $(".note", f); if (!n) { n = document.createElement("p"); n.className = "note"; f.appendChild(n); } n.textContent = "Thank you. To confirm, please also write to nyiyanairatmyacentre@gmail.com or call +91 73648 53388."; }));
+  $$("form[data-f]").forEach(f => f.addEventListener("input", e => { const i = e.target; if (i.getAttribute("aria-invalid")) { i.removeAttribute("aria-invalid"); const m = i.nextElementSibling; if (m && m.classList.contains("err")) m.remove(); } }));
+  $$("form[data-f]").forEach(f => f.addEventListener("submit", e => { e.preventDefault();
+    $$(".err", f).forEach(x => x.remove()); const bad = $$("[required]", f).filter(i => !i.value.trim() || (i.type === "email" && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value.trim())));
+    bad.forEach(i => { const m = document.createElement("span"); m.className = "err"; m.textContent = i.value.trim() ? "Please check this email address." : "Please fill this in."; i.setAttribute("aria-invalid", "true"); i.after(m); });
+    if (bad.length) { const o = $(".note", f); if (o) o.remove(); bad[0].focus(); return; } $$("[aria-invalid]", f).forEach(i => i.removeAttribute("aria-invalid"));
+    let n = $(".note", f); if (!n) { n = document.createElement("p"); n.className = "note"; f.appendChild(n); } n.textContent = "Thank you. To confirm, please also write to nyiyanairatmyacentre@gmail.com or call +91 73648 53388."; }));
 })();
 </script>
 

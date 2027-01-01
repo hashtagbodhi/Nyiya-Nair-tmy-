@@ -234,6 +234,8 @@ html.lock, html.lock body { overflow: hidden; }
 .sheet .sub a::before { content: none; }
 .sheet .sub a:hover { color: var(--ink); }
 .sheet li.open > a { border-bottom-color: transparent; }
+.cards .soon { grid-column: 1 / -1; max-width: 30ch; margin: 0 0 8px; }
+.sheet .next[hidden] { display: none; }
 .giant.gl { font-size: clamp(40px, 11vw, 168px); }
 .top nav.n .mac::before, .foot ul .mac::before, .psnav .pn .mac::before { top: .16em; height: max(1px, .07em); left: 18%; width: 64%; }
 .sheet .sub a { text-transform: none; letter-spacing: 0; font-weight: 400; font-family: inherit; } .notes.spaces { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; } .notes.spaces b { display: block; } .notes.spaces a { display: inline-block; margin-top: 8px; } @media (max-width: 760px) { .notes.spaces { grid-template-columns: 1fr; gap: 22px; } }
@@ -335,7 +337,7 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
   </div></section>
 
   <section class="wrap sec"><div class="g">
-    <div class="idx c1-3"><h2 class="lab">Upcoming programs</h2><a href="#programs">All programs</a><a href="#e-wisdom" id="nextlink">Next program</a></div>
+    <div class="idx c1-3"><h2 class="lab" id="homeProgLab">Upcoming programs</h2><a href="#programs">All programs</a><a href="#e-wisdom" id="nextlink">Next program</a></div>
     <div class="c4-12 cards" id="homeCards"></div>
   </div></section>
 
@@ -911,6 +913,7 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
     const d1 = +t.match(/\d{1,2}/)[0], m1 = t.match(/[A-Za-z]+/) ? MON.indexOf(t.match(/[A-Za-z]+/)[0].toLowerCase()) : em; return [new Date(m1 > em ? y - 1 : y, m1 < 0 ? em : m1, d1), new Date(y, em, +end[1], 23, 59)]; };
   const NOW = new Date();
   E.forEach(e => { [e.start, e.end] = span(e.when); e.past = e.end < NOW; if (e.past && !/Concluded/.test(e.status)) e.status = "Concluded"; });
+  E.splice(0, E.length, ...E.filter(e => !e.ph));
   E.sort((a, b) => a.past !== b.past ? (a.past ? 1 : -1) : a.past ? b.end - a.end : a.start - b.start);
 
   /* The Centre's own journal notes, written from the brief and the photographs. They lead the Journal. */
@@ -966,10 +969,12 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
   const ecard = e => card("#e-" + e.id, LEAD[e.id][0], LEAD[e.id][1], "r45", e.t, e.when, e.kind, e.past ? "Past" : GROUP(e.kind), e.past ? "" : e.status);
   const up = E.filter(e => !e.past);
   if (up[0]) { $("#nextlink").href = "#e-" + up[0].id; $("#nextlink").textContent = "Next: " + up[0].t + ", " + up[0].when; }
-  $("#homeCards").innerHTML = up.slice(0, 6).map(ecard).join("");
-  $("#progCards").innerHTML = up.map(ecard).join("") + `<h3 class="lab divider" id="pastdiv">Past programs</h3>` + E.filter(e => e.past).map(ecard).join("");
+  if (!up.length) { $("#nextlink").hidden = true; $("#homeProgLab").textContent = "Programs"; }
+  $("#homeCards").innerHTML = up.length ? up.slice(0, 6).map(ecard).join("") : `<p class="mid soon">New programs will be announced here soon. <a class="u" href="#contact">Write to us</a> to hear about them.</p>`;
+  $("#progCards").innerHTML = (up.length ? up.map(ecard).join("") : `<p class="mid soon">New programs will be announced here soon. <a class="u" href="#contact">Write to us</a> to hear about them.</p>`) + `<h3 class="lab divider" id="pastdiv">Past programs</h3>` + E.filter(e => e.past).map(ecard).join("");
   const kinds = [...new Set(up.map(e => GROUP(e.kind)))].sort((a, b) => ["Retreats", "Workshops", "Ceremonies and pujas"].indexOf(a) - ["Retreats", "Workshops", "Ceremonies and pujas"].indexOf(b));
   $("#filters").innerHTML = `<span class="lab">Show</span><button type="button" data-k="" aria-pressed="true">All</button>` + kinds.map(k => `<button type="button" data-k="${k}" aria-pressed="false">${k}</button>`).join("") + `<button type="button" class="gap" data-k="Past" aria-pressed="false">Past</button>`;
+  if (!up.length) $("#filters").hidden = true;
   $("#filters").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; $$("#filters button").forEach(x => x.setAttribute("aria-pressed", x === b)); $$("#progCards .card").forEach(c => { c.hidden = !!b.dataset.k && c.dataset.k !== b.dataset.k; }); $("#pastdiv").hidden = !!b.dataset.k; });
   const PR = ["r32", "r45", "r32"];
   const posts = () => P.map((x, i) => card("#p-" + x.id, x.img, x.pos, "r32", x.t, x.k, "2026")).join("");
@@ -1001,7 +1006,7 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
   const top = $("#top"), sheet = $("#sheet"), burger = $("#burger");
   const frame = () => top.classList.toggle("solid", scrollY > 8);
   function menu(o) { sheet.hidden = !o; burger.setAttribute("aria-expanded", o); $("#bw").textContent = o ? "Close" : "Menu"; top.classList.toggle("open", o); document.documentElement.classList.toggle("lock", o); if (o) { const f = sheet.querySelector('[aria-current="page"]') || sheet.querySelector("a"); f && f.focus({ preventScroll: true }); } }
-  { const nx = E.find(e => !e.past); $("#mcount").textContent = E.filter(e => !e.past).length + " upcoming"; $("#mnext").textContent = nx.t; $("#mnextm").textContent = nx.when + " · " + nx.kind; sheet.querySelector(".next").href = "#e-" + nx.id; }
+  { const nx = E.find(e => !e.past); if (nx) { $("#mcount").textContent = E.filter(e => !e.past).length + " upcoming"; $("#mnext").textContent = nx.t; $("#mnextm").textContent = nx.when + " · " + nx.kind; sheet.querySelector(".next").href = "#e-" + nx.id; } else sheet.querySelector(".next").hidden = true; }
 
   /* ---------- booking ---------- */
   const BK = { e: null, n: 0 }, bk = $("#bk"), STEPS = ["Your stay", "About you", "Arrival and care", "Review"];

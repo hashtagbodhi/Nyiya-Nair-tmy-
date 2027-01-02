@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&display=swap">
 <style>
 /* System studied from tamakiyoshida.com: one serif family, almost everything at 16/14px, a single giant word per page,
    a 56px margin, and four columns: column 1 is the index (labels, small text), columns 2-4 carry the content.
@@ -368,6 +368,17 @@ p, dd, li, blockquote, .notes div { text-wrap: pretty; }
 .top nav.n a { font-size: 18px; }
 .burger { font-size: 18px; }
 .top nav.n .mac::before { top: .26em; height: max(1px, .055em); left: 16%; width: 68%; }
+/* Deer Park mock-up */
+/* 1. Section labels in IM Fell English small capitals */
+h2.lab, .side .lab, .idx .lab, .psnav .pn, .notes.four > div > b { font-family: "IM Fell English SC", "EB Garamond", serif; text-transform: none; font-weight: 400; letter-spacing: .03em; color: var(--gold-ink); font-size: 1.12em; }
+/* 2. A quotation under each pillar */
+.notes.four .pq { display: block; margin-top: 16px; font-family: "IM Fell English", "EB Garamond", serif; font-style: italic; color: var(--muted); line-height: 1.4; }
+.notes.four .pq i { display: block; margin-top: 6px; font-style: normal; font-family: "EB Garamond", serif; font-size: .86em; letter-spacing: .01em; }
+.notes.four .pq i::before { content: "— "; }
+/* 3. Photo wall */
+.wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(6px, .8vw, 12px); }
+.wall img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+@media (max-width: 760px) { .wall { grid-template-columns: repeat(2, 1fr); } }
 </style>
 </head>
 <body>
@@ -399,7 +410,7 @@ p, dd, li, blockquote, .notes div { text-wrap: pretty; }
   </div>
 
   <section class="wrap"><div class="g">
-    <div class="notes four c1-12"><div><b>Hear</b>Empowerments, teachings and courses with Rinpoches, tulkus, khenpos and scholars.</div><div><b>Contemplate</b>Questions, discussion and time to examine what has been heard.</div><div><b>Practise</b>Retreats and practice days, so that understanding becomes experience.</div><div><b>Preserve</b>The teachings of the Four Great Yogis of Beyul Demojong, and its culture, traditions and arts.</div></div>
+    <div class="notes four c1-12"><div><b>Hear</b>Empowerments, teachings and courses with Rinpoches, tulkus, khenpos and scholars.<span class="pq">“Better than a thousand hollow words is one word that brings peace.”<i>The Buddha, Dhammapada</i></span></div><div><b>Contemplate</b>Questions, discussion and time to examine what has been heard.<span class="pq">“As the wise test gold by burning, cutting and rubbing it, so examine my words, and accept them not merely out of respect for me.”<i>The Buddha</i></span></div><div><b>Practise</b>Retreats and practice days, so that understanding becomes experience.<span class="pq">“To avoid all harm, to cultivate good, and to purify one’s mind: this is the teaching of the Buddhas.”<i>The Buddha, Dhammapada</i></span></div><div><b>Preserve</b>The teachings of the Four Great Yogis of Beyul Demojong, and its culture, traditions and arts.<span class="pq">“The gift of the Dharma surpasses all gifts.”<i>The Buddha, Dhammapada</i></span></div></div>
   </div></section>
 
   <section class="wrap sec"><div class="g">
@@ -443,9 +454,20 @@ p, dd, li, blockquote, .notes div { text-wrap: pretty; }
     </dl></div>
   </div></section>
 
-  <section class="wrap sec last"><div class="g">
+  <section class="wrap sec"><div class="g">
     <div class="idx c1-3"><h2 class="lab">Journal</h2><a href="/journal">All notes</a></div>
     <div class="c4-12 cards" id="homePosts"></div>
+  </div></section>
+
+  <section class="wrap sec last wallsec" aria-label="Photographs from the Centre"><div class="wall">
+    <img src="/assets/i-d1-buddha.jpg" alt="A young monk offering a white scarf before the golden Buddha in the shrine hall" loading="lazy">
+    <img src="/assets/i-d1-cham.jpg" alt="Masked dancers in the courtyard beneath prayer flags during the consecration" loading="lazy">
+    <img src="/assets/i-d1-conch.jpg" alt="A conch shell held in hands over red brocade" loading="lazy">
+    <img src="/assets/i-d1-redhats.jpg" alt="Monks in tall red ceremonial hats in the assembly hall" loading="lazy">
+    <img src="/assets/i-d1-hands.jpg" alt="A lama's hands holding a vajra and bell" loading="lazy">
+    <img src="/assets/i-d1-offering.jpg" alt="A young monk in lamplight raising an offering" loading="lazy">
+    <img src="/assets/i-d3-bowl.jpg" alt="A lama blessing devotees seated in the hall" loading="lazy">
+    <img src="/assets/i-d2-dance3.jpg" alt="Dancers in traditional dress on the lawn before the Centre" loading="lazy">
   </div></section>
 </div>
 <div class="view" id="v-programs" hidden>

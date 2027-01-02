@@ -464,7 +464,7 @@ p > .u + .u { margin-left: 14px; }
 .vh-scroll span { display: block; width: 1px; height: 32px; margin: 8px auto 0; background: var(--gold); }
 html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: none; border-color: transparent; }
 .vh + section { margin-top: clamp(48px, 6vw, 88px); }
-.vh-band { margin-bottom: 0; } .vh-band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
+.vh-band { margin: 0 auto; } .vh-band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
 @media (max-width: 1100px) {
   .vh-q, .vh-med, .vh-scroll { display: none; }
   .vh-wheel { width: min(92vh, 110vw); left: 88%; }
@@ -480,6 +480,14 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
   .vh-h { font-size: 15vw; }
   .vh-band img { aspect-ratio: 4 / 3; }
 }
+/* Hero melts into the page instead of ending on a hard edge */
+.vh::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 24vh; background: linear-gradient(180deg, rgba(245,240,230,0), var(--paper)); pointer-events: none; z-index: 1; }
+/* Inner pages: the same wheel, turning quietly behind the title */
+.view { overflow-x: clip; }
+.view:not(#v-home) > .opening:first-child { position: relative; isolation: isolate; }
+.view:not(#v-home) > .opening:first-child::before { content: ""; position: absolute; z-index: -1; height: calc(100% - 96px); max-height: 560px; aspect-ratio: 1; right: calc(var(--gut) * -1 - 3vw); top: 88px; translate: none; background: url(/assets/wheel.svg) center / contain no-repeat; opacity: .9; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) { .view:not(#v-home) > .opening:first-child::before { animation: vhspin 120s linear infinite; } }
+@media (max-width: 760px) { .view:not(#v-home) > .opening:first-child::before { height: auto; width: 62vw; right: -24vw; top: 84px; } }
 </style>
 </head>
 <body>
@@ -903,7 +911,7 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
   <div class="wrap opening short"><p class="line">Where the Centre is, how to reach it, <br>and what to know before you travel.</p><h1 class="giant gl">Information</h1></div>
   <section class="wrap"><div class="g rowgap">
     <div class="idx toc c1-3"><span class="lab">On this page</span><a href="/information#location">Location</a><a href="/information#permit">Permit for foreign nationals</a><a href="/information#travel">How to get here</a><a href="/information#tips">Travel tips</a><a href="/information#faq">Questions</a><a href="/information#support">Support us</a></div>
-    <div class="c4-9"><figure class="fig" style="margin:0"><div class="im r32"><img src="/assets/veranp.jpg" alt="The verandah, open to the valley" loading="lazy" style="object-position:50% 60%"></div></figure></div>
+    <div class="c4-10"><figure class="fig" style="margin:0"><div class="im r32"><img src="/assets/veranp.jpg" alt="The verandah, open to the valley" loading="lazy" style="object-position:50% 60%"></div></figure></div>
   </div></section>
   
   <div class="wrap"><div class="g esec" id="visit-location"><h2 class="side lab c1-3">Location</h2><div class="c4-10"><dl class="dl"><div><dt>Address</dt><dd>Nyiya Nairātmyā Centre, near New STNM Hospital, Sichey, Gangtok, East Sikkim, India</dd></div><div><dt>Altitude</dt><dd>About 1,650 m</dd></div><div><dt>Map</dt><dd><a class="u" href="https://www.google.com/maps/search/?api=1&amp;query=New+STNM+Hospital+Sichey+Gangtok" target="_blank" rel="noopener">New STNM Hospital, Sichey, on Google Maps</a></dd></div></dl></div></div></div>

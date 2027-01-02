@@ -413,6 +413,33 @@ html.onhero .top:not(.solid):not(.open) nav.n > a[aria-current="page"] { color: 
 .dl, .day ol { border-top: 0 !important; }
 .dl > div, .day li { border-bottom: 0 !important; padding: 7px 0; }
 .dl { display: grid; row-gap: 6px; }
+/* Contact page */
+.c1-5 { grid-column: 1 / 6; }
+.ct { align-items: start; }
+.ct-info { display: grid; gap: clamp(36px, 4vw, 52px); }
+.ct-info .lab { margin: 0 0 10px; }
+.ct-big { display: inline-block; font-family: "IM Fell English", "EB Garamond", serif; font-size: clamp(24px, 2.3vw, 32px); line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; transition: color var(--slow); }
+.ct-big:hover { color: var(--gold-ink); }
+.ct-big[href^="tel"] { font-family: "EB Garamond", serif; font-variant-numeric: lining-nums; letter-spacing: .01em; }
+.ct-addr { margin: 0 0 10px; font-size: 18px; line-height: 1.5; }
+.ct-form { background: var(--panel); padding: clamp(28px, 3.4vw, 48px); }
+.ct-h { margin: 0; font-family: "IM Fell English", "EB Garamond", serif; font-weight: 400; font-size: var(--mid); line-height: 1.15; }
+.ct-form > .meta { margin: 8px 0 0; }
+.ct-form form { margin-top: 28px; row-gap: 20px; }
+.ct-form form label.meta { display: grid; gap: 7px; color: var(--muted); }
+.ct-form form input, .ct-form form textarea { background: var(--paper); border: 1px solid transparent; border-radius: 2px; padding: 12px 14px; font: inherit; font-size: 17px; color: var(--ink); width: 100%; box-sizing: border-box; transition: border-color .3s; }
+.ct-form form input:focus, .ct-form form textarea:focus { outline: none; border-color: var(--gold-ink); }
+.ct-form form textarea { min-height: 140px; resize: vertical; }
+.ct-form form .w:last-child { margin-top: 4px; }
+@media (max-width: 760px) { .ct-info, .ct-form { grid-column: 1 / -1; } .ct-form { margin: 24px calc(var(--gut) * -1) 0; } }
+/* Less empty space above page titles */
+.opening { min-height: min(78svh, 760px); }
+.opening.short { min-height: min(44svh, 420px); }
+@media (max-width: 760px) { .opening { min-height: min(56svh, 480px); } .opening.short { min-height: 0; padding-top: 112px; } }
+/* Links inside text in gold */
+.u, .btn, .rv button { color: var(--gold-ink) !important; opacity: 1 !important; }
+.u:hover, .u:focus-visible, .btn:hover, .btn:focus-visible, .rv button:hover { color: var(--ink) !important; }
+p > .u + .u { margin-left: 14px; }
 </style>
 </head>
 <body>
@@ -889,9 +916,15 @@ html.onhero .top:not(.solid):not(.open) nav.n > a[aria-current="page"] { color: 
 </div>
 <div class="view" id="v-contact" hidden>
   <div class="wrap opening short"><p class="line">Write to us, or call the office.</p><h1 class="title">Contact us</h1></div>
-  <div class="wrap last"><div class="g esec" id="contact-us"><h2 class="side lab c1-3">Write to us</h2>
-    <div class="c4-10"><dl class="dl" style="margin-bottom:40px"><div><dt>Address</dt><dd>Nyiya Nairātmyā Centre, near New STNM Hospital, Sichey, Gangtok, East Sikkim, India</dd></div><div><dt>Email</dt><dd><a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a></dd></div><div><dt>Phone</dt><dd><a class="plain" href="tel:+917364853388" style="white-space:nowrap">+91 73648 53388</a></dd></div></dl>
-      <form data-f novalidate><label class="meta">Name *<input name="name" autocomplete="name" required></label><label class="meta">Email *<input name="email" type="email" autocomplete="email" required></label><label class="meta w">Message<textarea name="message"></textarea></label><div class="w"><button class="pill" type="submit">Send message</button></div></form></div></div></div>
+  <div class="wrap last"><div class="g esec ct" id="contact-us">
+    <div class="ct-info c1-5">
+      <div><h2 class="lab">Call the office</h2><a class="ct-big" href="tel:+917364853388">+91 73648 53388</a></div>
+      <div><h2 class="lab">Write</h2><a class="ct-big" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre<wbr>@gmail.com</a></div>
+      <div><h2 class="lab">Visit</h2><p class="ct-addr">Nyiya Nairātmyā Centre<br>Near New STNM Hospital, Sichey<br>Gangtok, East Sikkim, India</p><a class="u" href="https://www.google.com/maps/search/?api=1&amp;query=New+STNM+Hospital+Sichey+Gangtok" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+    <div class="ct-form c7-12"><h2 class="ct-h">Send a message</h2><p class="meta">We usually reply within a few days.</p>
+      <form data-f novalidate><label class="meta">Name *<input name="name" autocomplete="name" required></label><label class="meta">Email *<input name="email" type="email" autocomplete="email" required></label><label class="meta w">Message<textarea name="message" rows="5"></textarea></label><div class="w"><button class="pill" type="submit">Send message</button></div></form></div>
+  </div></div>
 </div>
 <div class="view" id="v-credits" hidden>
   <div class="wrap opening short"><p class="line">Where the photographs and paintings on this site come from.</p><h1 class="title">Picture credits</h1></div>

@@ -440,6 +440,46 @@ html.onhero .top:not(.solid):not(.open) nav.n > a[aria-current="page"] { color: 
 .u, .btn, .rv button { color: var(--gold-ink) !important; opacity: 1 !important; }
 .u:hover, .u:focus-visible, .btn:hover, .btn:focus-visible, .rv button:hover { color: var(--ink) !important; }
 p > .u + .u { margin-left: 14px; }
+/* Home hero: the Centre's vision over a slowly turning wheel */
+.vh { position: relative; height: 100svh; min-height: 640px; overflow: hidden; background: linear-gradient(90deg, #F1E6D3 0%, #F4ECDF 52%, #FAF6EF 80%, #fff 100%); }
+.vh-wheel, .vh-glow, .vh-med { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.vh-wheel { width: min(84vh, 60vw); aspect-ratio: 1; }
+.vh-wheel svg { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: no-preference) { .vh-wheel svg { animation: vhspin 90s linear infinite; } @keyframes vhspin { to { transform: rotate(360deg); } } }
+.vh-glow { width: 70vh; height: 70vh; border-radius: 50%; background: radial-gradient(circle, rgba(226,158,85,.22) 0%, rgba(226,158,85,.08) 40%, rgba(226,158,85,0) 70%); }
+.vh-med { width: min(40vh, 30vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; box-shadow: 0 30px 80px -30px rgba(80,50,10,.35); z-index: 1; }
+.vh-med img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vh-in { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 40px; pointer-events: none; }
+.vh-in a { pointer-events: auto; }
+.vh-txt { display: grid; gap: 22px; max-width: min(27vw, 420px); justify-items: start; }
+.vh-txt .lab, .vh-q .lab { margin: 0; font-family: "IM Fell English SC", "EB Garamond", serif; font-weight: 400; letter-spacing: .03em; color: var(--gold-ink); font-size: 19px; }
+.vh-h { margin: 0; font-family: "IM Fell English", "EB Garamond", serif; font-weight: 400; font-size: clamp(48px, 5.6vw, 96px); line-height: .9; letter-spacing: -.015em; color: var(--ink); }
+.vh-h span { display: block; }
+.vh-h .mac::before { top: .3em; height: .045em; left: 18%; width: 64%; }
+.vh-p { margin: 0; font-size: clamp(18px, 1.4vw, 21px); line-height: 1.5; }
+.vh-q { margin: 0; max-width: 17vw; display: grid; gap: 12px; }
+.vh-q p { margin: 0; font-style: italic; font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35; }
+.vh-q .lab { font-size: 16px !important; }
+.vh-scroll { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; z-index: 2; text-align: center; font-size: 14px; color: var(--muted); }
+.vh-scroll span { display: block; width: 1px; height: 32px; margin: 8px auto 0; background: var(--gold); }
+html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: none; border-color: transparent; }
+.vh + section { margin-top: clamp(48px, 6vw, 88px); }
+.vh-band { margin-bottom: 0; } .vh-band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
+@media (max-width: 1100px) {
+  .vh-q, .vh-med, .vh-scroll { display: none; }
+  .vh-wheel { width: min(92vh, 110vw); left: 88%; }
+  .vh-glow { left: 82%; }
+  .vh-txt { max-width: min(460px, 60vw); }
+}
+@media (max-width: 760px) {
+  .vh { height: auto; min-height: 100svh; }
+  .vh-wheel { width: 130vw; left: 100%; top: 34%; }
+  .vh-glow { left: 92%; top: 34%; }
+  .vh-in { position: relative; inset: auto; min-height: 100svh; align-items: flex-end; padding-top: 120px; padding-bottom: 64px; }
+  .vh-txt { max-width: none; gap: 16px; }
+  .vh-h { font-size: 15vw; }
+  .vh-band img { aspect-ratio: 4 / 3; }
+}
 </style>
 </head>
 <body>
@@ -465,14 +505,19 @@ p > .u + .u { margin-left: 14px; }
 </header>
 <main>
 <div class="view" id="v-home">
-  <div class="hero" id="hero">
-    <div class="slides" id="slides"><img class="on" src="/assets/haze.jpg" alt="The Centre’s courtyard and pavilion, looking out to the hills above Gangtok" style="object-position:50% 58%"><img src="/assets/flowers.jpg" alt="The golden Buddha in the cedar shrine room, seen past yellow flowers" style="object-position:55% 35%"><img src="/assets/pavilion.jpg" alt="The pavilion and the hills beyond" style="object-position:50% 45%"><img src="/assets/roof.jpg" alt="Tiled roofs, gilded finials and the golden prayer wheel" style="object-position:50% 40%"></div>
-    <div class="wrap hero-in"><div class="hero-top"><p class="line">A space for Buddhist studies and the preservation of the teachings of the Four Great Yogis of Beyul Demojong, and of its unique culture, traditions and arts.</p><div class="ticks meta" id="ticks" role="group" aria-label="Slides"></div></div><h1 class="giant fit" aria-label="Nyiya Nairātmyā"><span>Nyiya</span> <span>Nair<b class="mac">a</b>tmy<b class="mac">a</b></span></h1></div>
+  <div class="vh" id="hero">
+    <div class="vh-glow" aria-hidden="true"></div><div class="vh-wheel"><svg aria-hidden="true" focusable="false" viewBox="0 0 1000 1000"><defs><mask id="vhm" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="1000"><path d="M442.4 136.5 C440.8 84.2 486.5 70.2 475.2 48.7 C466.5 27.2 503.8 12.0 524.9 4.6 C514.8 30.2 539.9 39.7 541.4 62.0 C546.1 82.5 559.5 104.4 557.6 136.5 L557.6 136.5 C572.2 86.3 620.0 87.1 615.8 63.1 C614.3 40.0 654.4 37.1 676.8 36.6 C659.2 57.8 680.1 74.6 674.7 96.2 C672.8 117.2 678.8 142.2 667.1 172.1 L667.1 172.1 C696.5 128.8 741.7 144.4 745.2 120.3 C750.8 97.8 789.9 107.5 811.3 113.9 C788.1 128.6 802.8 151.1 791.0 170.0 C782.7 189.4 780.6 214.9 760.2 239.8 L760.2 239.8 C801.6 207.7 839.8 236.4 850.5 214.6 C862.8 195.0 897.0 216.3 915.4 229.0 C888.7 235.8 895.8 261.7 878.7 276.0 C864.8 291.9 855.0 315.6 827.9 332.9 L827.9 332.9 C877.2 315.2 904.6 354.3 921.6 336.9 C939.3 322.1 965.3 352.8 978.8 370.6 C951.3 368.9 950.1 395.7 929.4 404.0 C911.3 414.8 894.6 434.3 863.5 442.4 L863.5 442.4 C915.8 440.8 929.8 486.5 951.3 475.2 C972.8 466.5 988.0 503.8 995.4 524.9 C969.8 514.8 960.3 539.9 938.0 541.4 C917.5 546.1 895.6 559.5 863.5 557.6 L863.5 557.6 C913.7 572.2 912.9 620.0 936.9 615.8 C960.0 614.3 962.9 654.4 963.4 676.8 C942.2 659.2 925.4 680.1 903.8 674.7 C882.8 672.8 857.8 678.8 827.9 667.1 L827.9 667.1 C871.2 696.5 855.6 741.7 879.7 745.2 C902.2 750.8 892.5 789.9 886.1 811.3 C871.4 788.1 848.9 802.8 830.0 791.0 C810.6 782.7 785.1 780.6 760.2 760.2 L760.2 760.2 C792.3 801.6 763.6 839.8 785.4 850.5 C805.0 862.8 783.7 897.0 771.0 915.4 C764.2 888.7 738.3 895.8 724.0 878.7 C708.1 864.8 684.4 855.0 667.1 827.9 L667.1 827.9 C684.8 877.2 645.7 904.6 663.1 921.6 C677.9 939.3 647.2 965.3 629.4 978.8 C631.1 951.3 604.3 950.1 596.0 929.4 C585.2 911.3 565.7 894.6 557.6 863.5 L557.6 863.5 C559.2 915.8 513.5 929.8 524.8 951.3 C533.5 972.8 496.2 988.0 475.1 995.4 C485.2 969.8 460.1 960.3 458.6 938.0 C453.9 917.5 440.5 895.6 442.4 863.5 L442.4 863.5 C427.8 913.7 380.0 912.9 384.2 936.9 C385.7 960.0 345.6 962.9 323.2 963.4 C340.8 942.2 319.9 925.4 325.3 903.8 C327.2 882.8 321.2 857.8 332.9 827.9 L332.9 827.9 C303.5 871.2 258.3 855.6 254.8 879.7 C249.2 902.2 210.1 892.5 188.7 886.1 C211.9 871.4 197.2 848.9 209.0 830.0 C217.3 810.6 219.4 785.1 239.8 760.2 L239.8 760.2 C198.4 792.3 160.2 763.6 149.5 785.4 C137.2 805.0 103.0 783.7 84.6 771.0 C111.3 764.2 104.2 738.3 121.3 724.0 C135.2 708.1 145.0 684.4 172.1 667.1 L172.1 667.1 C122.8 684.8 95.4 645.7 78.4 663.1 C60.7 677.9 34.7 647.2 21.2 629.4 C48.7 631.1 49.9 604.3 70.6 596.0 C88.7 585.2 105.4 565.7 136.5 557.6 L136.5 557.6 C84.2 559.2 70.2 513.5 48.7 524.8 C27.2 533.5 12.0 496.2 4.6 475.1 C30.2 485.2 39.7 460.1 62.0 458.6 C82.5 453.9 104.4 440.5 136.5 442.4 L136.5 442.4 C86.3 427.8 87.1 380.0 63.1 384.2 C40.0 385.7 37.1 345.6 36.6 323.2 C57.8 340.8 74.6 319.9 96.2 325.3 C117.2 327.2 142.2 321.2 172.1 332.9 L172.1 332.9 C128.8 303.5 144.4 258.3 120.3 254.8 C97.8 249.2 107.5 210.1 113.9 188.7 C128.6 211.9 151.1 197.2 170.0 209.0 C189.4 217.3 214.9 219.4 239.8 239.8 L239.8 239.8 C207.7 198.4 236.4 160.2 214.6 149.5 C195.0 137.2 216.3 103.0 229.0 84.6 C235.8 111.3 261.7 104.2 276.0 121.3 C291.9 135.2 315.6 145.0 332.9 172.1 L332.9 172.1 C315.2 122.8 354.3 95.4 336.9 78.4 C322.1 60.7 352.8 34.7 370.6 21.2 C368.9 48.7 395.7 49.9 404.0 70.6 C414.8 88.7 434.3 105.4 442.4 136.5 Z" fill="#fff"/><circle cx="500" cy="500" r="372" fill="#fff"/><circle cx="500" cy="500" r="336" fill="#000"/><circle cx="500" cy="500" r="318" fill="#fff"/><circle cx="500" cy="500" r="270" fill="#000"/><path d="M583.4 489.9 L669.4 485.6 L782.0 494.9 L782.0 505.1 L669.4 514.4 L583.4 510.1 Z" fill="#fff"/><path d="M566.1 551.9 L630.0 609.6 L703.0 695.8 L695.8 703.0 L609.6 630.0 L551.9 566.1 Z" fill="#fff"/><path d="M510.1 583.4 L514.4 669.4 L505.1 782.0 L494.9 782.0 L485.6 669.4 L489.9 583.4 Z" fill="#fff"/><path d="M448.1 566.1 L390.4 630.0 L304.2 703.0 L297.0 695.8 L370.0 609.6 L433.9 551.9 Z" fill="#fff"/><path d="M416.6 510.1 L330.6 514.4 L218.0 505.1 L218.0 494.9 L330.6 485.6 L416.6 489.9 Z" fill="#fff"/><path d="M433.9 448.1 L370.0 390.4 L297.0 304.2 L304.2 297.0 L390.4 370.0 L448.1 433.9 Z" fill="#fff"/><path d="M489.9 416.6 L485.6 330.6 L494.9 218.0 L505.1 218.0 L514.4 330.6 L510.1 416.6 Z" fill="#fff"/><path d="M551.9 433.9 L609.6 370.0 L695.8 297.0 L703.0 304.2 L630.0 390.4 L566.1 448.1 Z" fill="#fff"/><circle cx="500" cy="500" r="96" fill="#fff"/><circle cx="500" cy="500" r="72" fill="#000"/><circle cx="500" cy="500" r="48" fill="#fff"/></mask></defs><rect width="1000" height="1000" fill="rgba(255,252,246,.78)" mask="url(#vhm)"/></svg></div>
+    <div class="vh-med"><img src="/assets/haze.jpg" alt="The Centre’s courtyard and pavilion, looking out to the hills above Gangtok" style="object-position:50% 58%" fetchpriority="high"></div>
+    <div class="wrap vh-in"><div class="vh-txt"><p class="lab">Our vision</p><h1 class="vh-h" aria-label="Nyiya Nairātmyā"><span>Nyiya</span> <span>Nair<b class="mac">a</b>tmy<b class="mac">a</b></span></h1><p class="vh-p">To keep the teachings of the Four Great Yogis of Beyul Demojong alive through study, contemplation and practice, and to carry Sikkim’s sacred culture, traditions and arts to the generations to come.</p><a class="u" href="/about">Read about the Centre</a></div>
+      <blockquote class="vh-q"><p>“The gift of the Dharma surpasses all gifts.”</p><footer class="lab">The Buddha, Dhammapada</footer></blockquote></div>
+    <div class="vh-scroll" aria-hidden="true">Scroll<span></span></div>
   </div>
 
   <section class="wrap"><div class="g">
     <div class="notes four c1-12"><div><b>Hear</b>Empowerments, teachings and courses with Rinpoches, tulkus, khenpos and scholars.<span class="pq">“Better than a thousand hollow words is one word that brings peace.”<i>The Buddha, Dhammapada</i></span></div><div><b>Contemplate</b>Questions, discussion and time to examine what has been heard.<span class="pq">“As the wise test gold by burning, cutting and rubbing it, so examine my words, and accept them not merely out of respect for me.”<i>The Buddha</i></span></div><div><b>Practise</b>Retreats and practice days, so that understanding becomes experience.<span class="pq">“To avoid all harm, to cultivate good, and to purify one’s mind: this is the teaching of the Buddhas.”<i>The Buddha, Dhammapada</i></span></div><div><b>Preserve</b>The teachings of the Four Great Yogis of Beyul Demojong, and its culture, traditions and arts.<span class="pq">“The gift of the Dharma surpasses all gifts.”<i>The Buddha, Dhammapada</i></span></div></div>
   </div></section>
+
+  <figure class="wrap sec vh-band"><img src="/assets/pavilion.jpg" alt="The pavilion and the hills beyond" loading="lazy" decoding="async" style="object-position:50% 45%"></figure>
 
   <section class="wrap sec"><div class="g">
     <div class="idx c1-3"><h2 class="lab" id="homeProgLab">Upcoming programs</h2><a href="/programs">All programs</a><a href="/programs" id="nextlink">Next program</a></div>
@@ -1244,7 +1289,7 @@ p > .u + .u { margin-left: 14px; }
     else if (h.startsWith("book-")) { id = "book"; if (!book(h.slice(5))) { history.replaceState(null, "", "/programs"); return go(); } }
     else if (h.startsWith("p-")) { id = "post"; if (!post(h.slice(2))) { history.replaceState(null, "", "/journal"); return go(); } }
     else if (!VIEWS.includes(h)) { const b = h.split("-")[0]; if (VIEWS.includes(b) && document.getElementById(h)) { id = b; anchor = h; } else id = "home"; }
-    VIEWS.forEach(v => { $("#v-" + v).hidden = v !== id; }); document.documentElement.classList.toggle("onhero", id === "home"); frame();
+    VIEWS.forEach(v => { $("#v-" + v).hidden = v !== id; }); document.documentElement.classList.toggle("onvh", id === "home"); frame();
     menu(false); fit(); unwidow($("#v-" + id));
     const cur = id === "event" || id === "book" ? "programs" : id === "post" ? "journal" : ["centre", "lineage", "rinpoche"].includes(id) ? "about" : id;
     $$(".top [data-v], .sheet [data-v]").forEach(a => a.dataset.v === cur ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
@@ -1259,22 +1304,6 @@ p > .u + .u { margin-left: 14px; }
   burger.addEventListener("click", () => menu(sheet.hidden));
   addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) burger.click(); });
 
-  const slides = $$("#slides img"), ticks = $("#ticks"), DUR = 12000;
-  ticks.innerHTML = `<span id="tn"></span>` + slides.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" data-i="${i}"></button>`).join("");
-  let cur = 0, timer = null;
-  function show(i) {
-    slides.forEach((im, k) => { im.classList.toggle("out", k === cur && k !== i); im.classList.toggle("on", k === i); });
-    $$("button[data-i]", ticks).forEach(b => b.setAttribute("aria-current", "false"));
-    requestAnimationFrame(() => requestAnimationFrame(() => $$("button[data-i]", ticks)[i].setAttribute("aria-current", "true")));
-    $("#tn").textContent = "0" + (i + 1) + " / 0" + slides.length; cur = i;
-    clearTimeout(timer); if (!still && !paused) timer = setTimeout(() => show((cur + 1) % slides.length), DUR);
-  }
-  let paused = false; ticks.insertAdjacentHTML("beforeend", `<button type="button" class="pp" id="pp">Pause</button>`);
-  const hold = on => { if (on) clearTimeout(timer); else if (!paused) show(cur); };
-  ticks.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.id === "pp") { paused = !paused; b.textContent = paused ? "Play" : "Pause"; if (paused) { clearTimeout(timer); $$("button[data-i]", ticks).forEach(x => x.setAttribute("aria-current", "false")); } else show(cur); return; } show(+b.dataset.i); if (paused) clearTimeout(timer); });
-  $("#slides").addEventListener("mouseenter", () => hold(true)); $("#slides").addEventListener("mouseleave", () => hold(false));
-  document.addEventListener("visibilitychange", () => { if (document.hidden) clearTimeout(timer); else show(cur); });
-  show(0);
   if (!still && "IntersectionObserver" in window) { const mo = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle("mv", e.isIntersecting)), { rootMargin: "10% 0px" }); $$(".fig .im").forEach(el => mo.observe(el)); }
 
   document.addEventListener("click", e => { const b = e.target.closest("#e-top [data-go]"); if (!b) return; e.preventDefault(); const t = document.getElementById(b.dataset.go); window.scrollTo({ top: t.getBoundingClientRect().top + scrollY - 150, behavior: still ? "auto" : "smooth" }); });

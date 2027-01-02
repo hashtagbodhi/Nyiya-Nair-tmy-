@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
 /* System studied from tamakiyoshida.com: one serif family, almost everything at 16/14px, a single giant word per page,
    a 56px margin, and four columns: column 1 is the index (labels, small text), columns 2-4 carry the content.
@@ -363,6 +363,11 @@ p, dd, li, blockquote, .notes div { text-wrap: pretty; }
 .u, .btn, .rv button, .snav .reg span { border-bottom: 0 !important; padding-bottom: 0; opacity: .62; transition: opacity var(--slow), color var(--slow); }
 .u:hover, .u:focus-visible, .btn:hover, .btn:focus-visible, .rv button:hover, .snav .reg:hover span { opacity: 1; }
 .im.r23 { aspect-ratio: 2 / 3; }
+/* Top menu: IM Fell English, not capitals */
+.top nav.n a, .burger { font-family: "IM Fell English", "EB Garamond", serif; text-transform: none; letter-spacing: 0; font-weight: 400; }
+.top nav.n a { font-size: 18px; }
+.burger { font-size: 18px; }
+.top nav.n .mac::before { top: .26em; height: max(1px, .055em); left: 16%; width: 68%; }
 </style>
 </head>
 <body>

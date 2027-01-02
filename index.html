@@ -402,6 +402,15 @@ h1.giant .mac::before { top: -.08em; height: .05em; left: 22%; width: 56%; }
 .day li { padding: 9px 0; }
 #snav[hidden], #e-moresec[hidden] { display: none; }
 #v-event:has(#e-moresec[hidden]) { padding-bottom: clamp(88px, 10vw, 150px); }
+/* Current page in the menu: gold text, no underline */
+.top nav.n a[aria-current="page"] { border-color: transparent !important; color: var(--gold-ink) !important; }
+html.onhero .top:not(.solid):not(.open) nav.n > a[aria-current="page"] { color: var(--gold) !important; }
+.sheet li a[aria-current="page"] b { color: var(--gold-ink); }
+.sheet li a[aria-current="page"] i::after { content: none; }
+/* Fewer lines: lists and schedules without rules between rows */
+.dl, .day ol { border-top: 0 !important; }
+.dl > div, .day li { border-bottom: 0 !important; padding: 7px 0; }
+.dl { display: grid; row-gap: 6px; }
 </style>
 </head>
 <body>

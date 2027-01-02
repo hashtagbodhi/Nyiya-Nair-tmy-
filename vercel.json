@@ -6,9 +6,9 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/programs/:slug", "destination": "/programs.html" },
-    { "source": "/journal/:slug", "destination": "/journal.html" },
-    { "source": "/book/:slug", "destination": "/book.html" }
+    { "source": "/programs/:slug", "destination": "/programs" },
+    { "source": "/journal/:slug", "destination": "/journal" },
+    { "source": "/book/:slug", "destination": "/book" }
   ],
   "headers": [
     { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }

@@ -394,6 +394,14 @@ h1.giant .mac::before { top: -.08em; height: .05em; left: 22%; width: 56%; }
 .view:not(#v-home) h1.giant .mac::before { top: .3em; height: .045em; left: 18%; width: 64%; }
 .foot ul a { font-family: "IM Fell English", "EB Garamond", serif; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: 18px; }
 .foot ul .mac::before { top: .26em; height: max(1px, .055em); left: 16%; width: 68%; }
+/* Compact schedule */
+.day + .day { margin-top: 30px; }
+.day .dh { margin: 0; font-family: "IM Fell English", "EB Garamond", serif; font-weight: 400; font-size: 21px; line-height: 1.2; }
+.day .dh span { font-family: "EB Garamond", serif; font-size: 15px; color: var(--muted); }
+.day ol { margin-top: 8px; border-top: 1px solid var(--line); }
+.day li { padding: 9px 0; }
+#snav[hidden], #e-moresec[hidden] { display: none; }
+#v-event:has(#e-moresec[hidden]) { padding-bottom: clamp(88px, 10vw, 150px); }
 </style>
 </head>
 <body>
@@ -508,7 +516,7 @@ h1.giant .mac::before { top: -.08em; height: .05em; left: 22%; width: 56%; }
       <ol class="how"><li><b>Your stay</b><span>A shared or private room, and how many places.</span></li><li><b>About you</b><span>Your details and your practice, so the teachers can meet you where you are.</span></li><li><b>Arrival and care</b><span>How you will travel, and anything about food or health we should know.</span></li></ol>
       <p style="margin-top:28px"><a class="pill" id="e-book" href="/programs">Begin booking</a></p>
       <p class="meta" style="margin-top:18px;max-width:52ch">The office confirms every place by email within two days. Questions first? Write to <a class="plain" href="mailto:nyiyanairatmyacentre@gmail.com">nyiyanairatmyacentre@gmail.com</a> or call <a class="plain" href="tel:+917364853388" style="white-space:nowrap">+91 73648 53388</a>.</p></div></div></div>
-  <section class="wrap sec last"><div class="g"><div class="side c1-3"><h2 class="lab">Also coming up</h2><a class="meta" href="/programs" style="display:block;margin-top:5px">All programs</a></div><div class="c4-12 cards" id="e-more"></div></div></section>
+  <section class="wrap sec last" id="e-moresec"><div class="g"><div class="side c1-3"><h2 class="lab">Also coming up</h2><a class="meta" href="/programs" style="display:block;margin-top:5px">All programs</a></div><div class="c4-12 cards" id="e-more"></div></div></section>
 </div>
 <div class="view" id="v-book" hidden>
   <div class="wrap bk"><div class="g bkg">
@@ -954,7 +962,7 @@ h1.giant .mac::before { top: -.08em; height: .05em; left: 22%; width: 56%; }
       teachers: [["Tejal Shah", "Facilitator and visual artist", "A facilitator, contemporary visual artist and cultural organiser who loves to curate and facilitate journeys of self-inquiry. In her offerings she weaves the nondual view of Buddhist philosophy and its practices with psychotherapeutic and expressive arts modalities and eco-poetics. In 2020 she founded the project AS IT IS.", "t-tejal.jpg"]],
       facts: [["Dates", "13–19 September 2026"], ["For", "Open to all. Sixteen participants at most."], ["Contribution", "Donation-based. Materials Rs. 1000 per person."]] },
     { id: "inauguration", past: 1, when: "20–22 October 2026", kind: "Ceremony", status: "Completed", img: "front.jpg", pos: "50% 45%", t: "Grand Consecration and Inauguration", x: "By His Holiness Gongma Trichen Rinpoche.",
-      about: "<p>His Holiness Gongma Trichen Rinpoche consecrated and inaugurated Nyiya Nairātmyā Centre in the presence of the Hon’ble Chief Minister of Sikkim and the Hon’ble Minister, Ecclesiastical Affairs Department, Government of Sikkim.</p>",
+      about: "<p>His Holiness Gongma Trichen Rinpoche consecrated and inaugurated Nyiya Nairātmyā Centre in the presence of the Hon’ble Chief Minister of Sikkim and the Hon’ble Minister, Ecclesiastical Affairs Department, Government of Sikkim.</p><p><a class=\"u\" href=\"/journal/consecration\">See the three days in photographs</a></p>",
       days: [["20 October", "Tuesday", [["8:00 am", "Arrival of His Holiness and his entourage", "", ""], ["9:00 am", "Grand Consecration Ceremony", "", ""]]], ["21 October", "Wednesday", [["10:00 am", "Inaugural Ceremony", "", ""]]], ["22 October", "Thursday", [["8:00 am", "Bestowal of the Medicine Buddha initiation to the public", "", ""]]]],
       teachers: [["His Holiness Gongma Trichen Rinpoche", "Presiding", "Presided over the consecration and inauguration of the Centre.", ""]],
       facts: [["Dates", "20–22 October 2026"], ["Where", "Nyiya Nairātmyā Centre, Gangtok"]] }
@@ -1077,13 +1085,16 @@ h1.giant .mac::before { top: -.08em; height: .05em; left: 22%; width: 56%; }
     const F = Object.fromEntries(e.facts);
     $("#e-top").innerHTML = [["Dates", F.Dates || e.when], ["Status", e.status]].filter(x => x[1]).map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("") + (e.past ? "" : `<div><a class="pill" href="/book/${e.id}">Book a place</a></div>`);
     $("#e-body").innerHTML = e.about;
-    $("#e-day").innerHTML = e.days.map(([d, sub, rows]) => `<div class="day"><h3 class="mid">${d}</h3><span class="meta">${sub}</span><ol>${rows.map(([t, n, x, w]) => `<li><time>${t}</time><div>${n}${x ? `<p>${x}</p>` : ""}${w ? `<i>${w}</i>` : ""}</div></li>`).join("")}</ol></div>`).join("");
+    $("#e-day").innerHTML = e.days.map(([d, sub, rows]) => `<div class="day"><h3 class="dh">${d}${sub ? `<span> · ${sub}</span>` : ""}</h3><ol>${rows.map(([t, n, x, w]) => `<li><time>${t}</time><div>${n}${x ? `<p>${x}</p>` : ""}${w ? `<i>${w}</i>` : ""}</div></li>`).join("")}</ol></div>`).join("");
     $("#e-teachers").innerHTML = e.teachers.map(([n, r, b, im]) => `<div class="g teach tg">${im ? `<div class="im r45 tpic"><img src="/assets/${im}" alt="${n}" loading="lazy" style="object-position:50% 20%"></div>` : ""}<div class="${im ? "tbio" : "tbio solo"}"><h3 class="mid">${n}</h3><span class="meta">${r}</span><p>${b}</p></div></div>`).join("");
     $("#e-facts").innerHTML = e.facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
     $("#e-ph").textContent = "";
     $("#e-book").href = "/book/" + e.id; $("#e-book").textContent = /soon/i.test(e.status) ? "Register your interest" : "Begin booking";
     $("#e-more").innerHTML = E.filter(x => !x.past && x.id !== e.id).slice(0, 3).map(ecard).join("");
     $("#e-reg").hidden = !!e.past; $('#snav [data-go="e-reg"]').hidden = !!e.past;
+    // A past program needs only what happened: no section bar, teachers or practical details
+    $("#snav").hidden = !!e.past; $("#e-teach").hidden = !!e.past; $("#e-prac").hidden = !!e.past;
+    $("#e-moresec").hidden = !$("#e-more").children.length;
     $$("#snav button").forEach(b => b.setAttribute("aria-current", b.dataset.go === "e-about"));
     return true;
   }

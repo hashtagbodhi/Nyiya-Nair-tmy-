@@ -1,0 +1,16 @@
+{
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "",
+  "framework": null,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/programs/:slug", "destination": "/programs.html" },
+    { "source": "/journal/:slug", "destination": "/journal.html" },
+    { "source": "/book/:slug", "destination": "/book.html" }
+  ],
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+  ]
+}

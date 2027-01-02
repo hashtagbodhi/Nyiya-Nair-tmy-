@@ -2,24 +2,28 @@
 
 A single-page draft of the website for Nyiya Nairātmyā Centre, a centre for Buddhist study and retreat at Sichey, near New STNM Hospital, Gangtok, Sikkim.
 
-Open `index.html` in a browser. There is no build step: everything is in that one file, and the photographs are in `assets/`.
+The site is one file, `index.html`, with the photographs in `assets/`. Vercel runs `node build.mjs`, which writes one HTML file per page into `dist/`. Each file has its own title, description, share preview and structured data for search engines, and the build also writes `sitemap.xml` and `robots.txt`. Preview it with `node build.mjs` and any static server pointed at `dist/` (pages use addresses like `/facility`, so opening the file directly no longer works).
 
-## Pages
+## Pages and search
 
-Pages are views of the one file, reached by the address after `#`:
+Page titles and descriptions are in `seo.json`. Old `#` links such as `/#facility` still work: they move to the new address.
 
 | Address | Page |
 | --- | --- |
-| `#home` | Home |
-| `#programs` | Programs, with filters |
-| `#e-<id>` | A program, e.g. `#e-vedic` |
-| `#book-<id>` | Booking for a program, in four steps |
-| `#centre` | The Centre: name, teachers, building |
-| `#lineage` | The lineage: the Four Great Yogis (Naljor Chezhi), the sacred sites, culture and arts |
-| `#rinpoche` | Dzongsar Jamyang Khyentse Rinpoche |
-| `#journal`, `#p-<id>` | Journal and notes |
-| `#visit` | Visit: staying, travel, around Gangtok, questions, contact |
-| `#credits` | Picture credits |
+| `/` | Home |
+| `/about` | Nyiya Nairātmyā, Gangtok |
+| `/nyiya-in-tibet` | Nyiya in Tibet |
+| `/khyentse-rinpoche` | Dzongsar Jamyang Khyentse Rinpoche |
+| `/programs`, `/programs/<id>` | Programs and each program |
+| `/book/<id>` | Booking (hidden from search engines) |
+| `/facility` | Facility |
+| `/information` | Information for visitors |
+| `/policy` | Policy and guidelines |
+| `/contact` | Contact us |
+| `/journal`, `/journal/<id>` | Journal and each article |
+| `/credits` | Picture credits |
+
+**When the domain is bought:** change `"site"` in `seo.json` to the new address (e.g. `https://nyiya.org`), then add the domain in Vercel and submit `/sitemap.xml` in Google Search Console. A new program or article also needs an entry in `seo.json` to appear in the sitemap.
 
 ## Before launch
 

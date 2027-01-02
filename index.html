@@ -463,7 +463,8 @@ p > .u + .u { margin-left: 14px; }
 .vh-scroll { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; z-index: 2; text-align: center; font-size: 14px; color: var(--muted); }
 .vh-scroll span { display: block; width: 1px; height: 32px; margin: 8px auto 0; background: var(--gold); }
 html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: none; border-color: transparent; }
-.vh + section { margin-top: clamp(48px, 6vw, 88px); }
+.vh + figure, .vh + section { margin-top: clamp(48px, 6vw, 88px); }
+.vh-band + section { margin-top: var(--sec); }
 .vh-band { margin: 0 auto; } .vh-band img { width: 100%; aspect-ratio: 21 / 9; object-fit: cover; display: block; }
 @media (max-width: 1100px) {
   .vh-q, .vh-med, .vh-scroll { display: none; }
@@ -485,7 +486,10 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
 /* Inner pages: the same wheel, turning quietly behind the title */
 .view { overflow-x: clip; }
 .view:not(#v-home) > .opening:first-child { position: relative; isolation: isolate; }
-.view:not(#v-home) > .opening:first-child::before { content: ""; position: absolute; z-index: -1; height: calc(100% - 96px); max-height: 560px; aspect-ratio: 1; right: calc(var(--gut) * -1 - 3vw); top: 88px; translate: none; background: url(/assets/wheel.svg) center / contain no-repeat; opacity: .9; pointer-events: none; }
+.view:not(#v-home) > .opening:first-child::after { content: ""; position: absolute; z-index: -2; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; pointer-events: none;
+  background: linear-gradient(180deg, rgba(245,240,230,0) 70%, var(--paper) 100%), radial-gradient(circle at calc(100% - 9vw) 56%, rgba(226,158,85,.22) 0, rgba(226,158,85,.08) 17vw, rgba(226,158,85,0) 30vw), linear-gradient(90deg, #F1E6D3 0%, #F4ECDF 52%, #FAF6EF 80%, #fff 100%); }
+@media (max-width: 760px) { .view:not(#v-home) > .opening:first-child::after { background: linear-gradient(180deg, rgba(245,240,230,0) 70%, var(--paper) 100%), radial-gradient(circle at 92% 38%, rgba(226,158,85,.22) 0, rgba(226,158,85,.08) 30vw, rgba(226,158,85,0) 55vw), linear-gradient(90deg, #F1E6D3 0%, #F4ECDF 52%, #FAF6EF 80%, #fff 100%); } }
+.view:not(#v-home) > .opening:first-child::before { content: ""; position: absolute; z-index: -1; height: calc(100% - 96px); max-height: 560px; aspect-ratio: 1; right: calc(var(--gut) * -1 + 1vw); top: 84px; translate: none; background: url(/assets/wheel.svg) center / contain no-repeat; pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) { .view:not(#v-home) > .opening:first-child::before { animation: vhspin 120s linear infinite; } }
 @media (max-width: 760px) { .view:not(#v-home) > .opening:first-child::before { height: auto; width: 62vw; right: -24vw; top: 84px; } }
 /* Phones: pillars and photo groups become calm swipe rows */
@@ -500,12 +504,11 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
   .pics.swipe > div { grid-column: auto !important; }
   .pics.swipe .im { aspect-ratio: 4 / 5 !important; }
   .vh-band .swipe img { aspect-ratio: 4 / 5 !important; width: auto; }
-  .vh-band { margin-top: clamp(56px, 16vw, 80px); }
+  .vh-band { margin-top: 0; }
+  .notes.four { row-gap: 44px; }
+  .notes.four > div > b { font-size: 1.3em; margin-bottom: 6px; }
+  .notes.four .pq { margin-top: 12px; }
   .vh-band .m-only, .m-only { display: block; }
-  .notes.four.swipe { grid-column: 1 / -1; margin-bottom: 0; }
-  .notes.four.swipe > div { background: var(--panel); padding: 30px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
-  .notes.four.swipe > div > b { font-size: 1.3em; }
-  .notes.four.swipe .pq { margin-top: auto; padding-top: 18px; font-size: 17px; }
   .sdots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; grid-column: 1 / -1; }
   .sdots i { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s, transform .3s; }
   .sdots i.on { background: var(--gold); transform: scale(1.25); }
@@ -543,11 +546,11 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
     <div class="vh-scroll" aria-hidden="true">Scroll<span></span></div>
   </div>
 
-  <section class="wrap"><div class="g">
-    <div class="notes four c1-12 swipe"><div><b>Hear</b>Empowerments, teachings and courses with Rinpoches, tulkus, khenpos and scholars.<span class="pq">“Better than a thousand hollow words is one word that brings peace.”<i>The Buddha, Dhammapada</i></span></div><div><b>Contemplate</b>Questions, discussion and time to examine what has been heard.<span class="pq">“As the wise test gold by burning, cutting and rubbing it, so examine my words, and accept them not merely out of respect for me.”<i>The Buddha</i></span></div><div><b>Practise</b>Retreats and practice days, so that understanding becomes experience.<span class="pq">“To avoid all harm, to cultivate good, and to purify one’s mind: this is the teaching of the Buddhas.”<i>The Buddha, Dhammapada</i></span></div><div><b>Preserve</b>The teachings of the Four Great Yogis of Beyul Demojong, and its culture, traditions and arts.<span class="pq">“The gift of the Dharma surpasses all gifts.”<i>The Buddha, Dhammapada</i></span></div></div>
-  </div></section>
-
   <figure class="wrap sec vh-band"><div class="swipe"><img src="/assets/pavilion.jpg" alt="The pavilion and the hills beyond" loading="lazy" decoding="async" style="object-position:50% 45%"><img class="m-only" src="/assets/haze.jpg" alt="The courtyard and pavilion in the haze above Gangtok" loading="lazy" decoding="async" style="object-position:50% 58%"><img class="m-only" src="/assets/flowers.jpg" alt="The golden Buddha in the cedar shrine room, seen past yellow flowers" loading="lazy" decoding="async" style="object-position:55% 35%"><img class="m-only" src="/assets/roof.jpg" alt="Tiled roofs, gilded finials and the golden prayer wheel" loading="lazy" decoding="async" style="object-position:50% 40%"></div></figure>
+
+  <section class="wrap"><div class="g">
+    <div class="notes four c1-12"><div><b>Hear</b>Empowerments, teachings and courses with Rinpoches, tulkus, khenpos and scholars.<span class="pq">“Better than a thousand hollow words is one word that brings peace.”<i>The Buddha, Dhammapada</i></span></div><div><b>Contemplate</b>Questions, discussion and time to examine what has been heard.<span class="pq">“As the wise test gold by burning, cutting and rubbing it, so examine my words, and accept them not merely out of respect for me.”<i>The Buddha</i></span></div><div><b>Practise</b>Retreats and practice days, so that understanding becomes experience.<span class="pq">“To avoid all harm, to cultivate good, and to purify one’s mind: this is the teaching of the Buddhas.”<i>The Buddha, Dhammapada</i></span></div><div><b>Preserve</b>The teachings of the Four Great Yogis of Beyul Demojong, and its culture, traditions and arts.<span class="pq">“The gift of the Dharma surpasses all gifts.”<i>The Buddha, Dhammapada</i></span></div></div>
+  </div></section>
 
   <section class="wrap sec"><div class="g">
     <div class="idx c1-3"><h2 class="lab" id="homeProgLab">Upcoming programs</h2><a href="/programs">All programs</a><a href="/programs" id="nextlink">Next program</a></div>
@@ -777,8 +780,6 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
 
 
 
-
-
   
 </div>
 <div class="view" id="v-lineage" hidden>
@@ -874,7 +875,6 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
   </div></section>
 
 
-
   <section class="wrap sec last" id="lineage-centre"><div class="g rowgap">
     <div class="side c1-3"><h2 class="lab">The Centre</h2><p class="meta" style="margin-top:5px">Carrying it forward</p></div>
     <div class="c4-9"><p class="mid">From the banks of the Dza River<br>to a hillside above Gangtok.</p><div class="prose" style="margin-top:28px"><p>The Centre is a space for Buddhist studies and for the preservation of the teachings of the Four Great Yogis of Beyul Demojong, and of its unique culture, traditions and arts.</p><p>It was consecrated in October 2026 by His Holiness Gongma Trichen Rinpoche, and its name, Nairātmyā, was given by Dzongsar Jamyang Khyentse Rinpoche. Teachers of every authentic lineage are invited to teach here.</p><p><a class="u" href="/journal/consecration">Read about the consecration</a> &nbsp; <a class="u" href="/programs">See the programs</a></p></div></div>
@@ -895,7 +895,6 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
       <p>He studied at a monastic college in India and received teachings from many of the greatest masters of the last century, above all Dilgo Khyentse Rinpoche.</p>
       <p>Sikkim has a place in his story. His predecessor, Jamyang Khyentse Chökyi Lodrö, settled there in the 1950s as guru of the royal family, living at the palace monastery until he passed away in 1959. In 1968 Rinpoche was enthroned as his incarnation in the Tsuklakhang, the royal chapel in Gangtok, and stayed on at the Palace Monastery for rigorous training in philosophy and ritual. In 1982 he set up a small Dzongsar Institute at Geyshing, Sikkim, which later moved to Bir.</p></div>
   </div></section>
-
 
   <section class="wrap sec" id="rinpoche-teachers"><div class="g rowgap">
     <div class="side c1-3"><h2 class="lab">Teachers and lineage</h2><p class="meta" style="margin-top:5px">Without bias</p></div>
@@ -1095,7 +1094,6 @@ html.onvh .top:not(.solid):not(.open) { background: transparent; box-shadow: non
     { id: "patterns", k: "Design story", img: "w-nairatmya-mandala.jpg", pos: "50% 40%", t: "Patterns that carry a prayer", x: "Each pattern on the robes of the images holds a wish for health, harmony and peace.",
       body: "<p>The robes of the images are decorated with ancient patterns. Each contains a prayer for good luck, happiness and fertility, and a wish that peace will be realised in this region and eventually the world.</p><p><b>Asanoha.</b> Since ancient times this pattern has been used in holy rituals. The triangle denotes protection, and Asanoha, an aggregate of triangles, conveys strength and beauty.</p><p><b>Shippo.</b> The seven treasures of the scriptures: gold, silver, lapis lazuli, crystal, agate, red coral and carnelian. Circles overlapping in quarters resemble petals, and each centre forms a shining star.</p><p><b>Seigaiha.</b> Gentle waves laid out in a regular pattern, carrying the wish, “Let this life forever rest in peace and happiness.”</p>" }
   ];
-
 
   /* The remaining programs from Buddha Pāda's calendar, all placeholders */
   const D2 = (a, b) => [["Each day", a, b.map(([t, n]) => [t, n, "", ""])]];

@@ -327,6 +327,17 @@ a.plain { color: inherit; text-decoration: none; border: 0; transition: color va
 .foot ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; } .foot ul a { display: inline-block; padding: 5px 0; } .foot ul a { text-transform: uppercase; font-weight: 500; letter-spacing: .02em; opacity: .78; transition: opacity var(--slow), color var(--slow); } .foot ul a:hover { opacity: 1; color: var(--gold); }
 .foot .fine { font-size: 14px; opacity: .78; }
 .foot .giant { margin-top: var(--sec); color: #F4EDE2; }
+
+/* More air in the footer */
+.foot { padding-block: clamp(64px, 8vw, 112px) 32px; }
+.foot .g { row-gap: clamp(44px, 5vw, 64px); }
+.foot address { margin-top: 24px; line-height: 1.45; }
+.foot ul { gap: 6px; align-content: start; }
+.foot ul a { padding: 6px 0; line-height: 1.25; }
+.foot .fine { line-height: 1.5; }
+/* The name: room under the two definitions */
+.side .notes b { margin-bottom: 3px; }
+@media (max-width: 760px) { .side > .notes { margin-bottom: 44px; row-gap: 22px; } }
 </style>
 </head>
 <body>
